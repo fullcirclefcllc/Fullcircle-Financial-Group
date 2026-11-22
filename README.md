@@ -10,10 +10,11 @@ The LLC formation app for Full Circle Financial Group. Clients pick a path (new 
 
 ### 1. Supabase: database and sign-in
 1. Create a free project at **supabase.com**.
-2. Open **SQL Editor → New query**, paste everything in `supabase/migrations/0001_init.sql`, and click **Run**. Then do the same with `0002_growth_offers.sql`.
+2. Open **SQL Editor → New query**, paste everything in `supabase/migrations/0001_init.sql`, and click **Run**. Then do the same with `0002_growth_offers.sql`, then `0003_go_live.sql`.
 3. **Authentication → URL Configuration**: set *Site URL* to your live address (for example `https://formations.fullcircle-credit.com`), and add `https://YOUR-SITE/auth/callback` under *Redirect URLs*.
-4. Optional, for Google sign-in: **Authentication → Providers → Google**. Follow Supabase's steps to paste in a Google client ID and secret.
-5. **Project Settings → API**: copy the *Project URL*, the *anon* key and the *service_role* key for step 4 below.
+4. **Authentication → Email Templates → Magic Link:** add the line `Your code: {{ .Token }}` so clients who open the email on another device can type the code instead.
+5. Optional, for Google sign-in: **Authentication → Providers → Google**. Follow Supabase's steps to paste in a Google client ID and secret.
+6. **Project Settings → API**: copy the *Project URL*, the *anon* key and the *service_role* key for step 4 below.
 
 ### 2. Stripe: payments
 1. In **dashboard.stripe.com → Developers → API keys**, copy the *Secret key*. Use test mode first.
@@ -75,3 +76,21 @@ npm run dev                   # http://localhost:3000
 
 ## Tracking clients
 Every sign-up is saved in Supabase (`orders` + `profiles`). See it in **Admin → Clients**, or download it as a CSV for Excel or Google Sheets. Payments also show in your Stripe dashboard. Clients who started checkout but didn't pay show as "Awaiting payment" — good follow-up calls.
+
+## Go-live decisions (do these before taking real orders)
+These are business and legal calls the app can't make for you.
+
+1. **Have an attorney review `/terms` and `/privacy`.** They're solid drafts (refund rule: full service-fee refund before we file; state fees non-refundable after), but they're your legal promises.
+2. **Registered agent.** The package includes year one. Decide who serves as agent in Arizona (it needs an Arizona address) and Wyoming (e.g. Wyoming Agents), and set **Registered agent renewal** in Admin → Prices so clients see the yearly cost.
+3. **Arizona publication.** Outside Maricopa and Pima counties, Arizona requires a newspaper notice within 60 days. The app asks for the county and adds it as "Quoted". Pick a newspaper partner and set **Arizona newspaper publication** in Admin → Prices.
+4. **State fees.** Enter each state's current fee in Admin → Prices (Arizona's filing fee is $50; Wyoming's is $100 plus an online card fee).
+5. **S-corp election.** The app says "we prepare it, you sign." Form 2553 needs every owner's signature and must be filed on time, so build a signing step into your process (e.g. DocuSign).
+6. **EIN.** Getting an EIN needs the owner's Social Security number. The app deliberately doesn't collect it; get it on your call or through a secure form.
+7. **Business credit at $500.** Decide what the $500 covers and what comes after, and put it in writing for clients. Never promise approvals or limits.
+8. **Email alerts.** Add the three email settings from `.env.example` in Vercel so you get notified of every order.
+9. **Test end to end** with Stripe's test card before switching to live keys: a paid LLC, a free-review-only request, and a holding company order.
+
+## What happens behind the scenes
+- If a client restarts checkout, their older unpaid order is cancelled and its payment page closed. A late payment on it still counts.
+- The AI guide answers up to 25 questions per visitor per 10 minutes, then points them to a call, so nobody can run up your AI bill.
+- If more than one person will own a holding company, the review screen warns that the LLC can't be an S-corp, and the guide explains why.

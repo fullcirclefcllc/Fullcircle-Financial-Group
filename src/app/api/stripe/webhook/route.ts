@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { notifyClient, notifyNewOrder } from "@/lib/notify";
 
 // Stripe calls this after a payment. Add it in Stripe > Developers > Webhooks:
 //   URL: https://YOUR-SITE/api/stripe/webhook   Event: checkout.session.completed
@@ -27,10 +28,14 @@ export async function POST(req: Request) {
         .from("orders")
         .update({ status: "paid", updated_at: new Date().toISOString() })
         .eq("id", orderId)
-        .eq("status", "awaiting_payment")
-        .select("id");
+        .in("status", ["awaiting_payment", "cancelled"]) // a payment that lands on a replaced order still counts
+        .select("id, business_name, contact_name, contact_phone, total_cents, addons, user_id");
       if (updated?.length) {
+        const o = updated[0];
         await admin.from("order_status_history").insert({ order_id: orderId, status: "paid", note: "Payment received" });
+        const email = session.customer_details?.email ?? session.customer_email;
+        await notifyNewOrder({ id: o.id, business: o.business_name, client: o.contact_name ?? "", email, phone: o.contact_phone ?? "", status: "paid", totalCents: o.total_cents, services: o.addons ?? [] });
+        await notifyClient(email, o.contact_name ?? "", "paid");
       }
     }
   }

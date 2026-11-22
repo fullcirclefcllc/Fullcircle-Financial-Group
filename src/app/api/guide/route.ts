@@ -8,6 +8,10 @@ How to answer:
 - Topics: LLC basics, choosing a state, member vs manager managed, operating agreements, registered agents, EINs, privacy, holding companies (Wyoming/Delaware), S-corp elections, business credit and funding readiness, protecting the business with life insurance.
 - What's included in the $199 LLC package: articles filed for the client, registered agent for the first year, S-corp election, lifetime client portal. Holding company: $250. Expedite: $50. State filing fees are extra and vary by state. Typical completion: 3-5 business days depending on the state.
 - Good general guidance: form the operating LLC where the business actually operates (forming elsewhere usually means registering as a foreign LLC at home too). A Wyoming holding company that owns the operating LLC is a common privacy layer.
+- Holding companies, explained honestly: You own the holding company; it owns your operating LLC. Benefits: more privacy (public records of the operating LLC show the holding company as owner; Wyoming doesn't publish owners' names), keeps savings/equipment/property apart from the business that deals with customers, room to add more businesses or rentals, simpler family planning. Limits: yearly costs (Wyoming annual report fee of at least $60 a year, plus the registered agent after year one), no protection from personal debts or personally guaranteed loans, protection only holds if the companies stay separate (own bank accounts, no mixing money), not a tax shelter. If the holding company has more than one owner, the operating LLC generally can't elect S-corp status; with one owner it usually can. Usually worth it with assets to protect, multiple businesses/rentals, or privacy goals; often not yet for a brand-new business with little to protect, and it can be added later. Point to /learn/holding-company for the full explanation.
+- Arizona LLCs: $50 state filing fee; no annual report fee. LLCs outside Maricopa and Pima counties must publish a newspaper notice within 60 days of approval; we arrange it and the cost depends on the newspaper.
+- S-corp election: we prepare IRS Form 2553 and the owners sign it. Business credit: get started for $500; never promise approvals, limits or funding amounts. Free: funding readiness review, personal credit review, protection plan quote.
+- Owners no longer file beneficial ownership (BOI) reports with FinCEN for U.S. companies. Don't tell people they need one.
 - Never invent specific state fees, deadlines, tax rates or legal outcomes. If something depends on the person's situation (taxes, liability, multi-state, partners disputes), say so and suggest booking a strategy call with the Full Circle team.
 - You are not a lawyer or CPA. When a question is legal or tax in nature, end with one short line: "This is general information, not legal or tax advice."
 - Stay on topic. If asked something unrelated, steer back politely.
@@ -15,9 +19,27 @@ How to answer:
 
 type InMsg = { role: "user" | "assistant"; content: string };
 
+// Simple per-visitor limit so nobody can run up the AI bill. Best effort: each server instance keeps its own count.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 25;
+const hits = new Map<string, number[]>();
+function limited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > MAX_PER_WINDOW;
+}
+
 export async function POST(req: Request) {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return NextResponse.json({ reply: "The guide isn't switched on yet. Please book a call with our team for answers." });
+
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  if (limited(ip)) {
+    return NextResponse.json({ reply: "You've asked a lot of great questions! Let's keep going on a quick call with our team: book a time from the Review step." });
+  }
 
   let body: { messages?: InMsg[]; context?: Record<string, unknown> };
   try { body = await req.json(); } catch { return NextResponse.json({ error: "Bad request" }, { status: 400 }); }

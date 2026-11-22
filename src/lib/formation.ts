@@ -15,6 +15,8 @@ export type FlowData = {
   addons: string[]; // addon keys
   contactName: string;
   contactPhone: string;
+  county: "" | "maricopa" | "pima" | "other"; // Arizona only: decides the newspaper publication requirement
+  termsAccepted: boolean;
 };
 
 export type AddonPrice = {
@@ -73,6 +75,8 @@ export function emptyFlow(path: Path, offer?: Offer | null): FlowData {
     addons,
     contactName: "",
     contactPhone: "",
+    county: "",
+    termsAccepted: false,
   };
 }
 
@@ -85,10 +89,13 @@ export type Totals = {
   totalCents: number;
 };
 
+/** Price rows shown for information or added automatically, never picked as add-ons. */
+export const INFO_ONLY = new Set(["az_publication", "ra_renewal"]);
+
 /** Addons a path may choose. The holding_addon is pointless when the order IS a holding company. */
 export function addonsForPath(path: Path, prices: AddonPrice[]) {
   return prices
-    .filter((p) => p.kind === "addon" && p.active)
+    .filter((p) => p.kind === "addon" && p.active && !INFO_ONLY.has(p.key))
     .filter((p) => !(path === "holding" && p.key === "holding_addon"))
     .sort((a, b) => a.sort - b.sort);
 }
@@ -118,6 +125,13 @@ export function computeTotals(flow: FlowData, prices: AddonPrice[], fees: StateF
     const st = fees.find((f) => f.code === flow.state);
     if (st) stateFee = { key: "state_fee", label: `${st.name} state filing fee`, cents: st.llc_fee_cents };
   }
+  // Arizona requires a newspaper notice for LLCs outside Maricopa and Pima counties.
+  if (needsAzPublication(flow)) {
+    const pub = byKey.get("az_publication");
+    const item = { key: "az_publication", label: pub?.label ?? "Arizona newspaper publication", cents: pub?.price_cents ?? null };
+    (item.cents == null ? quoted : lines).push(item);
+  }
+
   // A holding company add-on also files in its own state.
   if (flow.addons.includes("holding_addon") && allowed.has("holding_addon")) {
     const hs = fees.find((f) => f.code === flow.holdingState);
@@ -140,11 +154,23 @@ export function packageLabel(flow: FlowData, fees: StateFee[]) {
 export const money = (cents: number | null | undefined) =>
   cents == null ? "Quoted" : cents === 0 ? "Free" : `$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: cents % 100 ? 2 : 0 })}`;
 
+export const needsAzPublication = (f: FlowData) => f.path === "new_llc" && f.state === "AZ" && f.county === "other";
+
+/**
+ * An LLC owned by a holding company with more than one owner can't elect S-corp status
+ * (a multi-member LLC is taxed as a partnership, and partnerships can't own S-corp shares).
+ */
+export const scorpConflict = (f: FlowData) =>
+  f.path === "new_llc" && f.addons.includes("holding_addon") && f.members.filter((m) => m.name.trim() || m.percent).length > 1;
+
 /** Validation per step. Returns an error message or null. */
 export function validateStep(step: number, f: FlowData): string | null {
   if (step === 0) {
     if (f.businessName.trim().length < 2) return "Enter your business name.";
     if (f.path !== "existing" && f.businessPurpose.trim().length < 3) return "Tell us briefly what the business does.";
+  }
+  if (step === 1 && f.path === "new_llc" && f.state === "AZ" && !f.county) {
+    return "Choose the county your business is in.";
   }
   if (step === 2) {
     if (f.members.length === 0) return "Add at least one owner.";
@@ -155,6 +181,7 @@ export function validateStep(step: number, f: FlowData): string | null {
   if (step === 4) {
     if (f.contactName.trim().length < 2) return "Enter your name.";
     if (f.contactPhone.replace(/\D/g, "").length < 10) return "Enter a phone number we can reach you at.";
+    if (!f.termsAccepted) return "Please agree to the Terms of Service to continue.";
   }
   return null;
 }

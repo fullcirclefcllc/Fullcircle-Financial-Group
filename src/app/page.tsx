@@ -74,6 +74,10 @@ export default async function Welcome() {
         </Link>
       </nav>
 
+      <Link href="/learn/holding-company" className="relative -mt-2 flex min-h-11 items-center gap-2 text-sm text-mist underline-offset-2 hover:text-cream hover:underline">
+        <Icon.Shield size={18} className="text-gold" /> New to holding companies? See how they protect you
+      </Link>
+
       <div className="flex-1" />
       <div className="flex items-center justify-between text-xs text-mist">
         <span>Plus state filing fee</span>

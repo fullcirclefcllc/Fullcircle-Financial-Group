@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { stripe } from "@/lib/stripe";
+import { notifyClient, notifyNewOrder } from "@/lib/notify";
 import { computeTotals, emptyFlow, isFreeRequest, OFFERS, validateStep, type AddonPrice, type FlowData, type Offer, type Path, type StateFee } from "@/lib/formation";
 
 const PATHS: Path[] = ["new_llc", "holding", "existing"];
@@ -32,6 +33,8 @@ export async function POST(req: Request) {
     addons: Array.isArray(f.addons) ? f.addons.map(String).slice(0, 20) : [],
     contactName: String(f.contactName ?? "").slice(0, 120),
     contactPhone: String(f.contactPhone ?? "").slice(0, 40),
+    county: (["maricopa", "pima", "other"] as const).find((c) => c === f.county) ?? "",
+    termsAccepted: f.termsAccepted === true,
   };
   for (let s = 0; s <= 4; s++) {
     const err = validateStep(s, flow);
@@ -54,6 +57,14 @@ export async function POST(req: Request) {
   const source = OFFERS.includes(raw.offer as Offer) ? `welcome:${raw.offer}` : `start:${path}`;
 
   const admin = createAdminClient();
+  // A client who retries checkout shouldn't leave a trail of duplicate unpaid orders.
+  const { data: stale } = await admin.from("orders").update({ status: "cancelled", admin_notes: "Replaced by a newer checkout" })
+    .eq("user_id", user.id).eq("status", "awaiting_payment").select("id, stripe_session_id");
+  if (stale?.length) {
+    // Close the old payment pages too, so nobody pays for a replaced order.
+    for (const o of stale) if (o.stripe_session_id) await stripe().checkout.sessions.expire(o.stripe_session_id).catch(() => {});
+    await admin.from("order_status_history").insert(stale.map((o) => ({ order_id: o.id, status: "cancelled", note: "Replaced by a newer checkout" })));
+  }
   const { data: order, error } = await admin
     .from("orders")
     .insert({
@@ -72,6 +83,8 @@ export async function POST(req: Request) {
       contact_phone: flow.contactPhone,
       status: free ? "requested" : "awaiting_payment",
       source,
+      county: flow.state === "AZ" ? flow.county || null : null,
+      terms_accepted_at: new Date().toISOString(),
     })
     .select("id")
     .single();
@@ -84,7 +97,11 @@ export async function POST(req: Request) {
 
   const site = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin;
   // Free reviews only: no payment, go straight to the portal.
-  if (free) return NextResponse.json({ url: `${site}/portal?requested=${order.id}` });
+  if (free) {
+    await notifyNewOrder({ id: order.id, business: flow.businessName, client: flow.contactName, email: user.email, phone: flow.contactPhone, status: "requested", totalCents: 0, services: flow.addons });
+    await notifyClient(user.email, flow.contactName, "requested");
+    return NextResponse.json({ url: `${site}/portal?requested=${order.id}` });
+  }
   const chargeable = [...totals.lines, ...(totals.stateFee?.cents ? [totals.stateFee] : [])].filter((l) => (l.cents ?? 0) > 0);
 
   try {

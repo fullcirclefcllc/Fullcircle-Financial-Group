@@ -3,8 +3,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { GuideAvatar, Icon } from "@/components/brand";
+import { HoldingEducation } from "@/components/HoldingEducation";
 import {
-  addonsForPath, computeTotals, DRAFT_KEY, emptyFlow, isFreeRequest, money, packageLabel, STEP_TITLES, validateStep,
+  addonsForPath, computeTotals, DRAFT_KEY, emptyFlow, isFreeRequest, money, packageLabel, scorpConflict, STEP_TITLES, validateStep,
   type AddonPrice, type FlowData, type Offer, type Path, type StateFee,
 } from "@/lib/formation";
 
@@ -82,6 +83,9 @@ export default function FormationFlow({
   const growthAddons = addons.filter((a) => a.grp === "growth");
   const freeRequest = isFreeRequest(totals);
   const holdingPrice = prices.find((p) => p.key === "holding_addon")?.price_cents ?? null;
+  const holdingPkg = prices.find((p) => p.key === (path === "holding" ? "holding_package" : "holding_addon"))?.price_cents ?? null;
+  const renewalCents = prices.find((p) => p.key === "ra_renewal")?.price_cents ?? null;
+  const renewal = renewalCents == null ? null : money(renewalCents);
   const set = (patch: Partial<FlowData>) => { setError(null); setFlow((f) => ({ ...f, ...patch })); };
   const toggleAddon = (key: string, on?: boolean) =>
     setFlow((f) => {
@@ -193,6 +197,7 @@ export default function FormationFlow({
               <textarea id="bp" rows={3} className="input h-auto py-3" value={flow.businessPurpose}
                 onChange={(e) => set({ businessPurpose: e.target.value })} placeholder="One or two sentences is plenty" />
             </div>
+            {path === "holding" && <HoldingEducation holdingPrice={money(holdingPkg)} renewal={renewal} />}
           </div>
         )}
 
@@ -208,6 +213,29 @@ export default function FormationFlow({
               <>
                 <ChoiceCard selected={flow.state === "AZ"} onClick={() => set({ state: "AZ" })}
                   title="Arizona" sub={path === "existing" ? "Registered in Arizona" : "Where you live and do business"} />
+                {path === "new_llc" && flow.state === "AZ" && (
+                  <fieldset className="card flex flex-col gap-2 p-4">
+                    <legend className="sr-only">Arizona county</legend>
+                    <div className="text-[15px] font-semibold">Which county is your business in?</div>
+                    <div className="grid grid-cols-3 gap-2">
+                      {([["maricopa", "Maricopa"], ["pima", "Pima"], ["other", "Another county"]] as const).map(([k, label]) => (
+                        <button key={k} type="button" aria-pressed={flow.county === k} onClick={() => set({ county: k })}
+                          className={`min-h-12 rounded-xl px-2 text-sm font-semibold ${flow.county === k ? "bg-navy text-cream" : "border border-cream-border bg-white"}`}>
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                    {flow.county === "other" && (
+                      <p className="text-xs leading-relaxed text-muted">
+                        Arizona requires LLCs outside Maricopa and Pima counties to publish a notice in a local newspaper within 60 days of approval.
+                        We&apos;ll arrange it for you. The cost depends on the newspaper.
+                      </p>
+                    )}
+                    {(flow.county === "maricopa" || flow.county === "pima") && (
+                      <p className="text-xs text-muted">Good news: no newspaper publication is needed in your county.</p>
+                    )}
+                  </fieldset>
+                )}
                 <div className={`card flex flex-col gap-2 p-4 ${flow.state !== "AZ" ? "ring-2 ring-navy" : "border border-cream-border"}`}>
                   <label htmlFor="st" className="text-[15px] font-semibold">Another state</label>
                   <select id="st" className="input" value={flow.state === "AZ" ? "" : flow.state}
@@ -323,6 +351,9 @@ export default function FormationFlow({
                 </div>
               </fieldset>
             )}
+            {path !== "holding" && launchAddons.some((a) => a.key === "holding_addon") && (
+              <HoldingEducation holdingPrice={money(holdingPrice)} renewal={renewal} />
+            )}
             {totals.quoted.length > 0 && (
               <p className="text-xs text-muted">Items marked &quot;Quoted&quot; aren&apos;t charged today. We&apos;ll confirm the price with you.</p>
             )}
@@ -339,7 +370,7 @@ export default function FormationFlow({
               <div className="font-display text-xl">{flow.businessName || "Your business"}</div>
               {path === "new_llc" && (
                 <ul className="flex flex-col gap-1.5 text-[13px] text-mist">
-                  {["Articles of organization filed for you", "Registered agent, first year", "S-corp election", "Lifetime client portal"].map((t) => (
+                  {["Articles of organization filed for you", "Registered agent, first year", "S-corp election (we prepare it, you sign)", "Lifetime client portal"].map((t) => (
                     <li key={t} className="flex items-center gap-2"><Icon.Check size={16} className="text-gold" />{t}</li>
                   ))}
                 </ul>
@@ -372,6 +403,27 @@ export default function FormationFlow({
                 <div key={l.key} className="flex justify-between text-muted"><span>{l.label}</span><span>Quoted</span></div>
               ))}
             </div>
+            {scorpConflict(flow) && (
+              <div role="note" className="rounded-xl border-l-4 border-gold bg-white px-3 py-2.5 text-sm leading-relaxed">
+                <strong>Heads up on the S-corp election.</strong> With more than one owner, a holding company is taxed as a partnership,
+                and a partnership can&apos;t own an S-corp. We&apos;ll go over your options on your strategy call before filing anything with the IRS.
+              </div>
+            )}
+            {(path === "holding" || flow.addons.includes("holding_addon") || path === "new_llc") && (
+              <div className="text-xs leading-relaxed text-muted">
+                <strong className="text-navy">Ongoing costs after this order:</strong>{" "}
+                {path === "new_llc" && "Arizona has no annual report fee for LLCs. "}
+                {(path === "holding" || flow.addons.includes("holding_addon")) && "Wyoming charges an annual report fee of at least $60 a year. "}
+                {path !== "existing" && `The registered agent is free for the first year${renewal ? `, then ${renewal} a year` : ", then renews yearly"}.`}
+              </div>
+            )}
+            <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+              <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-navy" checked={flow.termsAccepted} onChange={(e) => set({ termsAccepted: e.target.checked })} />
+              <span>
+                I agree to the <a href="/terms" target="_blank" className="font-semibold underline">Terms of Service</a> and{" "}
+                <a href="/privacy" target="_blank" className="font-semibold underline">Privacy Policy</a>, and I authorize Full Circle Formations to file on my behalf.
+              </span>
+            </label>
             <p className="text-xs leading-relaxed text-muted">
               Full Circle Formations is a filing service, not a law firm, and doesn&apos;t give legal or tax advice. Questions?{" "}
               {bookingUrl && <a href={bookingUrl} target="_blank" rel="noreferrer" className="font-semibold text-navy underline">Book a call</a>}
