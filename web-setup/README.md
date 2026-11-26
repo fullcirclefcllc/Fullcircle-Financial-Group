@@ -22,6 +22,7 @@ FullCircle Agency OS duplicates the operating model used by top IMOs/FMOs (Symme
 
 | Path | Purpose |
 |------|---------|
+| [`app.html`](app.html) | **Working console** — KPI command center (auto red/yellow/green), drag-and-drop product + recruiting pipelines with SLA aging, gated training academy, 14-day build tracker, revenue + buyer-ROI model. Saves in browser; export/import JSON. |
 | [`index.html`](index.html) | Clickable map of the OS (open in browser) |
 | [`agency/mission-vision-core-values.md`](agency/mission-vision-core-values.md) | Mission, vision, core values, agency promise |
 | [`agency/operating-model.md`](agency/operating-model.md) | Career vs IMO vs aggregator vs team-building research |

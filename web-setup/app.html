@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agency OS Console</title>
+<meta name="description" content="FullCircle Agency OS — working console: KPI command center, product pipelines, recruiting, training academy, 14-day build tracker and revenue calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1F44; --navy-deep:#06142e; --navy-raise:#10295a; --gold:#C9A646; --gold-soft:rgba(201,166,70,.18);
+  --cream:#F5EFE0; --muted:rgba(245,239,224,.68); --line:rgba(201,166,70,.22);
+  --green:#4fb286; --yellow:#e0b341; --red:#d9645a;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;background:var(--navy);color:var(--cream);line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,.display,.num{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.02em}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600}
+a{color:var(--gold)}
+
+/* Layout */
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--navy-deep);border-right:1px solid var(--line);padding:1.5rem 1rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:1.5rem}
+.brand{display:flex;align-items:center;gap:.7rem;padding:0 .4rem}
+.brand b{font-family:'Cinzel',serif;font-size:1rem;line-height:1.15;display:block}
+.brand small{color:var(--muted);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase}
+.nav{display:flex;flex-direction:column;gap:.25rem}
+.nav button{display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:.6rem .8rem;cursor:pointer;font-size:1.05rem;color:var(--muted);transition:.15s}
+.nav button svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6}
+.nav button:hover{color:var(--cream);background:rgba(245,239,224,.04)}
+.nav button[aria-current="page"]{color:var(--cream);background:var(--gold-soft);border-color:var(--line)}
+.nav button[aria-current="page"] svg{stroke:var(--gold)}
+.side-foot{margin-top:auto;font-size:.85rem;color:var(--muted);padding:0 .4rem;display:flex;flex-direction:column;gap:.5rem}
+.side-foot .row{display:flex;gap:.4rem;flex-wrap:wrap}
+
+main{padding:2rem clamp(16px,3.5vw,3rem) 4rem;min-width:0}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.page-head h1{font-size:clamp(1.5rem,3vw,2.1rem);margin-top:.3rem}
+.page-head p{color:var(--muted);max-width:680px;font-size:1.08rem}
+section[hidden]{display:none}
+
+.card{background:linear-gradient(180deg,rgba(245,239,224,.055),rgba(245,239,224,.025));border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem}
+.card h3{font-size:1rem;margin-bottom:.6rem}
+.grid{display:grid;gap:1rem}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.stack{display:flex;flex-direction:column;gap:1rem}
+
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:999px;padding:.5rem 1.1rem;font-family:'Cinzel',serif;font-weight:600;font-size:.8rem;letter-spacing:.08em;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--line)}
+.btn.sm{padding:.3rem .75rem;font-size:.7rem}
+.btn:focus-visible,.nav button:focus-visible,input:focus-visible,select:focus-visible,.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Hero metric */
+.metric .num{font-size:1.7rem;color:var(--cream);margin:.2rem 0}
+.metric .sub{color:var(--muted);font-size:.95rem}
+.rag{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-family:'Cinzel',serif;letter-spacing:.08em;padding:.15rem .55rem;border-radius:999px;border:1px solid}
+.rag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.rag.g{color:var(--green);border-color:rgba(79,178,134,.4)}
+.rag.y{color:var(--yellow);border-color:rgba(224,179,65,.4)}
+.rag.r{color:var(--red);border-color:rgba(217,100,90,.45)}
+.rag.n{color:var(--muted);border-color:var(--line)}
+
+.kpi-table{width:100%;border-collapse:collapse;font-size:1rem}
+.kpi-table th{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line);font-weight:600}
+.kpi-table td{padding:.55rem .4rem;border-bottom:1px solid rgba(201,166,70,.1);vertical-align:middle}
+.kpi-table td.v{font-family:'Cinzel',serif;white-space:nowrap}
+.kpi-table td.t{color:var(--muted);white-space:nowrap}
+.table-wrap{overflow-x:auto}
+
+.field{display:flex;flex-direction:column;gap:.25rem}
+.field label{font-size:.85rem;color:var(--muted)}
+.field input,.field select,.inline-input{background:rgba(6,20,46,.7);border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem;width:100%;font-size:1rem}
+.inputs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.75rem}
+details.card summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"+";font-family:'Cinzel',serif;color:var(--gold);font-size:1.2rem}
+details[open].card summary::after{content:"–"}
+details.card[open] summary{margin-bottom:1rem}
+
+.mixbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:rgba(245,239,224,.08);margin:.6rem 0}
+.mixbar span{display:block;height:100%}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.35rem;vertical-align:middle}
+
+/* Tabs */
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.tab{background:transparent;border:1px solid var(--line);border-radius:999px;padding:.35rem .95rem;cursor:pointer;color:var(--muted);font-size:1rem}
+.tab[aria-selected="true"]{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:600}
+
+/* Kanban */
+.board-meta{display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem;color:var(--muted)}
+.board-meta b{font-family:'Cinzel',serif;color:var(--cream);font-weight:600}
+.board{display:flex;gap:.8rem;overflow-x:auto;padding-bottom:1rem;scroll-snap-type:x proximity}
+.col{flex:0 0 240px;background:rgba(6,20,46,.55);border:1px solid rgba(201,166,70,.14);border-radius:12px;display:flex;flex-direction:column;max-height:70vh;scroll-snap-align:start}
+.col.over{border-color:var(--gold);background:rgba(201,166,70,.08)}
+.col-head{padding:.7rem .8rem .5rem;border-bottom:1px solid rgba(201,166,70,.12)}
+.col-head .n{font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.06em;display:flex;justify-content:space-between;gap:.5rem}
+.col-head .s{font-size:.85rem;color:var(--muted)}
+.col.won .col-head .n{color:var(--green)} .col.lost .col-head .n{color:var(--red)}
+.col-body{padding:.6rem;display:flex;flex-direction:column;gap:.5rem;overflow-y:auto;min-height:60px}
+.deal{background:var(--navy-raise);border:1px solid rgba(201,166,70,.18);border-radius:10px;padding:.6rem .7rem;cursor:grab}
+.deal:active{cursor:grabbing}
+.deal .t{font-weight:600;font-size:1.02rem;line-height:1.25}
+.deal .m{display:flex;justify-content:space-between;align-items:center;font-size:.88rem;color:var(--muted);margin-top:.2rem;gap:.4rem}
+.deal .m .val{font-family:'Cinzel',serif;color:var(--gold);font-size:.8rem}
+.deal .age.late{color:var(--red)}
+.deal select{margin-top:.45rem;font-size:.85rem;padding:.2rem .3rem;width:100%;background:var(--navy-deep);border:1px solid var(--line);border-radius:6px}
+.deal .x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1rem;line-height:1}
+.add-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:.5rem;margin-bottom:1rem}
+
+/* Academy */
+.track{padding:1.1rem 1.2rem}
+.track-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.8rem}
+.progress{height:6px;border-radius:999px;background:rgba(245,239,224,.08);overflow:hidden;margin:.4rem 0 .8rem}
+.progress span{display:block;height:100%;background:var(--gold);transition:width .3s}
+.course{display:flex;align-items:flex-start;gap:.7rem;padding:.5rem 0;border-top:1px solid rgba(201,166,70,.1)}
+.course input{margin-top:.3rem;accent-color:var(--gold);width:17px;height:17px;flex:none}
+.course .meta{font-size:.88rem;color:var(--muted)}
+.course.locked{opacity:.45}
+.course.locked .meta::before{content:"Locked · "}
+
+/* Build */
+.ring{--p:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(245,239,224,.08) 0);display:grid;place-items:center;flex:none}
+.ring div{width:96px;height:96px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-family:'Cinzel',serif;font-size:1.4rem}
+.day{padding:1rem 1.1rem}
+.day-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.4rem}
+.day-head h3{margin:0;font-size:.92rem}
+.day-head span{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.day.done{border-color:rgba(79,178,134,.45)}
+.task{display:flex;gap:.6rem;align-items:flex-start;padding:.28rem 0;font-size:1rem;cursor:pointer}
+.task input{margin-top:.3rem;accent-color:var(--gold);flex:none}
+.task.checked span{color:var(--muted);text-decoration:line-through}
+
+/* ROI */
+.big{font-family:'Cinzel',serif;font-size:clamp(1.6rem,3vw,2.3rem);color:var(--gold)}
+.split{display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid rgba(201,166,70,.1);gap:1rem}
+.split span:last-child{font-family:'Cinzel',serif;white-space:nowrap}
+.note{color:var(--muted);font-size:.9rem;margin-top:.8rem}
+
+.toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;visibility:hidden;background:var(--gold);color:var(--navy);padding:.55rem 1.2rem;border-radius:999px;font-family:'Cinzel',serif;font-size:.8rem;transition:.25s;z-index:50}
+.toast.on{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+
+/* Mobile */
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  aside{position:sticky;top:0;height:auto;z-index:20;padding:.7rem 16px;flex-direction:row;align-items:center;gap:.8rem;overflow-x:auto}
+  .brand small,.side-foot{display:none}
+  .brand b{font-size:.85rem;white-space:nowrap}
+  .nav{flex-direction:row;gap:.3rem}
+  .nav button{padding:.45rem .6rem;font-size:.95rem;white-space:nowrap}
+  .nav button span{display:none}
+  .nav button[aria-current="page"] span{display:inline}
+  main{padding:1.4rem 16px 4rem}
+  .add-row{grid-template-columns:1fr 1fr}
+  .add-row input:first-child{grid-column:1/-1}
+  .col{flex-basis:78vw}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#C9A646" stroke-width="1.4"/><ellipse cx="20" cy="20" rx="17" ry="6.5" fill="none" stroke="#C9A646" stroke-width="1" transform="rotate(-28 20 20)" opacity=".7"/><circle cx="20" cy="20" r="4" fill="#C9A646"/></svg>
+      <div><b>Agency OS</b><small>FullCircle</small></div>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <button data-view="command"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Command Center</span></button>
+      <button data-view="pipelines"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg><span>Product Pipelines</span></button>
+      <button data-view="recruiting"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 8v6M14 11h6"/></svg><span>Recruiting</span></button>
+      <button data-view="academy"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg><span>Academy</span></button>
+      <button data-view="build"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>14-Day Build</span></button>
+      <button data-view="revenue"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Revenue Model</span></button>
+    </nav>
+    <div class="side-foot">
+      <div>Saved in this browser.</div>
+      <div class="row">
+        <button class="btn ghost sm" id="exportBtn">Export</button>
+        <label class="btn ghost sm" for="importFile">Import</label>
+        <input type="file" id="importFile" accept="application/json" hidden>
+      </div>
+      <button class="btn ghost sm" id="resetBtn" style="align-self:flex-start">Reset to sample</button>
+      <a href="index.html">← Document map</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- COMMAND CENTER -->
+    <section data-section="command">
+      <div class="page-head">
+        <div><p class="eyebrow">Tier 1 · Executive</p><h1>Command Center</h1>
+        <p>Key in this month's numbers from GHL. Every KPI scores itself against the MDRT-grade thresholds in the spec.</p></div>
+        <div class="field" style="min-width:170px"><label for="monthLabel">Reporting month</label><input id="monthLabel" type="month"></div>
+      </div>
+      <div class="grid g4" id="heroMetrics"></div>
+      <div class="grid g2" style="margin-top:1rem">
+        <div class="card">
+          <h3>Product Mix</h3>
+          <div class="mixbar" id="mixBar"></div>
+          <div class="legend" id="mixLegend"></div>
+          <p class="note">Targets: Term 30–40% · Whole 20–25% · IUL 25–35%.</p>
+        </div>
+        <div class="card">
+          <h3>This Week's Focus</h3>
+          <ul id="focusList" style="list-style:none;display:flex;flex-direction:column;gap:.5rem"></ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>KPI Scorecard</h3>
+        <div class="table-wrap"><table class="kpi-table"><thead><tr><th>KPI</th><th>Actual</th><th>Target</th><th>Status</th></tr></thead><tbody id="kpiBody"></tbody></table></div>
+      </div>
+      <details class="card" style="margin-top:1rem" open>
+        <summary><h3 style="margin:0">Monthly Inputs</h3></summary>
+        <div class="inputs" id="kpiInputs"></div>
+      </details>
+    </section>
+
+    <!-- PIPELINES -->
+    <section data-section="pipelines" hidden>
+      <div class="page-head"><div><p class="eyebrow">Tier 3 · Product boards</p><h1>Product Pipelines</h1>
+      <p>Separate boards so Term volume never hides IUL case quality. Drag a deal to move it, or use the stage menu on a phone.</p></div></div>
+      <div class="tabs" role="tablist" id="productTabs"></div>
+      <div id="productBoard"></div>
+    </section>
+
+    <!-- RECRUITING -->
+    <section data-section="recruiting" hidden>
+      <div class="page-head"><div><p class="eyebrow">Growth engine</p><h1>Recruiting</h1>
+      <p>Recruit agencies, not just agents. Agency deals carry the setup fee; agent deals carry headcount.</p></div></div>
+      <div class="tabs" role="tablist" id="recruitTabs"></div>
+      <div id="recruitBoard"></div>
+    </section>
+
+    <!-- ACADEMY -->
+    <section data-section="academy" hidden>
+      <div class="page-head"><div><p class="eyebrow">Certification gates</p><h1>Training Academy</h1>
+      <p>Compliance → Term → Whole Life / IUL. A course unlocks only when its gate is cleared, the same way the GHL workflow blocks pipeline access.</p></div>
+      <div class="field" style="min-width:200px"><label for="agentSelect">Agent</label><select id="agentSelect"></select></div></div>
+      <div class="grid g4" id="certSummary" style="margin-bottom:1rem"></div>
+      <div class="grid g2" id="tracks"></div>
+      <div class="card" style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:end">
+        <div class="field" style="flex:1;min-width:200px"><label for="newAgent">Add an agent</label><input id="newAgent" placeholder="Agent name"></div>
+        <button class="btn" id="addAgentBtn">Add agent</button>
+      </div>
+    </section>
+
+    <!-- BUILD -->
+    <section data-section="build" hidden>
+      <div class="page-head"><div><p class="eyebrow">Turnkey deploy</p><h1>14-Day Build Tracker</h1>
+      <p>The GHL snapshot build, day by day. Check tasks off as you go; the snapshot ships when every box is ticked.</p></div></div>
+      <div class="card" style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem">
+        <div class="ring" id="buildRing"><div id="buildPct">0%</div></div>
+        <div class="stack" style="gap:.3rem">
+          <div class="eyebrow">Status</div>
+          <div class="display" style="font-size:1.3rem" id="buildStatus"></div>
+          <div style="color:var(--muted)" id="buildNext"></div>
+        </div>
+      </div>
+      <div class="grid g3" id="buildDays"></div>
+    </section>
+
+    <!-- REVENUE -->
+    <section data-section="revenue" hidden>
+      <div class="page-head"><div><p class="eyebrow">Sell the system</p><h1>Revenue Model</h1>
+      <p>What Agency OS earns you, and what it earns the agency that buys it. Use the second half live on a demo call.</p></div></div>
+      <div class="grid g2">
+        <div class="card stack">
+          <h3>Your book — Agency OS sales</h3>
+          <div class="inputs" id="revInputs"></div>
+          <div>
+            <div class="split"><span>Setup fees collected</span><span id="rSetup"></span></div>
+            <div class="split"><span>Sub-account MRR</span><span id="rMrr"></span></div>
+            <div class="split"><span>GHL Agency Pro cost</span><span id="rCost"></span></div>
+            <div class="split"><span>Net monthly recurring</span><span id="rNet"></span></div>
+          </div>
+          <div><div class="eyebrow">First 12 months</div><div class="big" id="r12"></div></div>
+          <p class="note" id="rGoal"></p>
+        </div>
+        <div class="card stack">
+          <h3>Buyer ROI — the agency's view</h3>
+          <div class="inputs" id="roiInputs"></div>
+          <div>
+            <div class="split"><span>Placed apps / yr today</span><span id="bNow"></span></div>
+            <div class="split"><span>Placed apps / yr with OS</span><span id="bWith"></span></div>
+            <div class="split"><span>Added premium / yr</span><span id="bAdd"></span></div>
+            <div class="split"><span>Year-1 OS cost</span><span id="bCost"></span></div>
+          </div>
+          <div><div class="eyebrow">Return on the system</div><div class="big" id="bRoi"></div></div>
+          <p class="note">Illustrative only. Placement and persistency lifts are agency-specific; no result is guaranteed.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- Reference data (mirrors web-setup/ghl/*.md) ---------- */
+const PIPELINES = {
+  term:{name:'Term Life',stages:['New Lead','Contacted','Needs Analysis Scheduled','Needs Analysis Complete','Quote Presented','Application Started','App Submitted','Underwriting','Placed','Lost'],sla:[1,2,3,2,5,3,14,21,0,0]},
+  whole:{name:'Whole Life',stages:['New Lead','Contacted','Discovery Scheduled','Needs Analysis Complete','Illustration Requested','Illustration Presented','Quote Accepted','App Submitted','Underwriting','Placed','Lost'],sla:[1,2,3,3,5,7,3,14,28,0,0]},
+  iul:{name:'IUL',stages:['New Lead','Contacted','Discovery Scheduled','Needs Analysis Complete','Illustration Requested','Illustration Review','Illustration Presented','Quote Accepted','App Submitted','Underwriting','Placed','Lost'],sla:[1,2,3,3,5,2,7,3,14,35,0,0]},
+  annuity:{name:'Annuities',stages:['New Lead','Contacted','Discovery Scheduled','Needs Analysis Complete','Illustration Requested','Illustration Presented','App Submitted','Issued / Delivered','In-Force (Placed)','Lost'],sla:[1,2,3,3,5,7,14,21,0,0]},
+  retention:{name:'Retention',stages:['Review Due','Review Scheduled','Review Complete','At-Risk Identified','Retention Outreach','Saved','Lapsed','Win-Back'],sla:[14,7,0,3,14,0,0,90]},
+  agency:{name:'Agency Recruiting',stages:['Prospect Identified','Outreach Sent','Responded','Qualification Call Scheduled','Qualified','Demo Completed','Proposal Sent','Agreement Signed','Sub-Account Provisioned','Onboarding Complete','Lost'],sla:[3,2,3,5,3,5,7,3,7,90,0]},
+  agent:{name:'Agent Recruiting',stages:['Prospect','Contacted','Interest Confirmed','Interview Scheduled','Interview Complete','Offer Extended','Contracting','Appointed','Certified & Active','Lost'],sla:[3,2,3,5,3,5,14,21,30,0]}
+};
+const WON = /^(Placed|In-Force|Saved|Agreement Signed|Sub-Account Provisioned|Onboarding Complete|Certified & Active|Review Complete)/;
+const LOST = /^(Lost|Lapsed)$/;
+
+const TRACKS = [
+  {id:'start',name:'Getting Started',courses:[['welcome','Welcome to Agency OS',30],['crm','CRM Fundamentals',45],['week1','Your First Week',20]],gate:[]},
+  {id:'comp',name:'Compliance & Licensing',courses:[['naic','NAIC Suitability Standards',60],['tcpa','TCPA & Outreach Compliance',30],['docs','Documentation Requirements',45],['lic','License Maintenance',20]],gate:['start']},
+  {id:'term',name:'Term Life',courses:[['tf','Term Foundations',60],['ts','Term Sales Process',45],['to','Term Objection Handling',30],['ta','Term Application Mastery',30]],gate:['comp']},
+  {id:'whole',name:'Whole Life',courses:[['wa','Whole Life Architecture',75],['ir','Illustration Reading',60],['wc','Whole Life Case Studies',45],['eb','Estate & Business Applications',45]],gate:['term']},
+  {id:'iul',name:'IUL Mastery',courses:[['if','IUL Fundamentals',90],['im','IUL Illustration Mastery',75],['is','IUL Suitability Deep Dive',60],['icd','IUL Case Design',90],['icl','IUL Compliance Lab',60]],gate:['term']}
+];
+
+const BUILD = [
+  ['Account Architecture',['Create master agency account','Configure sub-account template','Set custom menu links per tab architecture','Create Media Storage folder structure']],
+  ['Custom Fields & Tags',['Import Contact fields','Import Opportunity fields','Create all tags','Build Smart Lists']],
+  ['Pipelines',['Term Life pipeline (10 stages)','Whole Life pipeline (11 stages)','IUL pipeline (12 stages)','Agent Recruitment pipeline','Agency Recruitment pipeline','Retention pipeline']],
+  ['Forms',['Term Needs Analysis form','Whole Life Financial Discovery form','IUL Pre-Qual + Needs Analysis form','Agent recruiting application','Agency partner application','Suitability acknowledgment form','TCPA checkbox + hidden UTM on every public form']],
+  ['Workflows · Part 1',['New lead round-robin by certification','Needs analysis → confirmation sequence','Quote presented → 3-touch follow-up','App submitted → client status update','Policy placed → book + 11-month review trigger']],
+  ['Workflows · Part 2',['Agent onboarding sequence (7 emails / 14 days)','Agency provisioning (agreement → sub-account)','License expiration alerts 90/60/30','At-risk retention save sequence','Weekly KPI scorecard email (Mon 7am)']],
+  ['Compliance Workflows',['Certification gate blocks pipeline access','Suitability doc missing → compliance alert','NIGO flag → manager notification','TCPA consent capture on all forms']],
+  ['Training Academy',['Create membership site','Build course structure','Upload Getting Started + Compliance courses','Configure certification automations']],
+  ['Marketing Assets',['Term lead capture funnel','Whole Life funnel','IUL funnel (qualified / not-qualified thank-you)','Agency recruitment landing page','Agent recruitment landing page','Email + SMS templates from library']],
+  ['Dashboards',['Executive KPI dashboard','Agent personal dashboard','Term / Whole / IUL product dashboards','Compliance alert dashboard']],
+  ['Calendars',['Discovery call calendar (30 min)','Illustration review calendar (15 min)','Agency demo calendar (45 min)','Agent interview calendar (30 min)','Round-robin assignment rules']],
+  ['Test Data & QA',['Create 5 test contacts','Full Term pipeline test (lead → placed)','Agent onboarding workflow test','Verify certification gates','Verify KPI widgets populate']],
+  ['Snapshot Export',['Export snapshot FullCircle-Agency-OS-v1.0','Document included assets in snapshot README','Test import into blank sub-account','Verify workflows active after import']],
+  ['Go Live',['Agency recruitment funnel live','Stripe products: Starter $2,997 / Growth $7,500','Sales deck linked in recruitment pipeline','Support channel configured','First agency partner onboarding scheduled']]
+];
+
+const KPI_INPUTS = [
+  ['leads','Leads',420],['booked','Appointments booked',118],['shown','Appointments shown',86],
+  ['submitted','Apps submitted',64],['placed','Apps placed',49],['premium','Placed premium ($)',612000],
+  ['term','Term apps',24],['whole','Whole Life apps',14],['iul','IUL apps',19],['annuity','Annuity apps',7],
+  ['cohort13','Placed 13 months ago',52],['inforce13','Still in force from that cohort',47],
+  ['inforce','Policies in force',610],['lapsed','Lapsed this period',41],['chargebacks','Chargebacks',2],
+  ['agents','Active agents',22],['licensed','Agents fully licensed',22],['nigo','NIGO apps',5],
+  ['adspend','Ad spend ($)',14800],['touchMin','Avg minutes to first touch',4]
+];
+
+/* ---------- State ---------- */
+const KEY='fcos-agency-console-v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
+function sample(){
+  const kpi={};KPI_INPUTS.forEach(([k,,v])=>kpi[k]=v);
+  const D=(name,value,stage,age)=>({id:Math.random().toString(36).slice(2,9),name,value,stage,since:daysAgo(age)});
+  return {
+    month:new Date().toISOString().slice(0,7),kpi,
+    deals:{
+      term:[D('Sample · R. Alvarez',1100,'New Lead',0),D('Sample · K. Osei',840,'Quote Presented',3),D('Sample · M. Grant',1320,'App Submitted',9),D('Sample · T. Nguyen',960,'Underwriting',25),D('Sample · L. Brooks',780,'Placed',2)],
+      whole:[D('Sample · D. Carter',6400,'Discovery Scheduled',2),D('Sample · S. Patel',9200,'Illustration Presented',8),D('Sample · J. Rivera',7800,'Underwriting',12)],
+      iul:[D('Sample · A. Thompson',18000,'Needs Analysis Complete',1),D('Sample · C. Williams',24000,'Illustration Review',4),D('Sample · P. Hayes',15500,'App Submitted',6),D('Sample · B. King',30000,'Placed',1)],
+      annuity:[D('Sample · H. Moore',120000,'Discovery Scheduled',2)],
+      retention:[D('Sample · G. Lee',2400,'Review Due',3),D('Sample · F. Diaz',1800,'At-Risk Identified',5)],
+      agency:[D('Sample · Summit Life Group',7500,'Demo Completed',2),D('Sample · Keystone Agency',2997,'Proposal Sent',9),D('Sample · Apex IMO',15000,'Qualified',1)],
+      agent:[D('Sample · N. Jordan',0,'Interview Scheduled',1),D('Sample · E. Brown',0,'Contracting',10),D('Sample · V. Scott',0,'Appointed',6)]
+    },
+    agents:{'Sample Agent':{welcome:1,crm:1,week1:1,naic:1,tcpa:1}},currentAgent:'Sample Agent',
+    build:{},
+    rev:{starter:3,growth:2,enterprise:0,subs:12,subFee:147,ghl:497},
+    roi:{agents:15,apps:6,placeNow:62,placeWith:78,avgPrem:1800,tier:7500,subs:3,subFee:147}
+  };
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.deals)S=sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(n<0?'-':'')+'$'+Math.round(Math.abs(n)).toLocaleString();
+const pct=n=>isFinite(n)?n.toFixed(1)+'%':'—';
+const div=(a,b)=>b?a/b:NaN;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
+const age=s=>Math.max(0,Math.round((new Date(today())-new Date(s))/864e5));
+
+/* ---------- Navigation ---------- */
+function go(view){
+  document.querySelectorAll('[data-section]').forEach(s=>s.hidden=s.dataset.section!==view);
+  document.querySelectorAll('.nav button').forEach(b=>b.dataset.view===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  try{localStorage.setItem(KEY+':view',view)}catch(e){}
+  if(location.hash!=='#'+view)history.replaceState(null,'','#'+view);
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+
+/* ---------- Command Center ---------- */
+function rag(v,g,y,lowerBetter){
+  if(!isFinite(v))return 'n';
+  return lowerBetter?(v<=g?'g':v<=y?'y':'r'):(v>=g?'g':v>=y?'y':'r');
+}
+const RAGTXT={g:'On track',y:'Watch',r:'Act now',n:'No data'};
+function computeKPIs(){
+  const k=S.kpi,apps=k.term+k.whole+k.iul+k.annuity;
+  return [
+    {n:'Placement ratio',v:div(k.placed,k.submitted)*100,f:pct,t:'80%+',r:[80,60]},
+    {n:'Lead → appointment',v:div(k.booked,k.leads)*100,f:pct,t:'25%+',r:[25,15]},
+    {n:'Appointment show rate',v:div(k.shown,k.booked)*100,f:pct,t:'70%+',r:[70,55]},
+    {n:'Lead → placed',v:div(k.placed,k.leads)*100,f:pct,t:'15%+',r:[15,8]},
+    {n:'13-month persistency',v:div(k.inforce13,k.cohort13)*100,f:pct,t:'90%+',r:[90,85]},
+    {n:'Lapse ratio',v:div(k.lapsed,k.inforce)*100,f:pct,t:'< 8%',r:[8,12],lo:1},
+    {n:'Chargeback rate',v:div(k.chargebacks,k.placed)*100,f:pct,t:'< 5%',r:[5,8],lo:1},
+    {n:'License compliance',v:div(k.licensed,k.agents)*100,f:pct,t:'100%',r:[100,95]},
+    {n:'NIGO rate',v:div(k.nigo,k.submitted)*100,f:pct,t:'< 10%',r:[10,15],lo:1},
+    {n:'Avg premium per placed app',v:div(k.premium,k.placed),f:money,t:'Product-dependent',r:null},
+    {n:'Revenue per producer',v:div(k.premium,k.agents),f:money,t:'$15K+/mo',r:[15000,10000]},
+    {n:'Cost per lead',v:div(k.adspend,k.leads),f:money,t:'< $50 term · < $150 IUL',r:[50,150],lo:1},
+    {n:'Speed to first touch',v:k.touchMin,f:v=>isFinite(v)?v+' min':'—',t:'< 5 min',r:[5,15],lo:1},
+    {n:'Cross-product mix (IUL share)',v:div(k.iul,apps)*100,f:pct,t:'25–35%',r:null,band:[25,35]}
+  ].map(x=>{
+    let s='n';
+    if(x.r)s=rag(x.v,x.r[0],x.r[1],x.lo);
+    else if(x.band&&isFinite(x.v))s=x.v>=x.band[0]&&x.v<=x.band[1]?'g':'y';
+    return {...x,s};
+  });
+}
+function renderInputs(){
+  $('#kpiInputs').innerHTML=KPI_INPUTS.map(([k,l])=>`<div class="field"><label for="in-${k}">${esc(l)}</label><input id="in-${k}" data-k="${k}" type="number" min="0" inputmode="decimal" value="${S.kpi[k]??0}"></div>`).join('');
+  $('#kpiInputs').oninput=e=>{const k=e.target.dataset.k;if(!k)return;S.kpi[k]=parseFloat(e.target.value)||0;save();renderCommand()};
+  $('#monthLabel').value=S.month||'';
+  $('#monthLabel').onchange=e=>{S.month=e.target.value;save()};
+}
+function renderCommand(){
+  const k=S.kpi,K=computeKPIs(),get=n=>K.find(x=>x.n===n);
+  const hero=[
+    ['Placed premium',money(k.premium),`${k.placed} placed apps`,null],
+    ['Placement ratio',pct(get('Placement ratio').v),'Target 80%+',get('Placement ratio').s],
+    ['13-mo persistency',pct(get('13-month persistency').v),'Target 90%+',get('13-month persistency').s],
+    ['Revenue / producer',money(get('Revenue per producer').v||0),`${k.agents} active agents`,get('Revenue per producer').s]
+  ];
+  $('#heroMetrics').innerHTML=hero.map(([l,v,s,r])=>`<div class="card metric"><div class="eyebrow">${l}</div><div class="num">${v}</div><div class="sub">${s} ${r?`<span class="rag ${r}">${RAGTXT[r]}</span>`:''}</div></div>`).join('');
+  $('#kpiBody').innerHTML=K.map(x=>`<tr><td>${x.n}</td><td class="v">${x.f(x.v)}</td><td class="t">${x.t}</td><td><span class="rag ${x.s}">${RAGTXT[x.s]}</span></td></tr>`).join('');
+  const mix=[['Term',k.term,'#C9A646'],['Whole Life',k.whole,'#F5EFE0'],['IUL',k.iul,'#6f8fd1'],['Annuity',k.annuity,'#4fb286']],tot=mix.reduce((a,m)=>a+m[1],0)||1;
+  $('#mixBar').innerHTML=mix.map(m=>`<span style="width:${m[1]/tot*100}%;background:${m[2]}" title="${m[0]}"></span>`).join('');
+  $('#mixLegend').innerHTML=mix.map(m=>`<span><i style="background:${m[2]}"></i>${m[0]} ${(m[1]/tot*100).toFixed(0)}%</span>`).join('');
+  const reds=K.filter(x=>x.s==='r'),yel=K.filter(x=>x.s==='y');
+  const tips={'Placement ratio':'Audit apps stuck in underwriting; tighten pre-qual on Needs Analysis.','13-month persistency':'Service/comms problem — trigger 11-month reviews and at-risk outreach now.','Lapse ratio':'Run the retention save sequence on every at-risk tag this week.','Lead → appointment':'Speed to lead + 3-touch SMS; review script on first call.','Appointment show rate':'Add 24h + 1h reminders and a pre-call video.','NIGO rate':'Re-run Term Application Mastery with flagged agents.','License compliance':'Agents without license cannot hold leads — reassign today.','Chargeback rate':'Review chargebacks by agent; check suitability docs.','Cost per lead':'Cut the worst ad set; shift spend to referral/partner channels.','Speed to first touch':'Turn on instant SMS on new-lead workflow.','Revenue per producer':'Coach the bottom quartile on weekly conversations.','Lead → placed':'Find the leakiest stage on the product boards.'};
+  const items=[...reds,...yel].slice(0,4);
+  $('#focusList').innerHTML=items.length?items.map(x=>`<li><span class="rag ${x.s}">${x.n}</span><div style="margin-top:.2rem">${tips[x.n]||'Review against spec.'}</div></li>`).join(''):'<li>Every KPI is green. Raise the target or recruit.</li>';
+}
+
+/* ---------- Kanban ---------- */
+const boardState={product:'term',recruit:'agency'};
+function renderTabs(el,keys,stateKey,renderFn){
+  el.innerHTML=keys.map(k=>`<button class="tab" role="tab" aria-selected="${boardState[stateKey]===k}" data-k="${k}">${PIPELINES[k].name}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('.tab');if(!b)return;boardState[stateKey]=b.dataset.k;renderTabs(el,keys,stateKey,renderFn);renderFn()};
+}
+function renderBoard(container,pid){
+  const P=PIPELINES[pid],deals=S.deals[pid]||(S.deals[pid]=[]);
+  const open=deals.filter(d=>!WON.test(d.stage)&&!LOST.test(d.stage)),won=deals.filter(d=>WON.test(d.stage));
+  const valLabel=pid==='agency'?'Setup fee ($)':pid==='agent'?'Expected annual premium ($)':pid==='annuity'?'Premium deposit ($)':'Annual premium ($)';
+  const stuck=deals.filter(d=>{const i=P.stages.indexOf(d.stage);return P.sla[i]&&age(d.since)>P.sla[i]}).length;
+  container.innerHTML=`
+    <div class="board-meta"><span>Open <b>${open.length}</b></span><span>Open value <b>${money(open.reduce((a,d)=>a+(+d.value||0),0))}</b></span><span>Won <b>${won.length}</b> · <b>${money(won.reduce((a,d)=>a+(+d.value||0),0))}</b></span><span>Past SLA <b style="color:${stuck?'var(--red)':'inherit'}">${stuck}</b></span></div>
+    <form class="add-row" data-add>
+      <input class="inline-input" name="name" placeholder="Name" required aria-label="Name">
+      <input class="inline-input" name="value" type="number" min="0" placeholder="${valLabel}" aria-label="${valLabel}">
+      <select class="inline-input" name="stage" aria-label="Stage">${P.stages.map(s=>`<option>${esc(s)}</option>`).join('')}</select>
+      <button class="btn" type="submit">Add</button>
+    </form>
+    <div class="board">${P.stages.map((st,i)=>{
+      const ds=deals.filter(d=>d.stage===st),sum=ds.reduce((a,d)=>a+(+d.value||0),0);
+      return `<div class="col ${WON.test(st)?'won':LOST.test(st)?'lost':''}" data-stage="${esc(st)}">
+        <div class="col-head"><div class="n"><span>${esc(st)}</span><span>${ds.length}</span></div><div class="s">${money(sum)}${P.sla[i]?` · SLA ${P.sla[i]}d`:''}</div></div>
+        <div class="col-body">${ds.map(d=>{const a=age(d.since),late=P.sla[i]&&a>P.sla[i];return `<div class="deal" draggable="true" data-id="${d.id}">
+          <div class="m" style="margin:0"><span class="t">${esc(d.name)}</span><button class="x" data-del="${d.id}" aria-label="Remove ${esc(d.name)}">×</button></div>
+          <div class="m"><span class="val">${d.value?money(d.value):'—'}</span><span class="age ${late?'late':''}">${a}d in stage</span></div>
+          <select data-move="${d.id}" aria-label="Move stage">${P.stages.map(s=>`<option ${s===d.stage?'selected':''}>${esc(s)}</option>`).join('')}</select>
+        </div>`}).join('')}</div></div>`}).join('')}</div>`;
+  const move=(id,stage)=>{const d=deals.find(x=>x.id===id);if(d&&d.stage!==stage){d.stage=stage;d.since=today();save();renderBoard(container,pid);toast('Moved to '+stage)}};
+  container.querySelector('[data-add]').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);deals.push({id:Math.random().toString(36).slice(2,9),name:f.get('name').trim(),value:+f.get('value')||0,stage:f.get('stage'),since:today()});save();renderBoard(container,pid);toast('Added')};
+  container.querySelectorAll('[data-move]').forEach(s=>s.onchange=()=>move(s.dataset.move,s.value));
+  container.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Remove this deal?'))return;S.deals[pid]=deals.filter(d=>d.id!==b.dataset.del);save();renderBoard(container,pid)});
+  container.querySelectorAll('.deal').forEach(c=>c.ondragstart=e=>{e.dataTransfer.setData('text/plain',c.dataset.id);e.dataTransfer.effectAllowed='move'});
+  container.querySelectorAll('.col').forEach(col=>{
+    col.ondragover=e=>{e.preventDefault();col.classList.add('over')};
+    col.ondragleave=()=>col.classList.remove('over');
+    col.ondrop=e=>{e.preventDefault();col.classList.remove('over');move(e.dataTransfer.getData('text/plain'),col.dataset.stage)};
+  });
+}
+const renderProduct=()=>renderBoard($('#productBoard'),boardState.product);
+const renderRecruit=()=>renderBoard($('#recruitBoard'),boardState.recruit);
+
+/* ---------- Academy ---------- */
+function trackDone(prog,t){return t.courses.every(c=>prog[c[0]])}
+function renderAcademy(){
+  const names=Object.keys(S.agents);
+  if(!S.agents[S.currentAgent])S.currentAgent=names[0];
+  $('#agentSelect').innerHTML=names.map(n=>`<option ${n===S.currentAgent?'selected':''}>${esc(n)}</option>`).join('');
+  const prog=S.agents[S.currentAgent]||{};
+  const status=TRACKS.map(t=>({t,done:trackDone(prog,t),unlocked:t.gate.every(g=>trackDone(prog,TRACKS.find(x=>x.id===g)))}));
+  const certs=[['Platform Ready','start'],['Compliance Certified','comp'],['Term Certified','term'],['IUL Certified','iul']];
+  $('#certSummary').innerHTML=certs.map(([l,id])=>{const s=status.find(x=>x.t.id===id);return `<div class="card metric"><div class="eyebrow">${l}</div><div class="num" style="font-size:1.15rem">${s.done?'Certified':s.unlocked?'In progress':'Locked'}</div><span class="rag ${s.done?'g':s.unlocked?'y':'n'}">${s.done?'Cleared':s.unlocked?'Open':'Gated'}</span></div>`}).join('');
+  $('#tracks').innerHTML=status.map(({t,done,unlocked})=>{
+    const n=t.courses.filter(c=>prog[c[0]]).length,mins=t.courses.reduce((a,c)=>a+c[2],0);
+    return `<div class="card track"><div class="track-head"><h3 style="margin:0">${t.name}</h3><span class="rag ${done?'g':unlocked?'y':'n'}">${done?'Certified':unlocked?n+'/'+t.courses.length:'Locked'}</span></div>
+      <div class="progress"><span style="width:${n/t.courses.length*100}%"></span></div>
+      ${t.courses.map(([id,name,m])=>`<label class="course ${unlocked?'':'locked'}"><input type="checkbox" data-c="${id}" ${prog[id]?'checked':''} ${unlocked?'':'disabled'}><div><div>${name}</div><div class="meta">${m} min${!unlocked&&t.gate.length?' · requires '+t.gate.map(g=>TRACKS.find(x=>x.id===g).name).join(', '):''}</div></div></label>`).join('')}
+      <p class="note">${mins} minutes total</p></div>`}).join('');
+  $('#tracks').onchange=e=>{const c=e.target.dataset.c;if(!c)return;S.agents[S.currentAgent]={...prog,[c]:e.target.checked?1:0};
+    // un-checking can re-lock later tracks: clear progress in tracks whose gate no longer holds
+    const p=S.agents[S.currentAgent];TRACKS.forEach(t=>{if(!t.gate.every(g=>trackDone(p,TRACKS.find(x=>x.id===g))))t.courses.forEach(c=>delete p[c[0]])});
+    save();renderAcademy()};
+}
+$('#agentSelect').onchange=e=>{S.currentAgent=e.target.value;save();renderAcademy()};
+$('#addAgentBtn').onclick=()=>{const n=$('#newAgent').value.trim();if(!n)return;if(!S.agents[n])S.agents[n]={};S.currentAgent=n;$('#newAgent').value='';save();renderAcademy();toast('Agent added')};
+
+/* ---------- Build tracker ---------- */
+function renderBuild(){
+  let total=0,done=0,next=null;
+  $('#buildDays').innerHTML=BUILD.map(([title,tasks],d)=>{
+    const c=tasks.filter((_,i)=>S.build[d+'-'+i]).length;total+=tasks.length;done+=c;
+    if(!next&&c<tasks.length)next=`Day ${d+1} — ${title}: ${tasks.find((_,i)=>!S.build[d+'-'+i])}`;
+    return `<div class="card day ${c===tasks.length?'done':''}"><div class="day-head"><h3>Day ${d+1} · ${title}</h3><span>${c}/${tasks.length}</span></div>
+      ${tasks.map((t,i)=>{const on=!!S.build[d+'-'+i];return `<label class="task ${on?'checked':''}"><input type="checkbox" data-t="${d}-${i}" ${on?'checked':''}><span>${esc(t)}</span></label>`}).join('')}</div>`}).join('');
+  const p=Math.round(done/total*100);
+  $('#buildRing').style.setProperty('--p',p);$('#buildPct').textContent=p+'%';
+  $('#buildStatus').textContent=p===100?'Snapshot ready to ship':`${done} of ${total} tasks complete`;
+  $('#buildNext').textContent=next?'Next: '+next:'Every task is done. Export the snapshot and book the first agency.';
+}
+$('#buildDays').onchange=e=>{const t=e.target.dataset.t;if(!t)return;S.build[t]=e.target.checked;save();renderBuild()};
+
+/* ---------- Revenue ---------- */
+const TIERS={starter:2997,growth:7500,enterprise:15000};
+function numInputs(el,defs,obj,cb){
+  el.innerHTML=defs.map(([k,l])=>`<div class="field"><label for="${el.id}-${k}">${l}</label><input id="${el.id}-${k}" data-k="${k}" type="number" min="0" value="${obj[k]}"></div>`).join('');
+  el.oninput=e=>{const k=e.target.dataset.k;if(!k)return;obj[k]=parseFloat(e.target.value)||0;save();cb()};
+}
+function renderRevenue(){
+  const r=S.rev,setup=r.starter*TIERS.starter+r.growth*TIERS.growth+r.enterprise*TIERS.enterprise,mrr=r.subs*r.subFee,net=mrr-r.ghl,y1=setup+net*12;
+  $('#rSetup').textContent=money(setup);$('#rMrr').textContent=money(mrr)+'/mo';$('#rCost').textContent='-'+money(r.ghl)+'/mo';$('#rNet').textContent=money(net)+'/mo';$('#r12').textContent=money(y1);
+  $('#rGoal').textContent=`Setup fees alone cover ${(setup/50000*100).toFixed(0)}% of a $50K sprint goal. Enterprise counted at the $15,000 floor.`;
+  const b=S.roi,yearApps=b.agents*b.apps*12,now=yearApps*b.placeNow/100,withOS=yearApps*b.placeWith/100,add=(withOS-now)*b.avgPrem,cost=b.tier+b.subs*b.subFee*12;
+  $('#bNow').textContent=Math.round(now).toLocaleString();$('#bWith').textContent=Math.round(withOS).toLocaleString();$('#bAdd').textContent=money(add);$('#bCost').textContent=money(cost);
+  $('#bRoi').textContent=cost?(add/cost).toFixed(1)+'× premium-to-cost':'—';
+}
+function initRevenue(){
+  numInputs($('#revInputs'),[['starter','Starter sales ($2,997)'],['growth','Growth sales ($7,500)'],['enterprise','Enterprise sales ($15K+)'],['subs','Live sub-accounts'],['subFee','Fee per sub-account /mo'],['ghl','GHL Agency Pro /mo']],S.rev,renderRevenue);
+  numInputs($('#roiInputs'),[['agents','Agents'],['apps','Apps / agent / mo'],['placeNow','Placement % today'],['placeWith','Placement % with OS'],['avgPrem','Avg annual premium ($)'],['tier','Setup fee paid ($)'],['subs','Sub-accounts'],['subFee','Fee per sub-account /mo']],S.roi,renderRevenue);
+  renderRevenue();
+}
+
+/* ---------- Data controls ---------- */
+$('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download=`agency-os-${today()}.json`;a.click();URL.revokeObjectURL(a.href)};
+$('#importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.deals||!d.kpi)throw 0;S=d;save();boot();toast('Imported')}catch(_){toast('Not an Agency OS export')}});e.target.value=''};
+$('#resetBtn').onclick=()=>{if(!confirm('Replace everything with sample data?'))return;S=sample();save();boot();toast('Reset to sample')};
+
+/* ---------- Boot ---------- */
+function boot(){
+  renderInputs();renderCommand();
+  renderTabs($('#productTabs'),['term','whole','iul','annuity','retention'],'product',renderProduct);renderProduct();
+  renderTabs($('#recruitTabs'),['agency','agent'],'recruit',renderRecruit);renderRecruit();
+  renderAcademy();renderBuild();initRevenue();
+}
+boot();
+let start=location.hash.slice(1);
+if(!document.querySelector(`[data-section="${start}"]`)){try{start=localStorage.getItem(KEY+':view')}catch(e){}}
+go(document.querySelector(`[data-section="${start}"]`)?start:'command');
+</script>
+</body>
+</html>
