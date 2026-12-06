@@ -1,0 +1,49 @@
+/* FullCircle Financial Group — Webinar Funnel shared styles */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+:root{--navy:#0A1F44;--navy2:#0F2A5A;--navy3:#061530;--gold:#C9A646;--gold2:#E0C46E;--cream:#F5EFE0;--ink:#1B2233;--muted:#5E6573;--line:rgba(201,166,70,.3)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.55;color:var(--ink);background:var(--cream)}
+h1,h2,h3,h4,.cz{font-family:'Cinzel',serif;letter-spacing:.02em;line-height:1.15}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.narrow{max-width:780px;margin:0 auto;padding:0 24px}
+.eyebrow{text-transform:uppercase;letter-spacing:.3em;font-size:.72rem;font-weight:700;color:var(--gold)}
+.dark{background:radial-gradient(ellipse at 80% 15%,var(--navy2),var(--navy) 55%,var(--navy3));color:var(--cream);position:relative;overflow:hidden}
+.dark p{color:rgba(245,239,224,.86)}
+.gold{color:var(--gold)}
+.sec{padding:72px 0}
+.white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.center{text-align:center}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:var(--navy);font-family:'Cinzel';font-weight:700;font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;padding:18px 34px;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn.block{display:block;width:100%;text-align:center}
+.orbits{position:absolute;right:-200px;top:-160px;width:760px;height:760px;pointer-events:none;opacity:.5}
+.orbits i{position:absolute;inset:0;border:1px solid var(--gold);border-radius:50%;opacity:.35;animation:spin 70s linear infinite}
+.orbits i:nth-child(2){inset:90px;border-style:dashed;opacity:.25;animation-direction:reverse;animation-duration:50s}
+.orbits i:nth-child(3){inset:190px;opacity:.4;animation-duration:90s}
+.orbits i::after{content:'';position:absolute;top:50%;left:-5px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.topbar{background:var(--gold);color:var(--navy);text-align:center;font-weight:700;font-size:.95rem;padding:9px 16px;letter-spacing:.04em}
+.logo-row{display:flex;align-items:center;gap:12px;padding:22px 0}
+.logo-row img{height:46px}
+.logo-row span{font-family:'Cinzel';letter-spacing:.12em;font-size:.9rem;color:var(--cream)}
+.card{background:#fff;border:1px solid var(--line);padding:28px}
+.dark .card{background:rgba(6,21,48,.6);color:var(--cream)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.check{list-style:none}
+.check li{padding:7px 0 7px 32px;position:relative}
+.check li::before{content:'✓';position:absolute;left:0;top:7px;width:22px;height:22px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:.75rem;color:var(--gold)}
+form .f{margin-bottom:12px}
+form input,form select{width:100%;padding:15px 14px;font-family:inherit;font-size:1.05rem;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.fine{font-size:.82rem;color:var(--muted);line-height:1.45}
+.dark .fine{color:rgba(245,239,224,.6)}
+.count{display:flex;gap:12px;justify-content:center;margin:18px 0}
+.count div{border:1px solid var(--line);padding:10px 14px;min-width:74px;text-align:center}
+.count b{display:block;font-family:'Cinzel';font-size:1.7rem;color:var(--gold)}
+.count small{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+footer{background:var(--navy3);color:rgba(245,239,224,.6);padding:30px 0;font-size:.85rem;text-align:center}
+footer p{max-width:860px;margin:6px auto}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}.sec{padding:52px 0}}

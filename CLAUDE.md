@@ -279,3 +279,6 @@ Turnkey GoHighLevel snapshot for IMOs/agency principals — product tabs (Term, 
 | Virtual ops team | `07_Operations/virtual-ops-team.md` |
 | GHL Agency OS | `web-setup/README.md` |
 | Case studies | `06_Brand/case-studies/` |
+| Training academy (FCFG + FCOS) | `training/index.html` |
+| Webinar funnel (Accelerator offer, deck, ads, sequences) | `05_Templates-and-Proposals/webinar-funnel/` |
+| Academy → GHL → snapshot OS playbook | `07_Operations/academy-crm-os-playbook.md` |

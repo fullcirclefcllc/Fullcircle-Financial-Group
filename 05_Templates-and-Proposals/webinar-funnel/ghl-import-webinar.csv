@@ -1,0 +1,32 @@
+type,name,key_or_detail,notes
+tag,webinar-registered,,Added by registration form
+tag,webinar-attended,,Added by Zoom/webinar integration or manual import of attendee list
+tag,webinar-no-show,,Registered but not in attendee list
+tag,webinar-replay-watched,,Trigger link on replay page
+tag,webinar-offer-click,,Trigger link on Accelerator CTA
+tag,accelerator-buyer,,Order form success
+tag,accelerator-3pay,,Payment plan buyers
+tag,dwy-applicant,,Strategy call booked from webinar
+tag,academy-member,,Granted membership access
+tag,academy-fcfg-certified,,Course completion
+tag,academy-fcos-certified,,Course completion
+custom_field,Income Band,contact.income_band,Dropdown: Under $100K / $100K-$150K / $150K-$400K / $400K-$1M / $1M+
+custom_field,Webinar Date,contact.webinar_date,Date
+custom_field,Webinar Source,contact.webinar_source,Dropdown: Meta / IG Organic / Partner / Email List / $7 Buyer / Referral
+custom_field,Top Money Question,contact.top_money_question,Long text (from reply or survey)
+custom_field,Cohort,contact.accelerator_cohort,Text e.g. 2026-12
+custom_field,Leakage Found ($),contact.leakage_found,Number (from audit workbook)
+pipeline_stage,Webinar Pipeline,1 Registered,
+pipeline_stage,Webinar Pipeline,2 Attended,
+pipeline_stage,Webinar Pipeline,3 Offer Clicked,
+pipeline_stage,Webinar Pipeline,4 Accelerator Buyer,
+pipeline_stage,Webinar Pipeline,5 Strategy Call Booked,
+pipeline_stage,Webinar Pipeline,6 Upgraded to Blueprint/DWY,
+pipeline_stage,Webinar Pipeline,7 No Purchase - Nurture,
+workflow,WEB | Registered,Trigger: form submitted (Registration),Sequence A + add tag webinar-registered + opportunity stage 1
+workflow,WEB | Attended - No Purchase,Trigger: tag webinar-attended added; wait until cart close; if not accelerator-buyer,Sequence B
+workflow,WEB | No-Show,Trigger: tag webinar-no-show added,Sequence C then B3-B8
+workflow,WEB | Offer Click - No Purchase,Trigger: trigger link clicked (offer); wait 3h; if not accelerator-buyer,Sequence D + task to Breyon
+workflow,WEB | Accelerator Purchased,Trigger: order form submitted / payment received,Sequence E + grant membership offer + tag academy-member + stage 4 + remove from B/C/D
+workflow,WEB | Strategy Call Booked,Trigger: appointment booked (application calendar),Stage 5 + pre-call survey + notify Breyon
+workflow,ACADEMY | Course Completed,Trigger: course completed (membership),Tag certified + congrats email + certificate + upsell (Circle/CFO/upgrade)

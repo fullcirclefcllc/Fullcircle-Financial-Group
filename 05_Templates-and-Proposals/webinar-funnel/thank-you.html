@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You're Registered | Stop Earning. Start Owning.</title>
+<link rel="stylesheet" href="assets/brand.css">
+<style>
+.steps{counter-reset:s;display:grid;gap:16px;margin-top:26px}
+.steps .card{display:flex;gap:18px;align-items:flex-start}
+.steps .card::before{counter-increment:s;content:counter(s);font-family:'Cinzel';font-size:1.6rem;color:var(--navy);background:var(--gold);min-width:48px;height:48px;display:grid;place-items:center}
+.steps h3{color:var(--navy);font-size:1.05rem;margin-bottom:4px}
+.vid{aspect-ratio:16/9;background:var(--navy3);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);margin:26px 0;font-family:'Cinzel';text-align:center;padding:20px}
+.cal{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="topbar">STEP 1 OF 3 COMPLETE — FINISH THE STEPS BELOW SO YOU DON'T MISS IT</div>
+<section class="dark sec center">
+  <div class="orbits"><i></i><i></i><i></i></div>
+  <div class="narrow" style="position:relative;z-index:2">
+    <div class="eyebrow">You're In</div>
+    <h1 style="font-size:clamp(1.9rem,4vw,3rem);margin:12px 0">Your seat is <span class="gold">reserved.</span></h1>
+    <p id="when">Masterclass details are on their way to your inbox and phone.</p>
+    <div class="count" id="count"></div>
+    <div class="vid">
+      <!-- Replace with a 60–90 sec Loom/YouTube embed: “Here's what to expect + why you must show up live.” -->
+      ▶ Watch this 90-second message from Breyon<br><small style="font-family:'Cormorant Garamond';opacity:.7">(Embed your pre-webinar video here)</small>
+    </div>
+    <div class="cal">
+      <a class="btn" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a>
+      <a class="btn ghost" id="ical" download="fcfg-masterclass.ics">Add to Apple / Outlook</a>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="narrow">
+    <div class="steps">
+      <div class="card"><div><h3>Whitelist our email</h3><p>Move the confirmation email to your Primary inbox and save our number so reminders reach you.</p></div></div>
+      <div class="card"><div><h3>Take the 2-minute pre-masterclass survey</h3><p>Tell us your biggest money question — Breyon answers the top questions live. <a href="../../website/intake-form.html" style="color:var(--navy);font-weight:700">Answer it here →</a></p></div></div>
+      <div class="card"><div><h3>Block the time &amp; show up live</h3><p>Live attendees get the Leakage Scorecard, free Academy access and the attendee-only offer. Bring a pen and your last tax return number if you know it.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="sec white center">
+  <div class="narrow">
+    <div class="eyebrow">Can't Wait?</div>
+    <h2 style="color:var(--navy);margin:10px 0">Talk with the Financial Architect directly</h2>
+    <p>If you earn $250K+ or own a business doing $500K+, you may qualify for a private strategy session.</p>
+    <p style="margin-top:20px"><a class="btn" href="https://calendly.com/fullcircle-credit/45mins" target="_blank" rel="noopener">Apply for a Strategy Call</a></p>
+  </div>
+</section>
+<footer><p>© FullCircle Financial Group. Educational content only — not legal, tax or investment advice.</p></footer>
+<script>
+const WEBINAR = new Date('2026-12-17T19:00:00-05:00') /* 7PM Eastern */, MIN = 90;
+document.getElementById('when').textContent='Join us '+WEBINAR.toLocaleString(undefined,{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})+'. The Zoom link is in your email and texts.';
+const z=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,''), end=new Date(WEBINAR.getTime()+MIN*60000);
+const title='Stop Earning. Start Owning. — FCFG Masterclass', det='Live masterclass with Breyon Miller. Join link is in your confirmation email.';
+document.getElementById('gcal').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${z(WEBINAR)}/${z(end)}&details=${encodeURIComponent(det)}`;
+document.getElementById('ical').href='data:text/calendar;charset=utf8,'+encodeURIComponent(`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${z(WEBINAR)}\nDTEND:${z(end)}\nSUMMARY:${title}\nDESCRIPTION:${det}\nEND:VEVENT\nEND:VCALENDAR`);
+function tick(){let s=Math.max(0,(WEBINAR-new Date())/1000);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=Math.floor(s%60);
+ document.getElementById('count').innerHTML=[[d,'Days'],[h,'Hours'],[m,'Min'],[x,'Sec']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

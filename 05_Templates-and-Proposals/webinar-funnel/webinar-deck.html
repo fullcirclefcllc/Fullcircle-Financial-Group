@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webinar Deck — Stop Earning. Start Owning.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1F44;--navy2:#0F2A5A;--navy3:#061530;--gold:#C9A646;--cream:#F5EFE0;--line:rgba(201,166,70,.32)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;font-family:'Cormorant Garamond',serif}
+#deck{position:absolute;inset:0;display:grid;place-items:center}
+.slide{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center;display:none;overflow:hidden;
+  background:radial-gradient(ellipse at 78% 18%,var(--navy2),var(--navy) 55%,var(--navy3));color:var(--cream);padding:110px 130px;flex-direction:column;justify-content:center}
+.slide.on{display:flex}
+.slide.cream{background:var(--cream);color:var(--navy)}
+.slide::before{content:'';position:absolute;right:-260px;top:-260px;width:900px;height:900px;border:1px solid var(--gold);border-radius:50%;opacity:.22}
+.slide::after{content:'';position:absolute;right:-120px;top:-120px;width:620px;height:620px;border:1px dashed var(--gold);border-radius:50%;opacity:.18}
+.foot{position:absolute;left:130px;right:130px;bottom:44px;display:flex;justify-content:space-between;font-family:'Cinzel';font-size:15px;letter-spacing:.2em;color:var(--gold);opacity:.75}
+.k{font-size:22px;letter-spacing:.32em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:22px;position:relative}
+h1{font-family:'Cinzel';font-size:96px;line-height:1.05;position:relative}
+h2{font-family:'Cinzel';font-size:66px;line-height:1.1;position:relative;max-width:1300px}
+em{font-style:normal;color:var(--gold)}
+.sub{font-size:38px;margin-top:28px;max-width:1200px;opacity:.9;position:relative}
+ul.b{list-style:none;margin-top:44px;display:grid;gap:22px;position:relative}
+ul.b li{font-size:38px;padding-left:56px;position:relative}
+ul.b li::before{content:'';position:absolute;left:0;top:14px;width:24px;height:24px;border:2px solid var(--gold);border-radius:50%}
+.cols{display:grid;gap:28px;margin-top:50px;position:relative}
+.col{border:1px solid var(--line);padding:34px;background:rgba(6,21,48,.5)}
+.cream .col{background:#fff}
+.col b{font-family:'Cinzel';color:var(--gold);font-size:30px;display:block;margin-bottom:12px}
+.col span{font-size:28px;line-height:1.35}
+.big{font-family:'Cinzel';font-size:210px;color:var(--gold);line-height:1;position:relative}
+.quote{font-family:'Cinzel';font-size:72px;line-height:1.2;max-width:1300px;position:relative}
+.quote::before{content:'“';display:block;color:var(--gold);font-size:150px;line-height:.6}
+.stack{margin-top:30px;position:relative;display:grid;gap:4px}
+.stack div{display:flex;justify-content:space-between;font-size:31px;padding:12px 0;border-bottom:1px solid var(--line)}
+.stack div b{font-family:'Cinzel';color:var(--gold)}
+.price{display:flex;align-items:baseline;gap:40px;margin-top:30px;position:relative}
+.price s{font-size:60px;opacity:.5}
+.price b{font-family:'Cinzel';font-size:150px;color:var(--gold)}
+.flow{display:flex;gap:18px;align-items:center;margin-top:60px;position:relative}
+.flow div{flex:1;border:1px solid var(--line);padding:30px 20px;text-align:center;font-size:28px;background:rgba(6,21,48,.5)}
+.flow div b{display:block;font-family:'Cinzel';color:var(--gold);font-size:46px}
+.flow i{color:var(--gold);font-size:40px;font-style:normal}
+.logo{width:150px;margin-bottom:30px;position:relative}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:rgba(6,21,48,.96);color:#F5EFE0;border-top:2px solid var(--gold);padding:18px 26px;font-size:19px;line-height:1.5;display:none;z-index:9}
+#notes b{color:var(--gold);font-family:'Cinzel';letter-spacing:.1em;font-size:14px}
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--gold);z-index:9;transition:.3s}
+#help{position:fixed;right:14px;bottom:12px;color:rgba(245,239,224,.45);font-size:14px;z-index:8}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="deck"></div>
+<div id="notes"></div>
+<div id="help">← → navigate · N speaker notes · F fullscreen · T timer</div>
+<script>
+/* Each slide: html + speaker notes (your talk track). ~60 min + Q&A. */
+const S=[
+// ---------- OPEN (0–8 min)
+{c:'',h:`<img class="logo" src="../../06_Brand/logos/FCFG%20logo.png" onerror="this.remove()"><div class="k">Free Live Masterclass</div><h1>Stop Earning.<br><em>Start Owning.</em></h1><div class="sub">The 4-Pillar System High-Income Professionals Use to Protect, Structure &amp; Multiply What They Earn</div>`,
+ n:`Welcome everyone in as they arrive. "Drop where you're watching from in the chat — and what you do for a living." Keep energy up for the first 3 minutes while people join. Promise: stay to the end for the Leakage Scorecard and free Academy access.`},
+{c:'',h:`<div class="k">By the end of tonight</div><h2>You'll know exactly <em>where your money leaks</em> — and the order to fix it.</h2><ul class="b"><li>The structure problem hiding inside six-figure incomes</li><li>The 4 pillars — and why order matters</li><li>A clear next step, whatever your income level</li></ul>`,
+ n:`Set the promise. "This is education — I'm going to show you the system we install for clients. At the end, I'll show you how to get help implementing it if you want it." Say the offer exists up front; it builds trust.`},
+{c:'',h:`<div class="k">Who I am</div><h2>30+ years watching what happens <em>without the right structure.</em></h2><ul class="b"><li>Life insurance · asset protection · business credit</li><li>Real estate strategy · tax &amp; estate partner network</li><li>Founder, FullCircle Financial Group</li></ul>`,
+ n:`Tell YOUR origin story in 90 seconds: the moment you saw a high earner lose it all (or nearly) because nothing was structured. End with: "That's why we don't sell products. We design financial systems."`},
+{c:'',h:`<div class="quote">You don't have a money problem. You have a <em>structure problem.</em></div>`,
+ n:`Pause here. Let it land. "Most of you on this call make good money. Income isn't your issue. Your issue is that your income has no architecture around it." Ask: "Type 'structure' in the chat if that's you."`},
+{c:'',h:`<div class="k">The hidden cost of success</div><h2>The more you earn, the more you're <em>exposed.</em></h2><div class="cols" style="grid-template-columns:repeat(3,1fr)"><div class="col"><b>Taxes</b><span>Top-bracket 1099 income with no entity strategy</span></div><div class="col"><b>Liability</b><span>Personal assets one lawsuit away</span></div><div class="col"><b>Liquidity</b><span>Feast or famine — no capital in the slow season</span></div></div>`,
+ n:`Walk the three gaps. Ask which one hurts most — "Type 1, 2 or 3." This mirrors the discovery call. Read a few answers out loud by name.`},
+// ---------- FRAMEWORK (8–15)
+{c:'',h:`<div class="k">The framework</div><h2>The Four Pillars</h2><div class="flow"><div><b>I</b>Protection</div><i>→</i><div><b>II</b>Structure</div><i>→</i><div><b>III</b>Leverage</div><i>→</i><div><b>IV</b>Scale</div></div><div class="sub" style="margin-top:46px">The order is the strategy. Skip a step and the whole system leaks.</div>`,
+ n:`"Most people try to start at Leverage — they want credit, they want investments. But leverage on an exposed, unstructured foundation just makes a bigger target." Introduce the 3 shifts you're about to teach.`},
+// ---------- SHIFT 1
+{c:'',h:`<div class="k">Shift #1</div><h1>Protect <em>Before</em><br>You Grow</h1>`,
+ n:`Transition. "Shift number one is the one nobody wants to talk about — and the one that matters most."`},
+{c:'',h:`<div class="k">Shift #1 · Protection</div><h2>What we usually see on day one</h2><ul class="b"><li>Home, savings and business in the same name</li><li>No life insurance — or coverage that ends when you need it</li><li>Your name on every public record</li><li>No plan for who controls things if you can't</li></ul>`,
+ n:`Tell a short story (anonymized) of a pro who got sued or had an emergency. Then: "Ask yourself — if something happened tomorrow, what's actually protected?" Avoid fear-selling; keep it educational.`},
+{c:'',h:`<div class="k">Shift #1 · Protection</div><h2>The protection layer</h2><div class="cols" style="grid-template-columns:1fr 1fr"><div class="col"><b>Asset shielding</b><span>Separating what you own from what you do</span></div><div class="col"><b>Trusts</b><span>Control, privacy and legacy — with our attorney partner</span></div><div class="col"><b>Anonymity</b><span>Keeping your name off the target list</span></div><div class="col"><b>Life insurance</b><span>The right type, fitted to the plan — not sold on its own</span></div></div>`,
+ n:`Teach the "what," not the "how-to." Compliance: no legal advice — "your attorney drafts it; we architect where it fits."`},
+// ---------- SHIFT 2
+{c:'',h:`<div class="k">Shift #2</div><h1>Give Every Dollar<br><em>a Home</em></h1>`,
+ n:`"Shift two is where most people think they're covered — 'I have an LLC.' Having an LLC is not having a structure."`},
+{c:'',h:`<div class="k">Shift #2 · Structure</div><h2>The entity architecture</h2><div class="flow"><div><b>Trust</b>Owns the top</div><i>→</i><div><b>Holding Co.</b>Owns &amp; controls</div><i>→</i><div><b>Operating LLC</b>Earns &amp; contracts</div><i>→</i><div><b>Asset LLC</b>Holds property</div></div>`,
+ n:`Draw this live if you can (or annotate). Explain liability stays where it's created, income flows up, and a real entity unlocks credit and tax strategy. Use the Marcus Thompson case (Atlanta realtor, $385K) as the before/after.`},
+{c:'',h:`<div class="k">Case study</div><h2>$40K tax burden → <em>IUL + trust + LLC</em> in 60 days</h2><div class="sub">A 1099 professional with no structure. We rebuilt the architecture around the income — protection first, then structure, then leverage.</div><div class="sub" style="font-size:24px;opacity:.6">Individual result. Results vary and are not typical or guaranteed.</div>`,
+ n:`Tell the story with specifics: who they were, what they felt, what changed. Always say "results vary."`},
+// ---------- SHIFT 3
+{c:'',h:`<div class="k">Shift #3</div><h1>Make Capital<br><em>Work for You</em></h1>`,
+ n:`"Now — and only now — we talk leverage."`},
+{c:'',h:`<div class="k">Shift #3 · Leverage</div><h2>Three engines of leverage</h2><div class="cols" style="grid-template-columns:repeat(3,1fr)"><div class="col"><b>Business credit</b><span>Built on your entity's profile — not just your SSN</span></div><div class="col"><b>Cash-value life</b><span>Liquidity you can access through policy loans</span></div><div class="col"><b>Tax strategy</b><span>With our in-house CPA &amp; strategist partners</span></div></div>`,
+ n:`Compliance: "Illustrations aren't guaranteed. Policy loans affect cash value and death benefit. Credit approvals depend on your profile." Say it naturally — it builds credibility.`},
+{c:'',h:`<div class="cols" style="grid-template-columns:1fr 1fr;margin-top:0"><div class="col"><div class="big" style="font-size:130px">$120K</div><span>in business credit in 90 days, no personal guarantee</span></div><div class="col"><div class="big" style="font-size:130px">$25K</div><span>accessed from policy cash value in a slow quarter — no bank</span></div></div><div class="sub" style="font-size:24px;opacity:.6">Individual client results. Results vary and are not typical or guaranteed.</div>`,
+ n:`Two quick proof stories. "Imagine the slow season comes — and you don't have to ask anyone for permission."`},
+{c:'',h:`<div class="k">Pillar IV · Scale</div><h2>Then you keep it <em>compounding</em></h2><ul class="b"><li>A financial operating rhythm — monthly, quarterly, annually</li><li>Fractional CFO-level decisions</li><li>Succession and legacy — wealth that outlives the earner</li></ul>`,
+ n:`Brief. "This is where it goes full circle." Transition to the bridge.`},
+// ---------- BRIDGE (40–45)
+{c:'',h:`<div class="k">So here's the question</div><h2>You can see the system.<br>Now — <em>how do you build it?</em></h2><div class="cols" style="grid-template-columns:repeat(3,1fr)"><div class="col"><b>Do nothing</b><span>Keep leaking — taxes, exposure, idle cash</span></div><div class="col"><b>DIY alone</b><span>Months of research, wrong order, costly mistakes</span></div><div class="col"><b>Build with us</b><span>A proven order, live guidance, a finished plan</span></div></div>`,
+ n:`Ask permission: "Can I show you how we can help you build this? It'll take about 10 minutes, then we'll do Q&A." Wait for chat "yes".`},
+// ---------- OFFER (45–55)
+{c:'',h:`<div class="k">Introducing</div><h1>The Architect's<br><em>Accelerator</em></h1><div class="sub">6 weeks. Live with me. Pillar by pillar. You leave with your blueprint built.</div>`,
+ n:`Say who it's for ($100K–$400K pros ready to implement) and who it's NOT for (people looking for a quick trick).`},
+{c:'',h:`<div class="k">The six weeks</div><div class="cols" style="grid-template-columns:repeat(3,1fr);margin-top:10px"><div class="col"><b>1 · Leakage Audit</b><span>Find where it leaks</span></div><div class="col"><b>2 · Protection</b><span>Map your exposure</span></div><div class="col"><b>3 · Structure</b><span>Design your entities</span></div><div class="col"><b>4 · Credit</b><span>Business credit foundation</span></div><div class="col"><b>5 · Tax &amp; Liquidity</b><span>CPA prep + policy fit</span></div><div class="col"><b>6 · Blueprint</b><span>Your 30/60/90 roadmap</span></div></div>`,
+ n:`Walk each week in one sentence. Tie each to the shifts you taught.`},
+{c:'',h:`<div class="k">Everything you get</div><div class="stack"><div><span>6 live group build sessions with Breyon</span><b>$3,000</b></div><div><span>The Architect's Academy — full client track</span><b>$1,997</b></div><div><span>Self-guided Profit Protection Audit + Scorecard</span><b>$997</b></div><div><span>The Template Vault</span><b>$997</b></div><div><span>90 days in the Architect's Circle</span><b>$591</b></div><div><span>BONUS: Done-For-You Business Launch</span><b>$1,500</b></div><div><span>BONUS: Private 30-min blueprint review</span><b>$500</b></div></div>`,
+ n:`Stack slowly. Pause after each item. Total value $9,582.`},
+{c:'',h:`<div class="k">Your investment</div><div class="price"><s>$9,582</s><b>$1,997</b></div><div class="sub">or 3 payments of $747 · Attendee pricing &amp; DFY Business Launch bonus end in 72 hours</div><div class="sub" style="font-size:44px;color:#C9A646;font-family:Cinzel">fcfg.link/accelerator</div>`,
+ n:`Drop the link in chat 3 times. Replace fcfg.link/accelerator with your real short link. Read names of people who enroll ("Welcome, Kim!"). Stay quiet and let people buy.`},
+{c:'',h:`<div class="k">Leakage Guarantee</div><h2>Do the work. Find at least <em>$15,000</em> in annual leakage — or get your money back.</h2><div class="sub">Attend the six sessions, complete the workbook. If it doesn't identify $15K+ in leakage, send it within 45 days for a full refund.</div>`,
+ n:`Reverse the risk. "The only way you lose is if you don't show up."`},
+{c:'',h:`<div class="k">Two paths</div><div class="cols" style="grid-template-columns:1fr 1fr;margin-top:10px"><div class="col"><b>Build it with us</b><span>The Architect's Accelerator — $1,997<br>For $100K–$400K pros ready to implement</span></div><div class="col"><b>Have us build it</b><span>Private install by application<br>For $300K+ earners, physicians &amp; business owners</span></div></div><div class="sub">Accelerator tuition is credited if you upgrade within 60 days.</div>`,
+ n:`Point high earners to the application (Calendly). This catches the Blueprint/DWY buyers without one-on-one prospecting.`},
+// ---------- CLOSE + Q&A
+{c:'',h:`<div class="k">Live Q&amp;A</div><h2>Your questions — <em>answered.</em></h2><div class="sub">Enroll while we talk: fcfg.link/accelerator</div>`,
+ n:`Answer questions that handle objections: "I already have an LLC", "Is this tax advice?", "What if I miss a session?", "Do I have to buy insurance?" Re-share the link every 5 minutes. Deliver the Leakage Scorecard + Academy Module 1 link to everyone at the end.`},
+{c:'',h:`<img class="logo" src="../../06_Brand/logos/FCFG%20logo.png" onerror="this.remove()"><h1>Protection · Structure<br><em>Leverage · Scale</em></h1><div class="sub">FullCircle Financial Group · The Financial Architect</div><div class="sub" style="font-size:22px;opacity:.55;margin-top:60px">Educational content only — not legal, tax or investment advice. Insurance subject to underwriting; illustrations not guaranteed. Credit outcomes depend on individual profiles. Results vary.</div>`,
+ n:`Thank everyone. Final call: cart closes in 72 hours. Remind them the replay email arrives tonight.`},
+];
+const deck=document.getElementById('deck');
+deck.innerHTML=S.map((s,i)=>`<section class="slide ${s.c}">${s.h}<div class="foot"><span>FULLCIRCLE FINANCIAL GROUP</span><span>${i+1} / ${S.length}</span></div></section>`).join('');
+const els=[...document.querySelectorAll('.slide')];
+let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1)),notes=false,t0=null;
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);els.forEach(e=>e.style.transform=`translate(-50%,-50%) scale(${k})`)}
+function show(){els.forEach((e,j)=>e.classList.toggle('on',j===i));document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';
+  const nb=document.getElementById('notes');nb.style.display=notes?'block':'none';
+  nb.innerHTML=`<b>SPEAKER NOTES · SLIDE ${i+1}${t0?' · '+Math.floor((Date.now()-t0)/60000)+' min elapsed':''}</b><br>${S[i].n}`;history.replaceState(null,'','#'+(i+1));}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){i=Math.min(S.length-1,i+1);show()}
+  if(['ArrowLeft','PageUp'].includes(e.key)){i=Math.max(0,i-1);show()}
+  if(e.key==='n'||e.key==='N'){notes=!notes;show()}
+  if(e.key==='t'||e.key==='T'){t0=Date.now();show()}
+  if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+deck.addEventListener('click',e=>{i=e.clientX>innerWidth/2?Math.min(S.length-1,i+1):Math.max(0,i-1);show()});
+addEventListener('resize',fit);fit();show();
+</script>
+</body>
+</html>

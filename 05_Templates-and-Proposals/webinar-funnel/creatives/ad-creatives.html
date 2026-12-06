@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FCFG Webinar Ad Creatives</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1F44;--navy2:#0F2A5A;--navy3:#061530;--gold:#C9A646;--cream:#F5EFE0;--line:rgba(201,166,70,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;font-family:'Cormorant Garamond',serif;padding:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.ad{position:relative;overflow:hidden;color:var(--cream);background:radial-gradient(ellipse at 80% 15%,var(--navy2),var(--navy) 55%,var(--navy3));display:flex;flex-direction:column;flex:none}
+.sq{width:1080px;height:1080px;padding:90px}
+.st{width:1080px;height:1920px;padding:150px 90px}
+.cream{background:var(--cream);color:var(--navy)}
+.ring{position:absolute;border:2px solid var(--gold);border-radius:50%;opacity:.25}
+.ring.d{border-style:dashed;opacity:.2}
+.dot{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 0 22px var(--gold)}
+.k{font-size:28px;letter-spacing:.32em;text-transform:uppercase;font-weight:700;color:var(--gold);position:relative}
+h1{font-family:'Cinzel';line-height:1.06;position:relative}
+em{font-style:normal;color:var(--gold)}
+.sub{position:relative;font-size:40px;line-height:1.3;opacity:.92}
+.cta{position:relative;display:inline-block;background:var(--gold);color:var(--navy);font-family:'Cinzel';font-weight:700;letter-spacing:.12em;font-size:34px;padding:28px 46px}
+.brand{position:relative;display:flex;align-items:center;gap:18px;font-family:'Cinzel';letter-spacing:.16em;font-size:24px}
+.brand img{height:70px}
+.spacer{flex:1}
+.pill{position:relative;display:inline-block;border:2px solid var(--gold);color:var(--gold);font-family:'Cinzel';font-size:26px;letter-spacing:.14em;padding:12px 24px}
+.list{position:relative;list-style:none;display:grid;gap:26px}
+.list li{font-size:40px;padding-left:60px;position:relative}
+.list li::before{content:'✓';position:absolute;left:0;top:2px;width:40px;height:40px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:22px;color:var(--gold)}
+.pillars{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pillars div{border:1px solid var(--line);background:rgba(6,21,48,.55);padding:30px}
+.pillars b{font-family:'Cinzel';color:var(--gold);font-size:56px;display:block;line-height:1}
+.pillars span{font-family:'Cinzel';font-size:34px}
+.head{position:absolute;right:0;bottom:0;width:520px;filter:drop-shadow(0 0 30px rgba(0,0,0,.4))}
+.disc{position:relative;font-size:20px;opacity:.55;margin-top:22px}
+label.t{position:absolute;top:-30px;left:0;color:#ddd;font-family:monospace;font-size:16px}
+.wrap{position:relative}
+</style>
+</head>
+<body>
+
+<!-- 1. Hook — square -->
+<div class="wrap"><label class="t">01-structure-problem-1080x1080</label>
+<div class="ad sq" id="ad01">
+  <div class="ring" style="width:1100px;height:1100px;right:-520px;top:-480px"></div>
+  <div class="ring d" style="width:760px;height:760px;right:-350px;top:-310px"></div>
+  <div class="dot" style="right:390px;top:130px"></div>
+  <div class="brand"><img src="../../../06_Brand/logos/FCFG%20logo.png" onerror="this.remove()">FULLCIRCLE FINANCIAL GROUP</div>
+  <div class="spacer"></div>
+  <div class="k">Free Live Masterclass</div>
+  <h1 style="font-size:98px;margin:26px 0 30px">You don't have a money problem.<br><em>You have a structure problem.</em></h1>
+  <div class="sub">How high-income pros protect, structure &amp; multiply what they earn.</div>
+  <div class="spacer"></div>
+  <div><span class="cta">Save My Free Seat →</span></div>
+</div></div>
+
+<!-- 2. Four pillars — square -->
+<div class="wrap"><label class="t">02-four-pillars-1080x1080</label>
+<div class="ad sq" id="ad02">
+  <div class="ring" style="width:1000px;height:1000px;left:-560px;bottom:-560px"></div>
+  <div class="k">Stop Earning. Start Owning.</div>
+  <h1 style="font-size:78px;margin:24px 0 46px">The <em>4-Pillar System</em> the wealthy use — and most earners skip.</h1>
+  <div class="pillars"><div><b>I</b><span>Protection</span></div><div><b>II</b><span>Structure</span></div><div><b>III</b><span>Leverage</span></div><div><b>IV</b><span>Scale</span></div></div>
+  <div class="spacer"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;position:relative"><span class="pill">FREE MASTERCLASS</span><span class="cta" style="font-size:28px">Register Free</span></div>
+</div></div>
+
+<!-- 3. Avatar callout — cream square -->
+<div class="wrap"><label class="t">03-producing-pro-1080x1080</label>
+<div class="ad sq cream" id="ad03">
+  <div class="ring" style="width:1100px;height:1100px;right:-600px;top:-540px;opacity:.4"></div>
+  <div class="k">Realtors · Loan Officers · Producers · 1099 Pros</div>
+  <h1 style="font-size:84px;margin:30px 0 40px">Making $150K+ but don't feel like you <em>own</em> anything?</h1>
+  <ul class="list">
+    <li>Writing a painful check every April</li>
+    <li>Personal assets exposed to one lawsuit</li>
+    <li>No capital for the slow season</li>
+  </ul>
+  <div class="spacer"></div>
+  <div><span class="cta" style="background:var(--navy);color:var(--gold)">Join the Free Masterclass →</span></div>
+</div></div>
+
+<!-- 4. Proof — square -->
+<div class="wrap"><label class="t">04-proof-120k-1080x1080</label>
+<div class="ad sq" id="ad04">
+  <div class="ring" style="width:900px;height:900px;right:-300px;bottom:-420px"></div>
+  <div class="ring d" style="width:620px;height:620px;right:-160px;bottom:-280px"></div>
+  <div class="k">Client Result</div>
+  <div style="font-family:Cinzel;font-size:250px;color:var(--gold);line-height:1;position:relative;margin-top:40px">$120K</div>
+  <h1 style="font-size:64px;margin:16px 0 26px">in business credit in 90 days.<br>No personal guarantee.</h1>
+  <div class="sub">See the system behind it — free, live.</div>
+  <div class="spacer"></div>
+  <div><span class="cta">Save My Seat →</span></div>
+  <div class="disc">Individual result. Results vary and are not typical or guaranteed. Approvals depend on profile and lender.</div>
+</div></div>
+
+<!-- 5. Story — host / date -->
+<div class="wrap"><label class="t">05-story-host-1080x1920</label>
+<div class="ad st" id="ad05">
+  <div class="ring" style="width:1400px;height:1400px;right:-700px;top:-500px"></div>
+  <div class="ring d" style="width:950px;height:950px;right:-470px;top:-270px"></div>
+  <div class="dot" style="right:250px;top:420px"></div>
+  <div class="brand"><img src="../../../06_Brand/logos/FCFG%20logo.png" onerror="this.remove()">FULLCIRCLE FINANCIAL GROUP</div>
+  <div style="height:150px"></div>
+  <div class="k">Free Live Masterclass</div>
+  <h1 style="font-size:130px;margin:30px 0">Stop Earning.<br><em>Start Owning.</em></h1>
+  <div style="position:relative;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);padding:34px 0;font-family:Cinzel;font-size:46px;letter-spacing:.06em" id="d05">[DAY · DATE · TIME]</div>
+  <div style="height:50px"></div>
+  <div class="sub" style="font-size:46px;max-width:880px">With Breyon Miller, The Financial Architect — 30+ years building protected financial systems.</div>
+  <img class="head" src="../../../06_Brand/headshots/Headshot%20.png" onerror="this.remove()" style="width:440px">
+  <div class="spacer"></div>
+  <div><span class="cta" style="font-size:32px;padding:26px 34px">Tap to Register ↑</span></div>
+</div></div>
+
+<!-- 6. Story — retargeting / last chance -->
+<div class="wrap"><label class="t">06-story-last-chance-1080x1920</label>
+<div class="ad st" id="ad06">
+  <div class="ring" style="width:1500px;height:1500px;left:-750px;bottom:-650px"></div>
+  <div class="k">Masterclass Attendees</div>
+  <div style="height:80px"></div>
+  <h1 style="font-size:120px">Attendee pricing ends <em>tonight.</em></h1>
+  <div style="height:60px"></div>
+  <div class="sub" style="font-size:52px">The Architect's Accelerator — 6 weeks, live, pillar by pillar.</div>
+  <div style="height:60px"></div>
+  <ul class="list">
+    <li style="font-size:48px">6 live build sessions</li>
+    <li style="font-size:48px">Full Academy access</li>
+    <li style="font-size:48px">DFY Business Launch bonus</li>
+    <li style="font-size:48px">Leakage Guarantee</li>
+  </ul>
+  <div class="spacer"></div>
+  <div><span class="cta" style="font-size:40px">Enroll Before Midnight ↑</span></div>
+</div></div>
+
+<script>
+/* Set the webinar date shown on the story creative */
+document.getElementById('d05').textContent='THURSDAY · DEC 17 · 7PM ET';
+</script>
+</body>
+</html>
