@@ -1030,13 +1030,13 @@ function mountPlayer(l,forceAnim){
       <button id="cNext" title="Next scene">⏭</button>
       <div class="scrub" id="scrub">${l.scenes.map((_,i)=>`<i data-i="${i}"></i>`).join('')}</div>
       <span class="time" id="cTime"></span>
-      <button id="cVoice" class="on" title="Narration">🔊</button>
+      <button id="cVoice" class="on" title="Narration on/off">🔊</button>
       <button id="cCC" class="on" title="Captions">CC</button>
       <select id="cRate" title="Speed"><option value=".85">0.85×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
       <button id="cFull" title="Fullscreen">⛶</button>
     </div></div>
     <div class="vid-src">Lesson ID: <b>${l.id}</b>${ov?` · <a onclick="mountPlayer(cur.l)">Watch the recorded video</a>`:' · Recorded video slot available — add a link in VIDEO_OVERRIDES.'}</div>`;
-  P={l,i:0,playing:false,voice:'speechSynthesis' in window,cc:true,rate:1,timer:null,t0:0,dur:0,raf:null};
+  P={l,i:0,playing:false,voice:true,cc:true,rate:1,timer:null,t0:0,dur:0,raf:null};
   if(!P.voice) document.getElementById('cVoice').classList.remove('on');
   renderScene();
   const $=id=>document.getElementById(id);
@@ -1045,7 +1045,7 @@ function mountPlayer(l,forceAnim){
   $('cPrev').onclick=()=>jump(P.i-1);
   $('cNext').onclick=()=>jump(P.i+1);
   $('scrub').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined)jump(+i)};
-  $('cVoice').onclick=e=>{P.voice=!P.voice&&'speechSynthesis' in window;e.currentTarget.classList.toggle('on',P.voice);if(P.playing){jump(P.i)}};
+  $('cVoice').onclick=e=>{P.voice=!P.voice;e.currentTarget.classList.toggle('on',P.voice);e.currentTarget.textContent=P.voice?'🔊':'🔇';if(!P.voice)stopSound();if(P.playing){jump(P.i)}};
   $('cCC').onclick=e=>{P.cc=!P.cc;e.currentTarget.classList.toggle('on',P.cc);renderCap()};
   $('cRate').onchange=e=>{P.rate=+e.target.value;if(P.playing)jump(P.i)};
   $('cFull').onclick=()=>{const s=$('stage');document.fullscreenElement?document.exitFullscreen():s.requestFullscreen&&s.requestFullscreen()};
@@ -1073,18 +1073,70 @@ function renderScene(){
   renderCap();
 }
 function renderCap(){const c=document.getElementById('cap');if(c)c.innerHTML=P.cc&&P.playing?`<span>${esc(P.l.scenes[P.i].say)}</span>`:'';}
-function speak(text,onend){
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);
-  u.rate=.95*P.rate;
-  const vs=speechSynthesis.getVoices();
-  const pick=vs.find(v=>/en-US/i.test(v.lang)&&/(Daniel|Guy|David|Male|Google US English)/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang));
-  if(pick)u.voice=pick;
-  let fired=false; const fin=()=>{if(!fired){fired=true;onend()}};
-  u.onend=fin; u.onerror=fin;
-  speechSynthesis.speak(u);
-  return fin;
+/* ---- Narration engine ----
+   1) Recorded audio: drop MP3s in training/audio/ named <lessonId>-<sceneNumber>.mp3
+      (e.g. audio/fcfg-1-1-1.mp3). If present, they play instead of the computer voice.
+   2) Otherwise the browser's built-in voice reads the script. */
+const AUDIO_DIR='audio/';
+const SYN='speechSynthesis' in window ? window.speechSynthesis : null;
+let VOICES=[], speechOK=null, audioEl=null;
+function loadVoices(){ if(SYN) VOICES=SYN.getVoices(); }
+if(SYN){ loadVoices(); SYN.onvoiceschanged=loadVoices; }
+function pickVoice(){
+  const en=VOICES.filter(v=>/^en/i.test(v.lang));
+  return en.find(v=>/(Google US English|Daniel|Aaron|Guy|Davis|Christopher|Alex|Fred)/i.test(v.name))
+      || en.find(v=>/en-US/i.test(v.lang)) || en[0] || null;
 }
+// Must be called synchronously inside a click/tap so iPhone, iPad & Safari allow sound.
+function unlockAudio(){
+  if(!audioEl){ audioEl=new Audio(); audioEl.preload='auto'; }
+  if(SYN && speechOK===null){
+    try{ SYN.cancel(); const u=new SpeechSynthesisUtterance(' '); u.volume=0; SYN.speak(u); SYN.resume(); }catch(e){}
+  }
+}
+function soundWarn(msg){
+  let w=document.getElementById('soundWarn');
+  if(!w){ w=document.createElement('div'); w.id='soundWarn';
+    w.style.cssText='background:#FFF6DD;border:1px solid var(--gold);padding:10px 14px;margin-top:8px;font-size:.95rem;color:var(--navy)';
+    const pb=document.getElementById('playerBox'); pb&&pb.appendChild(w); }
+  w.innerHTML=msg;
+}
+// Speak sentence by sentence (Chrome cuts off long utterances after ~15s).
+function speakText(text,token,onend){
+  if(!SYN){ speechOK=false; soundWarn('🔇 This viewer has no built-in voice. Open <b>training/index.html</b> in Chrome, Edge or Safari to hear narration — captions are on.'); return onend(); }
+  const parts=text.match(/[^.!?]+[.!?]*/g)||[text];
+  let i=0, started=false;
+  const v=pickVoice();
+  const sayNext=()=>{
+    if(P.token!==token||!P.playing) return;
+    if(i>=parts.length) return onend();
+    const u=new SpeechSynthesisUtterance(parts[i++].trim());
+    u.rate=.95*P.rate; u.pitch=1; u.volume=1; u.lang='en-US';
+    if(v) u.voice=v;
+    u.onstart=()=>{started=true; speechOK=true; const w=document.getElementById('soundWarn'); if(w) w.remove();};
+    u.onend=sayNext;
+    u.onerror=e=>{ if(e.error==='interrupted'||e.error==='canceled') return;
+      speechOK=false; soundWarn('🔇 Your browser blocked the narration voice ('+esc(e.error||'error')+'). Check your volume / silent switch, then press play again — or open the page in Chrome or Safari.');
+      sayNext(); };
+    SYN.speak(u); SYN.resume();
+  };
+  SYN.cancel();
+  setTimeout(sayNext,60);
+  // If nothing starts within 3s, the viewer is silently blocking speech.
+  setTimeout(()=>{ if(!started && P && P.token===token && P.playing && speechOK!==true)
+    soundWarn('🔇 No sound? This preview window may block audio. Open <b>training/index.html</b> directly in Chrome, Edge or Safari, turn your volume up (and the iPhone silent switch off), then press play.'); },3000);
+}
+function playSceneAudio(token,text,onend){
+  const src=`${AUDIO_DIR}${P.l.id}-${P.i+1}.mp3`;
+  if(!audioEl) audioEl=new Audio();
+  audioEl.muted=false; audioEl.playbackRate=P.rate;
+  let fell=false; const fallback=()=>{ if(fell) return; fell=true; if(P.token===token&&P.playing) speakText(text,token,onend); };
+  audioEl.onended=()=>{ if(P.token===token&&P.playing) onend(); };
+  audioEl.onerror=fallback;
+  audioEl.src=src;
+  audioEl.play().then(()=>{ const w=document.getElementById('soundWarn'); if(w) w.remove(); }).catch(fallback);
+}
+function stopSound(){ if(SYN) SYN.cancel(); if(audioEl){ try{audioEl.pause();}catch(e){} audioEl.onended=null; audioEl.onerror=null; } }
 function runScene(){
   clearTimeout(P.timer);cancelAnimationFrame(P.raf);
   const s=P.l.scenes[P.i];
@@ -1093,11 +1145,11 @@ function runScene(){
   P.t0=performance.now();
   const token=Symbol();P.token=token;
   const next=()=>{if(P.token!==token||!P.playing)return;
+    clearTimeout(P.timer);
     if(P.i<P.l.scenes.length-1){P.i++;renderScene();runScene();}else finish();};
   if(P.voice){
-    // fallback timer in case speech never fires onend
-    P.timer=setTimeout(next,P.dur*2.2);
-    setTimeout(()=>{if(P.token===token&&P.playing)speak(s.say,()=>setTimeout(next,700))},500);
+    P.timer=setTimeout(next,P.dur*2.5); // safety net if audio never reports finishing
+    playSceneAudio(token,s.say,()=>setTimeout(next,600));
   }else P.timer=setTimeout(next,P.dur);
   const tick=()=>{if(P.token!==token||!P.playing)return;
     const pct=Math.min(100,(performance.now()-P.t0)/P.dur*100);
@@ -1107,6 +1159,7 @@ function runScene(){
 }
 function play(){
   if(!P)return;
+  unlockAudio();
   P.playing=true;
   document.getElementById('bigPlay').style.display='none';
   document.getElementById('cPlay').textContent='❚❚';
@@ -1116,7 +1169,7 @@ function play(){
 function pause(){
   if(!P)return;
   P.playing=false;P.token=null;clearTimeout(P.timer);cancelAnimationFrame(P.raf);
-  if('speechSynthesis' in window)speechSynthesis.cancel();
+  stopSound();
   const bp=document.getElementById('bigPlay');if(bp){bp.style.display='grid';bp.innerHTML='<span>▶</span>'}
   const cp=document.getElementById('cPlay');if(cp)cp.textContent='▶';
   renderCap();
@@ -1125,7 +1178,7 @@ function jump(i){
   if(!P)return;
   i=Math.max(0,Math.min(P.l.scenes.length-1,i));
   P.i=i;P.ended=false;
-  if('speechSynthesis' in window)speechSynthesis.cancel();
+  stopSound();
   renderScene(); if(P.playing)runScene();
 }
 function finish(){
@@ -1136,7 +1189,6 @@ function finish(){
   const qb=document.querySelector('#tabs button[data-p="p-quiz"]'); if(qb&&!st.quiz[cur.l.id]) qb.click();
 }
 function stopPlayer(){ if(P){pause();P=null;} }
-if('speechSynthesis' in window) speechSynthesis.onvoiceschanged=()=>{};
 
 /* =========================================================
    RESOURCES & CERTS
