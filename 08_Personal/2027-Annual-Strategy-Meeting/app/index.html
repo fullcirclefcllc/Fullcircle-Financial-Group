@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our 2027 Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+<style>
+/* VOICE: formal, warm, a couple's private planning room — calm authority, no noise.
+   IDEA: a bound family ledger — navy cover, gold rules, ruled pages you write in.
+   PICTURE: the live numbers themselves: big gold figures, the year's cash-flow chart, a gold-dotted year calendar.
+   COLOUR and TYPE: FCFG navy #0A1F44 / gold #C9A646 / cream #F5EFE0; Cinzel titles, Cormorant Garamond text.
+   LAYOUT: navy masthead with tabs; each tab is one ruled ledger page; tables scroll sideways on phones. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBF8F1,#071530);--card:light-dark(#FFFFFF,#0D2350);--ink:light-dark(#0A1F44,#F5EFE0);
+ --mut:light-dark(#5E6472,#A9B3C7);--line:light-dark(#E6DCC4,#22406F);--gold:#C9A646;--gold2:light-dark(#9A7B22,#E2C46A);
+ --navy:#0A1F44;--cream:#F5EFE0;--soft:light-dark(#F5EFE0,#0A1D44);--bad:light-dark(#B42318,#FF8A80);--good:light-dark(#1E7A46,#7FD6A1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:clip;font-variant-numeric:lining-nums tabular-nums}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3.2vw,34px)}h3{font-size:17px;letter-spacing:.02em}
+.mast{background:var(--navy);color:var(--cream);padding:22px max(4vw,16px) 0}
+.mast .row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+.mast h1{font-size:clamp(24px,3.6vw,40px);color:var(--cream)}.mast h1 b{color:var(--gold);font-weight:700}
+.st{font-size:15px;color:#cfd6e4;display:flex;align-items:center;gap:8px}.st i{width:9px;height:9px;border-radius:50%;background:#8a8f9a;display:inline-block}
+.st.ok i{background:#7FD6A1}.st.warn i{background:var(--gold)}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:16px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#cfd6e4;text-decoration:none;font:600 15px Cinzel,serif;padding:12px 14px 14px;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current]{color:var(--gold);border-color:var(--gold)}
+main{padding:clamp(20px,3vw,40px) max(4vw,16px) 60px;max-width:1320px;margin:0 auto}
+.lead{color:var(--mut);font-style:italic;margin:6px 0 22px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:20px}
+.card>h3{margin-bottom:10px;color:var(--gold2)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:14px 16px}
+.kpi small{display:block;font:600 13px Cinzel,serif;color:var(--mut)}
+.kpi b{display:block;font:700 clamp(28px,3.4vw,38px)/1.1 "Cormorant Garamond",serif;margin:4px 0 2px;white-space:nowrap}
+.kpi span{font-size:15px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{font:600 12.5px Cinzel,serif;text-align:left;color:var(--mut);padding:8px 6px;border-bottom:2px solid var(--gold);white-space:nowrap}
+td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap}td.calc{font-weight:700}
+tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0}
+input,select,textarea{font:500 16px "Cormorant Garamond",serif;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:4px;padding:8px 6px;width:100%;min-height:40px}
+input:hover,select:hover,textarea:hover{border-color:var(--line)}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:1px;background:var(--soft)}
+input[type=number]{text-align:right}input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--gold)}
+textarea{border-color:var(--line);min-height:78px;resize:vertical;line-height:1.4}
+.ro{padding:8px 6px;color:var(--gold2);font-weight:700;white-space:nowrap}
+button{font:600 14px Cinzel,serif;border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:4px;padding:10px 16px;min-height:44px;cursor:pointer}
+button.pri{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+button.x{border:0;padding:6px 10px;min-height:36px;color:var(--mut);font:20px/1 serif}button.x:hover{color:var(--bad)}
+.add{margin-top:10px}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--gold)}
+.hrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;padding:5px 0;font-size:16px}
+.hrow .bar{height:14px}
+.big{font:700 clamp(40px,6vw,64px)/1 "Cormorant Garamond",serif;white-space:nowrap}
+.pos{color:var(--good)}.neg{color:var(--bad)}.mut{color:var(--mut)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:20px;align-items:start}
+.sticky{position:sticky;top:12px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:17px}
+.sum div b{white-space:nowrap}
+.stack{display:flex;height:30px;border-radius:4px;overflow:hidden;margin:10px 0}.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--mut)}.legend span:before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px;background:var(--c)}
+.fig{position:relative;min-height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ev{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:17px}.ev b{color:var(--gold2);white-space:nowrap}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:16px}
+.mon h3{font-size:14px;margin-bottom:6px}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-size:15px}
+.days span,.days button{min-height:30px;padding:4px 0;border:0;border-radius:4px;font:500 15px "Cormorant Garamond",serif;color:var(--ink)}
+.days .h{color:var(--mut);font:600 11px Cinzel,serif}.days button{background:var(--gold);color:var(--navy);font-weight:700;min-height:30px}
+.days .today{outline:1px solid var(--gold)}
+.q{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.q>b{font-size:18px}.q3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.q3 label,.lab{font:600 12px Cinzel,serif;color:var(--mut);display:block;margin-bottom:3px}
+.note{font-size:15px;color:var(--mut);font-style:italic}
+.empty{padding:16px;color:var(--mut);font-style:italic;text-align:center}
+.flex{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.flex>div{flex:1 1 140px}
+@media(min-width:900px){nav{flex-wrap:wrap}nav a{padding-inline:11px}}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
+@media(max-width:600px){body{font-size:17px}.ev{grid-template-columns:6.5em minmax(0,1fr)}.hrow{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
+</style>
+</head>
+<body>
+<header class="mast">
+ <div class="row"><h1 id="ttl">Our <b>2027</b> Plan</h1><div class="st" id="st"><i></i><span>Connecting…</span></div></div>
+ <nav id="nav"></nav>
+</header>
+<main id="view"><p class="lead">Loading your plan…</p></main>
+<script>
+{
+const AREAS=["Financial","Spiritual","Marriage & Relationship","Family & Kids","Travel & Adventure","Health & Wellness","Career & Business","Personal – P1","Personal – P2","Giving & Legacy"];
+const STATUS=["Not Started","On Track","At Risk","Behind","Done"];
+const C_IN=["Breyon Income","Ronica Income","Business Profit / Distributions","Commissions & Bonuses","Rental / Investment Income","Other Income"];
+const C_OUT=["Giving & Tithe","Savings & Investing","Sinking Funds","Taxes Set-Aside","Housing","Utilities & Phone","Transportation","Groceries","Dining & Date Nights","Insurance","Debt Payments","Kids & Family","Health & Fitness","Personal Spending","Subscriptions","Travel","Weddings & Events","Education & College","Gifts & Celebrations","Miscellaneous"];
+const C_PLAN=C_OUT.filter(c=>c!=="Sinking Funds");
+const EVC=["Family","Financial","Spiritual","Travel","Wedding / Celebration","Birthday / Anniversary","School / College","Health","Business","Check-In"];
+const TRIPT=["Couple","Family","Spiritual / Retreat","Business","Solo","Celebration"],TRIPS=["Dreaming","Planning","Booked","Done"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const VIEWS=[["dashboard","Dashboard"],["goals","Goals"],["money","Money Plan"],["tracker","Income & Spending"],["funds","Funds & College"],["wedding","Wedding"],["travel","Travel"],["calendar","Calendar"],["meeting","Meeting"],["checkins","Check-Ins"],["setup","Setup"]];
+const QS=[["Look back at 2026",["Our 3 biggest wins of 2026","What didn't go as planned — and what it taught us","What we learned about our money","What we're most grateful for","Stop · Start · Keep"]],
+ ["Dream & decide",["If 2027 were our best year ever, what happened?","Our word or theme for 2027","My top 3 personal goals","Our top 3 shared goals","Where we want to grow spiritually","One thing just for me this year"]],
+ ["Money plan",["Our income target for 2027","The savings rate we're committing to","Big-ticket items we're funding","Debt we're eliminating — and by when","Monthly “no questions asked” money each","Where we give beyond the tithe"]],
+ ["Calendar the year",["Trips — where and when","Weddings, graduations, birthdays","Retreats, conferences, serving","Protected rest: days off & date nights","Busy work seasons to plan around"]],
+ ["Commit",["Our top 3 priorities for the year","Quarterly check-in dates locked","How I'll support you this year","How we'll celebrate our wins"]]];
+const DEF={settings:{p1:"Breyon",p2:"Ronica",year:2027,tithe:10},goals:{items:[]},budget:{income:[],lines:[]},funds:{items:[]},trips:{items:[]},events:{items:[]},kids:{items:[]},
+ wedding:{name:"",date:"",guests:0,budget:0,share:100,cats:[],tasks:[]},checkins:{q:[{},{},{},{}]},meeting:{a:{},wheel:{}}};
+const KEYS=Object.keys(DEF);
+const S={};KEYS.forEach(k=>S[k]=structuredClone(DEF[k]));
+let TX=[],db=null,mode="local",dirty=false,calSel="";
+const $=s=>document.querySelector(s),V=$("#view");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>+v||0,sum=(a,f)=>a.reduce((t,x)=>t+(typeof f==="function"?f(x):num(x[f])),0);
+const $$=n=>(n<0?"−$":"$")+Math.abs(Math.round(n)).toLocaleString("en-US");
+const pc=n=>Math.round(n*100)+"%",clamp=n=>Math.max(0,Math.min(1,n));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const pd=s=>{if(!s)return null;const[y,m,d]=String(s).split("-").map(Number);return y?new Date(y,(m||1)-1,d||1):null};
+const TODAY=iso(new Date());
+const fdate=s=>{const d=pd(s);return d?d.toLocaleDateString("en-US",{month:"short",day:"numeric"}):"—"};
+const YR=()=>num(S.settings.year)||2027;
+const who=()=>[S.settings.p1||"Partner 1",S.settings.p2||"Partner 2","Both","Family"];
+const areaName=a=>a==="Personal – P1"?"Personal – "+(S.settings.p1||"P1"):a==="Personal – P2"?"Personal – "+(S.settings.p2||"P2"):a;
+const LS="plan2027:";
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}};
+function status(t,c){const s=$("#st");s.className="st "+(c||"");s.querySelector("span").textContent=t}
+
+/* ---------- saving ---------- */
+const busy={},again={};let readOnly=false;
+async function save(k){
+ if(mode==="local"){lsSet(k,S[k]);status("Saved on this device only","warn");return}
+ if(readOnly)return;
+ if(busy[k]){again[k]=true;return}
+ busy[k]=true;status("Saving…","warn");
+ try{await db.doc("plan/"+k).set(structuredClone(S[k]));status("Saved · shared with "+(S.settings.p2||"partner"),"ok")}
+ catch(e){if(e&&e.code==="invalid_argument"){readOnly=true;status("View only — ask for Contributor access to edit","warn")}else status("Couldn't save — try again","warn")}
+ busy[k]=false;if(again[k]){again[k]=false;save(k)}
+}
+async function txAdd(t){t.id=uid();if(mode==="local"){TX.push(t);lsSet("tx",TX);render();return}
+ try{await db.collection("txns").doc(t.id).set(t)}catch(e){status(e&&e.code==="quota_exceeded"?"Transaction log is full — delete old rows":"Couldn't save transaction","warn")}}
+async function txDel(id){if(mode==="local"){TX=TX.filter(t=>t.id!==id);lsSet("tx",TX);render();return}
+ try{await db.collection("txns").doc(id).delete()}catch(e){status("Couldn't delete","warn")}}
+
+/* ---------- calculations ---------- */
+function money(){
+ const B=S.budget,inc=sum(B.income,"amt"),tithe=inc*num(S.settings.tithe)/100,by=c=>sum(B.lines.filter(l=>l.cat===c),"amt");
+ const sink=sum(S.funds.items,"monthly"),lines=sum(B.lines,"amt"),giving=tithe+by("Giving & Tithe"),saving=by("Savings & Investing"),taxes=by("Taxes Set-Aside");
+ const assigned=tithe+lines+sink,living=assigned-giving-saving-sink-taxes;
+ return{inc,tithe,giving,saving,sink,taxes,living,assigned,left:inc-assigned,rate:inc?(saving+sink)/inc:0}
+}
+const planFor=c=>{const B=S.budget,m=money();if(C_IN.includes(c))return sum(B.income.filter(i=>i.cat===c),"amt");
+ return sum(B.lines.filter(l=>l.cat===c),"amt")+(c==="Giving & Tithe"?m.tithe:0)+(c==="Sinking Funds"?m.sink:0)};
+const yrTx=()=>TX.filter(t=>t.date&&t.date.slice(0,4)==String(YR()));
+const tripCost=t=>num(t.flights)+num(t.lodging)+num(t.food)+num(t.fun)+num(t.other);
+function kid(k){const yrs=Math.max(0,18-num(k.age)),proj=num(k.annual)*num(k.years||4)*Math.pow(1+num(k.infl)/100,yrs),goal=proj*num(k.cover??100)/100;
+ const r=num(k.ret)/1200,n=Math.max(1,yrs*12),fv=num(k.saved)*Math.pow(1+r,n);
+ const mo=fv>=goal?0:r?(goal-fv)*r/(Math.pow(1+r,n)-1):(goal-fv)/n;return{yrs,start:YR()+yrs,proj,goal,mo}}
+function fundTarget(f){const k=f.kind||"custom";
+ if(k==="travel")return sum(S.trips.items,tripCost);if(k==="wedding")return num(S.wedding.budget)*num(S.wedding.share??100)/100;
+ if(k==="emergency")return Math.round(money().living*6/100)*100;
+ if(k.startsWith("kid:")){const c=S.kids.items.find(x=>x.id===k.slice(4));return c?kid(c).goal:0}return num(f.target)}
+function fund(f){const target=fundTarget(f),saved=num(f.start)+sum(TX.filter(t=>t.fund===f.id),"amt");
+ const st=new Date(Math.max(Date.now(),new Date(YR(),0,1).getTime())),d=pd(f.date);
+ const months=d?Math.max(1,(d.getFullYear()-st.getFullYear())*12+d.getMonth()-st.getMonth()+1):null;
+ const need=months?Math.max(0,target-saved)/months:null;return{target,saved,months,need,gap:need==null?null:num(f.monthly)-need,pct:target?clamp(saved/target):0}}
+function goalVals(g){const l=g.link||"";let cur=num(g.current),tgt=num(g.target),st=num(g.start);
+ if(l==="tithe")cur=new Set(yrTx().filter(t=>t.cat==="Giving & Tithe").map(t=>t.date.slice(5,7))).size;
+ else if(l==="trips"){cur=S.trips.items.filter(t=>t.status==="Done").length;tgt=S.trips.items.length}
+ else if(l==="checkins")cur=S.checkins.q.filter(q=>q.done).length;
+ else if(l.startsWith("fund:")){const f=S.funds.items.find(x=>x.id===l.slice(5));if(f){const v=fund(f);cur=v.saved;tgt=v.target;st=0}}
+ const p=tgt===st?(cur>=tgt&&tgt?1:0):clamp((cur-st)/(tgt-st));return{cur,tgt,st,p,auto:!!l}}
+function allEvents(){const y=YR(),out=S.events.items.filter(e=>e.date).map(e=>({date:e.date,name:e.name,cat:e.cat}));
+ S.trips.items.forEach(t=>{if(t.start)out.push({date:t.start,name:"✈ "+(t.name||"Trip"),cat:"Travel",end:t.end})});
+ if(S.wedding.date)out.push({date:S.wedding.date,name:S.wedding.name||"Wedding",cat:"Wedding / Celebration"});
+ S.checkins.q.forEach((q,i)=>{if(q.date)out.push({date:q.date,name:"Q"+(i+1)+" check-in",cat:"Check-In"})});
+ return out.sort((a,b)=>a.date<b.date?-1:1)}
+function monthly(){const a=MON.map(()=>({inc:0,out:0}));yrTx().forEach(t=>{const m=+t.date.slice(5,7)-1;if(m<0||m>11)return;a[m][t.type==="Income"?"inc":"out"]+=num(t.amt)});return a}
+
+/* ---------- generic editable table ---------- */
+function opts(o,v){const a=typeof o==="function"?o():o;return a.map(x=>{const[val,lab]=Array.isArray(x)?x:[x,x];return`<option value="${esc(val)}"${String(val)===String(v??"")?" selected":""}>${esc(lab)}</option>`}).join("")}
+function field(f,it){const v=it[f.k];
+ if(f.calc)return`<td class="${f.n?"n ":""}calc">${f.calc(it)}</td>`;
+ if(f.auto){const a=f.auto(it);if(a!=null)return`<td class="n"><div class="ro" title="Calculated">${esc(a)}</div></td>`}
+ const st=f.w?` style="min-width:${f.w}"`:"";
+ if(f.t==="sel")return`<td${st}><select data-k="${f.k}" aria-label="${esc(f.l)}"><option value=""></option>${opts(f.o,v)}</select></td>`;
+ if(f.t==="chk")return`<td><input type="checkbox" data-k="${f.k}" aria-label="${esc(f.l)}"${v?" checked":""}></td>`;
+ const ty=f.t==="num"?'type="number" step="any" inputmode="decimal"':f.t==="date"?'type="date"':'type="text"';
+ return`<td${st}><input ${ty} data-k="${f.k}" value="${esc(v)}" aria-label="${esc(f.l)}"${f.ph?` placeholder="${esc(f.ph)}"`:""}></td>`}
+function table(key,prop,fields,foot,addLabel){const list=S[key][prop]||[];
+ return`<div class="scroll"><table data-list="${key}.${prop}"><thead><tr>${fields.map(f=>`<th${f.n||f.t==="num"?' class="n"':""}>${esc(f.l)}</th>`).join("")}<th></th></tr></thead><tbody>${
+ list.length?list.map((it,i)=>`<tr data-i="${i}">${fields.map(f=>field(f,it)).join("")}<td><button class="x" data-del aria-label="Delete row">×</button></td></tr>`).join(""):`<tr><td colspan="${fields.length+1}" class="empty">Nothing here yet — add the first one.</td></tr>`
+ }</tbody>${foot?`<tfoot><tr>${foot}</tr></tfoot>`:""}</table></div><button class="add" data-add="${key}.${prop}">+ ${esc(addLabel||"Add row")}</button>`}
+const getList=p=>{const[k,pr]=p.split(".");return[k,S[k][pr]||(S[k][pr]=[])]};
+
+/* ---------- views ---------- */
+const bars=(rows)=>rows.map(([l,p,txt])=>`<div class="hrow"><span>${esc(l)}</span><div class="bar"><i style="width:${Math.round(clamp(p)*100)}%"></i></div><b class="n">${txt??pc(p)}</b></div>`).join("");
+const kpi=(l,v,s,c)=>`<div class="kpi"><small>${l}</small><b class="${c||""}">${v}</b><span>${s}</span></div>`;
+
+function vDashboard(){const m=money(),mo=monthly(),yi=sum(mo,"inc"),yo=sum(mo,"out"),G=S.goals.items.map(goalVals);
+ const gp=G.length?sum(G,"p")/G.length:0,F=S.funds.items.map(fund),ft=sum(F,"target"),fs=sum(F,"saved");
+ const up=allEvents().filter(e=>e.date>=TODAY).slice(0,8);
+ const byArea=AREAS.map(a=>{const g=S.goals.items.filter(x=>x.area===a).map(goalVals);return[areaName(a),g.length?sum(g,"p")/g.length:0,g.length?pc(sum(g,"p")/g.length):"—"]});
+ const seg=[["Giving",m.giving,"#C9A646"],["Saving & investing",m.saving,"#0A1F44"],["Sinking funds",m.sink,"#3E5C8A"],["Taxes",m.taxes,"#8C7A4A"],["Living",m.living,"#D9CFB5"]];
+ return`<h2>${esc(S.settings.p1)} &amp; ${esc(S.settings.p2)}'s ${YR()} at a glance</h2><p class="lead">Everything updates live as either of you edits — goals, budget, spending and dates.</p>
+ <div class="kpis">${kpi("Monthly income plan",$$(m.inc),$$(m.inc*12)+" a year")}${kpi("Savings rate",pc(m.rate),$$(m.saving+m.sink)+" a month saved & funded")}
+ ${kpi("Left to assign",$$(m.left),Math.round(m.left)===0?"Balanced — every dollar has a job":"Goal: $0",Math.round(m.left)===0?"pos":"neg")}${kpi("Goal progress",pc(gp),G.filter(g=>g.p>=1).length+" of "+G.length+" goals done")}
+ ${kpi("Income so far",$$(yi),"Logged in "+YR())}${kpi("Outflow so far",$$(yo),"Giving + saving + spending")}${kpi("Net so far",$$(yi-yo),"Income minus outflow",yi-yo<0?"neg":"")}${kpi("Big goals funded",pc(ft?fs/ft:0),$$(fs)+" of "+$$(ft))}</div>
+ <div class="grid2"><div class="card"><h3>Monthly cash flow — plan vs. actual</h3><div class="legend"><span style="--c:#D9CFB5">Planned income</span><span style="--c:#C9A646">Actual income</span><span style="--c:var(--ink)">Actual outflow</span></div><div class="fig" id="cf"><svg></svg></div></div>
+ <div class="card"><h3>Next up</h3>${up.length?up.map(e=>`<div class="ev"><b>${fdate(e.date)}</b><span>${esc(e.name)} <span class="mut">· ${esc(e.cat||"")}</span></span></div>`).join(""):`<p class="empty">No upcoming dates yet. Add them on the Calendar tab.</p>`}</div>
+ <div class="card"><h3>Goal progress by area</h3>${bars(byArea)}</div>
+ <div class="card"><h3>Where every dollar goes</h3><div class="stack">${seg.filter(s=>s[1]>0).map(s=>`<i style="width:${m.assigned?s[1]/m.assigned*100:0}%;background:${s[2]}" title="${esc(s[0])}"></i>`).join("")}</div>
+ <div class="legend">${seg.map(s=>`<span style="--c:${s[2]}">${s[0]} ${m.inc?pc(s[1]/m.inc):""}</span>`).join("")}</div><h3 style="margin-top:18px">Big goals</h3>${S.funds.items.length?bars(S.funds.items.map((f,i)=>[f.name||"Fund",F[i].pct])):`<p class="empty">Add funds on the Funds tab.</p>`}</div></div>`}
+function drawCF(){const box=$("#cf");if(!box)return;const s=box.querySelector("svg"),W=box.clientWidth,H=box.clientHeight;if(!W)return;
+ const mo=monthly(),plan=money().inc,mx=Math.max(plan,...mo.map(x=>Math.max(x.inc,x.out)),1),L=W<520?8:52,B=24,T=8,cw=(W-L-4)/12,bw=Math.max(2,cw/4.2);
+ const y=v=>T+(H-T-B)*(1-v/mx),cs=getComputedStyle(document.body),ink=cs.color,mut=cs.getPropertyValue("--mut");let g="";
+ if(W>=520)for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${mut}" stroke-opacity=".2"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="${mut}">${v>=1000?"$"+Math.round(v/1000)+"k":"$"+Math.round(v)}</text>`}
+ mo.forEach((d,i)=>{const x=L+i*cw+cw/2-bw*1.5;[[plan,"#D9CFB5"],[d.inc,"#C9A646"],[d.out,ink]].forEach(([v,c],j)=>{if(v>0)g+=`<rect x="${x+j*bw}" y="${y(v)}" width="${bw-1}" height="${H-B-y(v)}" fill="${c}" rx="1"/>`});
+  g+=`<text x="${L+i*cw+cw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="${mut}">${W<520?MON[i][0]:MON[i]}</text>`});s.innerHTML=g}
+const cfObs=new ResizeObserver(()=>drawCF());
+
+function vGoals(){const G=S.goals.items;const links=()=>[["","Manual"],["tithe","Auto: months tithed"],["trips","Auto: trips done"],["checkins","Auto: check-ins held"],...S.funds.items.map(f=>["fund:"+f.id,"Auto: "+(f.name||"fund")])];
+ const sumA=AREAS.map(a=>{const g=G.filter(x=>x.area===a).map(goalVals);return[areaName(a)+" ("+g.length+")",g.length?sum(g,"p")/g.length:0]});
+ return`<h2>Goals in every area of life</h2><p class="lead">Make each goal measurable. Update “Current” once a month — or link it, and it moves on its own.</p>
+ <div class="card"><h3>Progress by area</h3><div class="grid2"><div>${bars(sumA.slice(0,5))}</div><div>${bars(sumA.slice(5))}</div></div></div>
+ <div class="card">${table("goals","items",[{k:"area",l:"Area",t:"sel",o:()=>AREAS.map(a=>[a,areaName(a)]),w:"11em"},{k:"goal",l:"Goal",w:"16em"},{k:"owner",l:"Owner",t:"sel",o:who,w:"7em"},{k:"measure",l:"Measure",w:"8em"},
+ {k:"start",l:"Start",t:"num",w:"6em",auto:g=>g.link&&g.link.startsWith("fund:")?0:null},{k:"target",l:"Target",t:"num",w:"7em",auto:g=>g.link&&g.link!=="tithe"&&g.link!=="checkins"?Math.round(goalVals(g).tgt).toLocaleString():null},
+ {k:"current",l:"Current",t:"num",w:"7em",auto:g=>g.link?Math.round(goalVals(g).cur).toLocaleString():null},{k:"link",l:"Tracks",t:"sel",o:links,w:"9em"},
+ {k:"p",l:"Progress",calc:g=>{const p=goalVals(g).p;return`<div class="bar"><i style="width:${p*100}%"></i></div><small>${pc(p)}</small>`},w:"7em"},{k:"qtr",l:"By",t:"sel",o:["Q1","Q2","Q3","Q4"],w:"5em"},{k:"status",l:"Status",t:"sel",o:STATUS,w:"8em"},{k:"next",l:"Next action",w:"12em"}],"","Add a goal")}</div>`}
+
+function vMoney(){const m=money(),B=S.budget;
+ const inc=[{k:"cat",l:"Category",t:"sel",o:C_IN,w:"12em"},{k:"name",l:"Source",w:"12em"},{k:"who",l:"Who",t:"sel",o:who,w:"7em"},{k:"amt",l:"Monthly",t:"num",w:"8em"},{k:"y",l:"Annual",n:1,calc:i=>$$(num(i.amt)*12)}];
+ const out=[{k:"cat",l:"Category",t:"sel",o:C_PLAN,w:"11em"},{k:"name",l:"Line item",w:"14em"},{k:"who",l:"Who",t:"sel",o:who,w:"7em"},{k:"amt",l:"Monthly",t:"num",w:"8em"},{k:"y",l:"Annual",n:1,calc:i=>$$(num(i.amt)*12)},{k:"p",l:"% inc",n:1,calc:i=>m.inc?pc(num(i.amt)/m.inc):"—"}];
+ return`<h2>Money plan</h2><p class="lead">Monthly take-home in, every dollar given a job. The tithe and your sinking-fund deposits are added automatically.</p>
+ <div class="split"><div><div class="card"><h3>Income — monthly take-home</h3>${table("budget","income",inc,`<td colspan="3">Total income</td><td class="n">${$$(m.inc)}</td><td class="n">${$$(m.inc*12)}</td><td></td>`,"Add income")}</div>
+ <div class="card"><h3>Giving · saving · spending</h3><div class="sum" style="margin-bottom:10px"><div><span>Tithe (${num(S.settings.tithe)}% of income — change on Setup)</span><b>${$$(m.tithe)}</b></div><div><span>Sinking funds (set on the Funds tab)</span><b>${$$(m.sink)}</b></div></div>
+ ${table("budget","lines",out,`<td colspan="3">Total assigned (incl. tithe &amp; funds)</td><td class="n">${$$(m.assigned)}</td><td class="n">${$$(m.assigned*12)}</td><td class="n">${m.inc?pc(m.assigned/m.inc):""}</td><td></td>`,"Add a line")}</div></div>
+ <div class="card sticky"><h3>Left to assign</h3><div class="big ${Math.round(m.left)===0?"pos":"neg"}">${$$(m.left)}</div><p class="note">${Math.round(m.left)===0?"Balanced. Every dollar has a job.":m.left>0?"Unassigned money — give it a job.":"You've planned more than you earn."}</p>
+ <div class="sum">${[["Income",m.inc],["Giving & tithe",m.giving],["Saving & investing",m.saving],["Sinking funds",m.sink],["Taxes set-aside",m.taxes],["Living expenses",m.living]].map(([l,v])=>`<div><span>${l}</span><b>${$$(v)}</b></div>`).join("")}
+ <div><span>Savings rate</span><b>${pc(m.rate)}</b></div><div><span>Giving rate</span><b>${m.inc?pc(m.giving/m.inc):"—"}</b></div></div></div></div>`}
+
+function vTracker(){const cats=[...C_IN,...C_OUT],F=S.funds.items,yt=yrTx(),mf=calSel&&calSel.startsWith("m")?+calSel.slice(1):0;
+ const rows=[...yt].sort((a,b)=>a.date<b.date?1:-1).filter(t=>!mf||+t.date.slice(5,7)===mf);
+ const grid=(list)=>list.map(c=>{const a=MON.map((_,i)=>sum(yt.filter(t=>t.cat===c&&+t.date.slice(5,7)===i+1),"amt")),p=planFor(c),tot=sum(a,x=>x);
+  return`<tr><td style="white-space:nowrap">${esc(c)}</td><td class="n mut">${$$(p)}</td>${a.map(v=>`<td class="n ${p&&v>p&&!C_IN.includes(c)?"neg":""}">${v?$$(v):"·"}</td>`).join("")}<td class="n calc">${$$(tot)}</td><td class="n">${p?pc(tot/(p*12)):"—"}</td></tr>`}).join("");
+ return`<h2>Income &amp; spending</h2><p class="lead">Log deposits and purchases as they happen — weekly works. The month-by-month view and the dashboard update for both of you.</p>
+ <div class="card"><h3>Add a transaction</h3><form id="txf" class="flex"><div><label class="lab" for="t-date">Date</label><input id="t-date" type="date" value="${TODAY.slice(0,4)==String(YR())?TODAY:YR()+"-01-01"}" required></div>
+ <div><label class="lab" for="t-type">Type</label><select id="t-type">${opts(["Expense","Income"],"Expense")}</select></div><div><label class="lab" for="t-cat">Category</label><select id="t-cat">${opts(cats,"Groceries")}</select></div>
+ <div style="flex-basis:200px"><label class="lab" for="t-desc">Description</label><input id="t-desc" type="text" placeholder="What was it?"></div><div><label class="lab" for="t-who">Who</label><select id="t-who">${opts(who(),"Both")}</select></div>
+ <div><label class="lab" for="t-amt">Amount</label><input id="t-amt" type="number" step="0.01" min="0" inputmode="decimal" required></div><div><label class="lab" for="t-fund">Into fund (optional)</label><select id="t-fund"><option value=""></option>${opts(F.map(f=>[f.id,f.name||"Fund"]))}</select></div>
+ <div style="flex:0 0 auto"><button class="pri" type="submit">Add</button></div></form></div>
+ <div class="card"><h3>Plan vs. actual by month — ${YR()}</h3><div class="scroll"><table><thead><tr><th>Category</th><th class="n">Plan/mo</th>${MON.map(m=>`<th class="n">${m}</th>`).join("")}<th class="n">Year</th><th class="n">% of plan</th></tr></thead>
+ <tbody><tr><td colspan="16"><b>Income</b></td></tr>${grid(C_IN)}<tr><td colspan="16"><b>Outflow</b></td></tr>${grid(C_OUT)}</tbody></table></div><p class="note">Red = over the monthly plan. Travel, weddings and college are paid from sinking funds, so they have no monthly plan.</p></div>
+ <div class="card"><div class="flex" style="justify-content:space-between"><h3>Transactions (${rows.length})</h3><div style="flex:0 0 12em"><select id="t-filter" aria-label="Filter by month"><option value="">All months</option>${opts(MON.map((m,i)=>["m"+(i+1),m]),calSel)}</select></div></div>
+ <div class="scroll"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Who</th><th>Fund</th><th class="n">Amount</th><th></th></tr></thead><tbody>${rows.length?rows.slice(0,300).map(t=>`<tr><td>${fdate(t.date)}</td><td>${esc(t.cat)}</td><td>${esc(t.desc)}</td><td>${esc(t.who)}</td><td>${esc((F.find(f=>f.id===t.fund)||{}).name||"")}</td><td class="n ${t.type==="Income"?"pos":""}">${t.type==="Income"?"+":""}${$$(num(t.amt))}</td><td><button class="x" data-txdel="${esc(t.id)}" aria-label="Delete transaction">×</button></td></tr>`).join(""):`<tr><td colspan="7" class="empty">No transactions logged for ${YR()} yet.</td></tr>`}</tbody></table></div></div>`}
+
+function vFunds(){const kinds=()=>[["custom","Custom target"],["emergency","Emergency (6 × living)"],["travel","Travel (trip totals)"],["wedding","Wedding (budget)"],...S.kids.items.map(k=>["kid:"+k.id,"College: "+(k.name||"child")])];
+ const F=S.funds.items.map(fund);
+ return`<h2>Funds &amp; college</h2><p class="lead">Sinking funds for the big things. Targets fill in from Travel, Wedding and College; “Monthly” is what the Money Plan sets aside.</p>
+ <div class="card"><h3>Sinking funds</h3>${table("funds","items",[{k:"name",l:"Fund",w:"13em"},{k:"kind",l:"Target from",t:"sel",o:kinds,w:"11em"},{k:"target",l:"Target",t:"num",w:"8em",auto:f=>f.kind&&f.kind!=="custom"?$$(fundTarget(f)):null},{k:"date",l:"By",t:"date",w:"9em"},{k:"start",l:"Saved already",t:"num",w:"8em"},{k:"monthly",l:"Monthly",t:"num",w:"7em"},
+ {k:"s",l:"Saved now",n:1,calc:f=>$$(fund(f).saved)},{k:"nd",l:"Needed/mo",n:1,calc:f=>{const v=fund(f);return v.need==null?"—":$$(v.need)}},{k:"g",l:"Gap",n:1,calc:f=>{const v=fund(f);return v.gap==null?"—":`<span class="${v.gap<-1?"neg":"pos"}">${$$(v.gap)}</span>`}},{k:"pc",l:"Funded",calc:f=>{const p=fund(f).pct;return`<div class="bar"><i style="width:${p*100}%"></i></div><small>${pc(p)}</small>`},w:"6em"}],
+ `<td colspan="5">Total</td><td class="n">${$$(sum(S.funds.items,"monthly"))}</td><td class="n">${$$(sum(F,"saved"))}</td><td class="n">${$$(sum(F,f=>f.need||0))}</td><td></td><td></td><td></td>`,"Add a fund")}
+ <p class="note">Red gap = the monthly deposit is short of what's needed to hit the date. Log a transfer on Income &amp; Spending and choose the fund to count it here.</p></div>
+ <div class="card"><h3>College planner</h3>${table("kids","items",[{k:"name",l:"Child",w:"9em"},{k:"age",l:"Age",t:"num",w:"5em"},{k:"annual",l:"Cost/yr today",t:"num",w:"8em"},{k:"years",l:"Years",t:"num",w:"5em"},{k:"infl",l:"Inflation %",t:"num",w:"6em"},{k:"cover",l:"We cover %",t:"num",w:"6em"},{k:"saved",l:"Saved",t:"num",w:"8em"},{k:"ret",l:"Return %",t:"num",w:"6em"},
+ {k:"sy",l:"Starts",n:1,calc:k=>kid(k).start},{k:"pr",l:"Projected cost",n:1,calc:k=>$$(kid(k).proj)},{k:"go",l:"Our goal",n:1,calc:k=>$$(kid(k).goal)},{k:"mo",l:"Save/mo",n:1,calc:k=>$$(kid(k).mo)}],"","Add a child")}
+ <p class="note">Reference: College Board, Trends in College Pricing 2024 — 2024-25 average tuition, fees, room &amp; board ≈ $24,920 public in-state, ≈ $58,600 private nonprofit. “Save/mo” assumes the return % on what you save. Link a fund to “College: name” to track it above.</p></div>`}
+
+function vWedding(){const W=S.wedding,spent=sum(W.cats,"actual"),paid=sum(W.cats,"paid"),dn=W.tasks.filter(t=>t.done).length;
+ const due=t=>{const d=pd(W.date);if(!d||t.months==null||t.months==="")return"—";const x=new Date(d.getFullYear(),d.getMonth()-num(t.months),d.getDate());return x.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
+ const fl=(k,l,t)=>`<div><label class="lab" for="w-${k}">${l}</label><input id="w-${k}" data-w="${k}" type="${t||"text"}" ${t==="number"?'step="any" inputmode="decimal"':""} value="${esc(W[k])}"></div>`;
+ return`<h2>Wedding &amp; big celebration</h2><p class="lead">Budget by category, deposits and a timeline that dates itself from the big day.</p>
+ <div class="card"><div class="flex">${fl("name","Event")}${fl("date","Date","date")}${fl("guests","Guests","number")}${fl("budget","Total budget","number")}${fl("share","% we fund","number")}</div></div>
+ <div class="kpis">${kpi("Budget",$$(num(W.budget)),num(W.guests)?$$(num(W.budget)/num(W.guests))+" per guest":"")}${kpi("Committed",$$(spent),$$(num(W.budget)-spent)+" not yet committed")}${kpi("Paid",$$(paid),$$(spent-paid)+" balance due")}${kpi("Timeline",dn+" / "+W.tasks.length,"tasks done")}</div>
+ <div class="card"><h3>Budget by category</h3>${table("wedding","cats",[{k:"name",l:"Category",w:"12em"},{k:"pct",l:"% of budget",t:"num",w:"6em"},{k:"pl",l:"Planned",n:1,calc:c=>$$(num(c.pct)/100*num(W.budget))},{k:"actual",l:"Contracted",t:"num",w:"8em"},{k:"paid",l:"Paid",t:"num",w:"8em"},{k:"bal",l:"Balance",n:1,calc:c=>$$(num(c.actual)-num(c.paid))},{k:"due",l:"Due",t:"date",w:"9em"},{k:"vendor",l:"Vendor",w:"10em"}],
+ `<td>Total</td><td class="n ${Math.round(sum(W.cats,"pct"))!==100?"neg":""}">${Math.round(sum(W.cats,"pct"))}%</td><td class="n">${$$(sum(W.cats,c=>num(c.pct)/100*num(W.budget)))}</td><td class="n">${$$(spent)}</td><td class="n">${$$(paid)}</td><td class="n">${$$(spent-paid)}</td><td></td><td></td><td></td>`,"Add a category")}</div>
+ <div class="card"><h3>Timeline</h3>${table("wedding","tasks",[{k:"done",l:"Done",t:"chk"},{k:"name",l:"Task",w:"16em"},{k:"months",l:"Months before",t:"num",w:"7em"},{k:"d",l:"Due",calc:due},{k:"who",l:"Owner",t:"sel",o:who,w:"7em"}],"","Add a task")}</div>`}
+
+function vTravel(){const T=S.trips.items;
+ return`<h2>Travel</h2><p class="lead">Every trip with its full cost. The total becomes the travel fund target and start dates land on the calendar.</p>
+ <div class="kpis">${kpi("Trips planned",T.length,T.filter(t=>t.status==="Done").length+" done")}${kpi("Estimated total",$$(sum(T,tripCost)),"all trips")}${kpi("Spent so far",$$(sum(T,"actual")),"actuals entered")}</div>
+ <div class="card">${table("trips","items",[{k:"name",l:"Trip",w:"12em"},{k:"dest",l:"Destination",w:"10em"},{k:"type",l:"Type",t:"sel",o:TRIPT,w:"9em"},{k:"start",l:"Start",t:"date",w:"9em"},{k:"end",l:"End",t:"date",w:"9em"},{k:"flights",l:"Flights",t:"num",w:"6em"},{k:"lodging",l:"Lodging",t:"num",w:"6em"},{k:"food",l:"Food",t:"num",w:"6em"},{k:"fun",l:"Activities",t:"num",w:"6em"},{k:"other",l:"Other",t:"num",w:"6em"},
+ {k:"est",l:"Est. total",n:1,calc:t=>$$(tripCost(t))},{k:"actual",l:"Actual",t:"num",w:"7em"},{k:"status",l:"Status",t:"sel",o:TRIPS,w:"8em"}],`<td colspan="10">Total</td><td class="n">${$$(sum(T,tripCost))}</td><td class="n">${$$(sum(T,"actual"))}</td><td></td><td></td>`,"Add a trip")}</div>`}
+
+function vCalendar(){const y=YR(),E=allEvents(),has={};E.forEach(e=>{(has[e.date]=has[e.date]||[]).push(e)});
+ const sel=calSel&&calSel.length===10?calSel:"";
+ const months=MON.map((mn,m)=>{const first=new Date(y,m,1),pre=first.getDay(),n=new Date(y,m+1,0).getDate();let c="SMTWTFS".split("").map(d=>`<span class="h">${d}</span>`).join("")+"<span></span>".repeat(pre);
+  for(let d=1;d<=n;d++){const k=y+"-"+pad(m+1)+"-"+pad(d),cl=k===TODAY?" today":"";c+=has[k]?`<button data-day="${k}" class="${cl}" title="${esc(has[k].map(e=>e.name).join(", "))}">${d}</button>`:`<span class="${cl}">${d}</span>`}
+  return`<div class="mon"><h3>${mn} <span class="mut">· ${E.filter(e=>e.date.slice(0,7)===y+"-"+pad(m+1)).length||""}</span></h3><div class="days">${c}</div></div>`}).join("");
+ return`<h2>${y} calendar</h2><p class="lead">Gold days have something on them. Trips, the wedding and check-ins appear automatically; add everything else below.</p>
+ <div class="split"><div class="card"><div class="cal">${months}</div></div><div class="card sticky"><h3>${sel?fdate(sel):"Pick a gold day"}</h3>${sel?(has[sel]||[]).map(e=>`<div class="ev"><b>${esc(e.cat||"")}</b><span>${esc(e.name)}</span></div>`).join(""):`<p class="note">Tap any gold date to see what's on it.</p>`}</div></div>
+ <div class="card"><h3>Key dates</h3>${table("events","items",[{k:"date",l:"Date",t:"date",w:"9em"},{k:"name",l:"Event",w:"16em"},{k:"cat",l:"Category",t:"sel",o:EVC,w:"11em"},{k:"who",l:"Who",t:"sel",o:who,w:"7em"},{k:"cost",l:"Est. cost",t:"num",w:"7em"}],"","Add a date")}</div>`}
+
+function vMeeting(){const A=S.meeting.a,Wh=S.meeting.wheel,p1=S.settings.p1,p2=S.settings.p2;let qi=0;
+ return`<h2>Annual strategy meeting</h2><p class="lead">Answer separately first, then compare and write down what you agreed. Pairs with the 5-step guide.</p>
+ ${QS.map(([step,qs],si)=>`<div class="card"><h3>Step ${si+1} · ${step}</h3>${qs.map(q=>{const id="q"+(qi++),a=A[id]||{};return`<div class="q"><b>${esc(q)}</b><div class="q3">${[["p1",p1],["p2",p2],["ag","What we agreed"]].map(([f,l])=>`<div><label class="lab" for="${id}${f}">${esc(l)}</label><textarea id="${id}${f}" data-mq="${id}" data-f="${f}">${esc(a[f])}</textarea></div>`).join("")}</div></div>`}).join("")}</div>`).join("")}
+ <div class="card"><h3>Life wheel — rate 2026 from 1 to 10</h3><div class="scroll"><table><thead><tr><th>Area</th><th>${esc(p1)}</th><th>${esc(p2)}</th><th>Average</th></tr></thead><tbody>${AREAS.map(a=>{const w=Wh[a]||{},n=[w.p1,w.p2].filter(v=>v!==""&&v!=null).map(Number),av=n.length?sum(n,x=>x)/n.length:0;
+ return`<tr><td>${esc(areaName(a))}</td>${["p1","p2"].map(f=>`<td style="min-width:6em"><input type="number" min="1" max="10" step="1" data-wh="${esc(a)}" data-f="${f}" value="${esc(w[f])}" aria-label="${esc(areaName(a))} rating"></td>`).join("")}<td style="min-width:9em"><div class="bar"><i style="width:${av*10}%"></i></div><small>${av?av.toFixed(1):"—"}</small></td></tr>`}).join("")}</tbody></table></div></div>`}
+
+function vCheckins(){const mo=monthly(),m=money(),G=S.goals.items.map(goalVals);
+ const f=[["wins","Our wins"],["slipped","What slipped — and why"],["adjust","What we're changing"],["f1","Focus next quarter — "+S.settings.p1],["f2","Focus next quarter — "+S.settings.p2],["grat","Gratitude & prayer requests"]];
+ return`<h2>Quarterly check-ins</h2><p class="lead">Sixty minutes, four times a year. The numbers fill in; you bring the conversation. Overall goal progress today: <b>${G.length?pc(sum(G,"p")/G.length):"—"}</b>.</p>
+ <div class="grid2">${S.checkins.q.map((q,i)=>{const s=mo.slice(i*3,i*3+3),inc=sum(s,"inc"),out=sum(s,"out");
+ return`<div class="card"><div class="flex" style="justify-content:space-between"><h3>Q${i+1}</h3><label style="display:flex;gap:8px;align-items:center;font-size:16px"><input type="checkbox" data-ci="${i}" data-f="done"${q.done?" checked":""}> Held</label></div>
+ <div class="flex"><div><label class="lab" for="ci${i}d">Date</label><input id="ci${i}d" type="date" data-ci="${i}" data-f="date" value="${esc(q.date)}"></div></div>
+ <div class="sum"><div><span>Income — plan</span><b>${$$(m.inc*3)}</b></div><div><span>Income — actual</span><b>${$$(inc)}</b></div><div><span>Outflow — actual</span><b>${$$(out)}</b></div><div><span>Net</span><b class="${inc-out<0?"neg":""}">${$$(inc-out)}</b></div></div>
+ ${f.map(([k,l])=>`<label class="lab" for="ci${i}${k}" style="margin-top:10px">${esc(l)}</label><textarea id="ci${i}${k}" data-ci="${i}" data-f="${k}">${esc(q[k])}</textarea>`).join("")}</div>`}).join("")}</div>`}
+
+function vSetup(){const s=S.settings,fl=(k,l,t)=>`<div><label class="lab" for="s-${k}">${l}</label><input id="s-${k}" data-set="${k}" type="${t||"text"}" value="${esc(s[k])}"></div>`;
+ return`<h2>Setup</h2><p class="lead">Names, plan year and giving. Everything else keys off these.</p>
+ <div class="card"><div class="flex">${fl("p1","Partner 1")}${fl("p2","Partner 2")}${fl("year","Plan year","number")}${fl("tithe","Tithe / giving % of income","number")}</div></div>
+ <div class="card"><h3>Sharing</h3><p>${mode==="db"?"This plan is saved to a shared database. Anyone you share this page with as a <b>Contributor</b> or <b>Editor</b> can edit it, and changes show up live for both of you.":"Shared saving isn't available in this view, so changes are kept on this device only."}</p>
+ <p class="note">To share: open the Share menu on this page in Claude and invite ${esc(s.p2)} with “Can edit” (Contributor or Editor). Viewers can read but not change anything.</p></div>
+ <div class="card"><h3>Backup</h3><p>Copy everything (goals, budget, funds, trips, dates, notes and transactions) as one block of text you can paste into a note or email.</p><button id="copy">Copy all data</button> <span id="copied" class="note"></span></div>`}
+
+const R={dashboard:vDashboard,goals:vGoals,money:vMoney,tracker:vTracker,funds:vFunds,wedding:vWedding,travel:vTravel,calendar:vCalendar,meeting:vMeeting,checkins:vCheckins,setup:vSetup};
+const cur=()=>{const h=location.hash.slice(1);return R[h]?h:"dashboard"};
+function render(){dirty=false;const c=cur();
+ $("#ttl").innerHTML=`${esc(S.settings.p1)} &amp; ${esc(S.settings.p2)} · <b>${YR()}</b>`;
+ $("#nav").innerHTML=VIEWS.map(([k,l])=>`<a href="#${k}"${k===c?' aria-current="page"':""}>${l}</a>`).join("");
+ const sy=scrollY;V.innerHTML=R[c]();scrollTo(0,sy);cfObs.disconnect();const cf=$("#cf");if(cf){cfObs.observe(cf);drawCF()}}
+function soft(){const a=document.activeElement;if(a&&V.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){dirty=true;return}render()}
+V.addEventListener("focusout",()=>setTimeout(()=>{if(dirty)soft()},0));
+addEventListener("hashchange",()=>{calSel="";render();scrollTo(0,0)});
+
+/* ---------- edits ---------- */
+V.addEventListener("change",e=>{const t=e.target,val=t.type==="checkbox"?t.checked:t.value;
+ const tbl=t.closest("table[data-list]");
+ if(tbl&&t.dataset.k){const[k,list]=getList(tbl.dataset.list),i=+t.closest("tr").dataset.i;if(!list[i])return;
+  list[i][t.dataset.k]=t.type==="number"?(val===""?"":+val):val;save(k);dirty=true;return}
+ if(t.dataset.set){S.settings[t.dataset.set]=t.type==="number"?+val:val;save("settings");dirty=true;return}
+ if(t.dataset.w){S.wedding[t.dataset.w]=t.type==="number"?+val:val;save("wedding");dirty=true;return}
+ if(t.dataset.mq){(S.meeting.a[t.dataset.mq]=S.meeting.a[t.dataset.mq]||{})[t.dataset.f]=val;save("meeting");return}
+ if(t.dataset.wh){(S.meeting.wheel[t.dataset.wh]=S.meeting.wheel[t.dataset.wh]||{})[t.dataset.f]=val===""?"":Math.max(1,Math.min(10,+val));save("meeting");dirty=true;return}
+ if(t.dataset.ci){const q=S.checkins.q[+t.dataset.ci];q[t.dataset.f]=val;save("checkins");dirty=true;return}
+ if(t.id==="t-filter"){calSel=val;render();return}
+ if(t.id==="t-type"){const c=$("#t-cat");c.value=val==="Income"?C_IN[0]:"Groceries"}
+});
+V.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.add!=null){const[k,list]=getList(b.dataset.add);list.push({id:uid()});save(k);render();
+  const rows=V.querySelectorAll(`table[data-list="${b.dataset.add}"] tbody tr`);rows[rows.length-1]?.querySelector("input,select")?.focus();return}
+ if(b.dataset.del!=null){const tbl=b.closest("table[data-list]"),[k,list]=getList(tbl.dataset.list);list.splice(+b.closest("tr").dataset.i,1);save(k);render();return}
+ if(b.dataset.txdel){txDel(b.dataset.txdel);return}
+ if(b.dataset.day){calSel=b.dataset.day;render();return}
+ if(b.id==="copy"){const txt=JSON.stringify({...S,transactions:TX},null,1);navigator.clipboard.writeText(txt).then(()=>$("#copied").textContent="Copied.",()=>$("#copied").textContent="Copy was blocked by the browser.")}
+});
+V.addEventListener("submit",e=>{if(e.target.id!=="txf")return;e.preventDefault();const g=id=>$("#"+id).value,amt=+g("t-amt");if(!g("t-date")||!(amt>0))return;
+ const cat=g("t-cat");txAdd({date:g("t-date"),type:C_IN.includes(cat)?"Income":g("t-type"),cat,desc:g("t-desc"),who:g("t-who"),amt,fund:g("t-fund")});
+ $("#t-amt").value="";$("#t-desc").value="";$("#t-amt").focus()});
+
+/* ---------- load ---------- */
+function loadLocal(){KEYS.forEach(k=>{const v=lsGet(k);if(v)S[k]=v});TX=lsGet("tx")||[];render()}
+render();
+const use=window.claude&&window.claude.use?window.claude.use("db"):Promise.resolve(null);
+let first=false;const timer=setTimeout(()=>{if(!first)status("Can't reach the shared plan yet — check your connection","warn")},10000);
+use.then(d=>{
+ if(!d){clearTimeout(timer);mode="local";status("Saved on this device only","warn");loadLocal();return}
+ db=d;mode="db";
+ const done=s=>{if(!s.metadata.fromCache&&!first){first=true;clearTimeout(timer);status("Live · shared","ok")}};
+ KEYS.forEach(k=>db.doc("plan/"+k).onSnapshot(s=>{S[k]=s.exists?structuredClone(s.data()):structuredClone(DEF[k]);
+  if(k==="checkins"&&!(S.checkins.q&&S.checkins.q.length===4))S.checkins.q=[0,1,2,3].map(i=>(S.checkins.q||[])[i]||{});done(s);soft()},
+  e=>{clearTimeout(timer);status("Shared data unavailable — "+(e&&e.code||"error"),"warn")}));
+ db.collection("txns").onSnapshot(s=>{TX=s.docs.map(x=>({...x.data(),id:x.id}));done(s);soft()},e=>status("Transactions unavailable","warn"));
+}).catch(()=>{mode="local";loadLocal()});
+}
+</script>
+</body>
+</html>
