@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Financial Architecture Install — Webinar Offer | FullCircle Financial Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1F44; --navy-deep:#06142e; --gold:#C9A646; --gold-soft:#e3c977; --cream:#F5EFE0;
+    --muted:rgba(245,239,224,.72);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#020a19;overflow:hidden}
+  body{font-family:'Cormorant Garamond',Georgia,serif;color:var(--cream)}
+  #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  #deck{width:1600px;height:900px;position:relative;transform-origin:center center}
+  .slide{position:absolute;inset:0;display:none;padding:70px 110px 80px;overflow:hidden;
+    background:radial-gradient(ellipse at 78% 18%, #133066 0%, var(--navy) 45%, var(--navy-deep) 100%)}
+  .slide.active{display:flex;flex-direction:column;animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .slide.cream{background:var(--cream);color:var(--navy)}
+  .slide.cream .eyebrow{color:#8a6d1c}
+  .slide.cream .muted{color:#3a4a68}
+
+  /* orbital ring motif */
+  .orbit{position:absolute;border:1.5px solid rgba(201,166,70,.22);border-radius:50%;pointer-events:none}
+  .orbit.o1{width:900px;height:900px;right:-380px;top:-420px}
+  .orbit.o2{width:620px;height:620px;right:-240px;top:-280px;border-color:rgba(201,166,70,.14)}
+  .orbit.o3{width:1300px;height:1300px;left:-700px;bottom:-1000px;border-color:rgba(201,166,70,.10)}
+  .cream .orbit{border-color:rgba(10,31,68,.10)}
+
+  .brandbar{position:absolute;top:28px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;
+    font-family:'Cinzel',serif;font-size:17px;letter-spacing:.22em;color:var(--gold)}
+  .brandbar img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+  .footer{position:absolute;bottom:26px;left:110px;right:110px;display:flex;justify-content:space-between;
+    font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,239,224,.45)}
+  .cream .footer{color:rgba(10,31,68,.45)}
+
+  .eyebrow{font-size:22px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:18px}
+  h1,h2,h3{font-family:'Cinzel',serif;font-weight:700;line-height:1.12;letter-spacing:.01em}
+  h1{font-size:68px}
+  h2{font-size:58px;margin-bottom:34px}
+  h3{font-size:30px;margin-bottom:10px}
+  .gold{color:var(--gold)}
+  .u{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:10px;text-decoration-color:var(--gold)}
+  p,li{font-size:31px;line-height:1.38}
+  .muted{color:var(--muted)}
+  .center{text-align:center;align-items:center;justify-content:center}
+  .grow{flex:1}
+  .mt{margin-top:30px}
+
+  ul.check{list-style:none}
+  ul.check li{position:relative;padding-left:52px;margin:10px 0}
+  ul.check li:before{content:"";position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;
+    background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230A1F44' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+  ol.agenda{list-style:none;counter-reset:a;columns:2;column-gap:70px}
+  ol.agenda li{counter-increment:a;position:relative;padding-left:64px;margin:0 0 20px;break-inside:avoid}
+  ol.agenda li:before{content:counter(a,decimal-leading-zero);position:absolute;left:0;top:2px;font-family:'Cinzel',serif;
+    color:var(--gold);font-size:26px;font-weight:700}
+
+  .cards{display:grid;gap:26px}
+  .c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+  .card{border:1.5px solid rgba(201,166,70,.45);border-radius:18px;padding:30px 30px;background:rgba(6,20,46,.55)}
+  .cream .card{background:#fff;border-color:rgba(201,166,70,.7);box-shadow:0 10px 30px rgba(10,31,68,.08)}
+  .card p,.card li{font-size:26px}
+  .card .num{font-family:'Cinzel',serif;color:var(--gold);font-size:22px;letter-spacing:.2em;margin-bottom:8px}
+  .big{font-family:'Cinzel',serif;font-size:54px;color:var(--gold);font-weight:800;line-height:1.05}
+  .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 16px;
+    font-size:19px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+
+  table.math{width:100%;border-collapse:collapse;font-size:28px}
+  table.math td{padding:14px 18px;border-bottom:1px solid rgba(201,166,70,.25)}
+  table.math td:last-child{text-align:right;font-family:'Cinzel',serif;color:var(--gold);font-weight:700;white-space:nowrap}
+  table.math tr.total td{border-top:2px solid var(--gold);border-bottom:none;font-size:34px;font-weight:700}
+
+  .timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative;margin-top:10px}
+  .timeline:before{content:"";position:absolute;top:34px;left:6%;right:6%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .step{text-align:center;position:relative}
+  .dot{width:68px;height:68px;border-radius:50%;margin:0 auto 20px;border:2px solid var(--gold);background:var(--navy);
+    display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;color:var(--gold);font-size:22px;font-weight:700}
+  .step h3{font-size:22px;color:var(--gold);letter-spacing:.06em}
+  .step p{font-size:23px}
+
+  .stack li{display:flex;justify-content:space-between;gap:30px;font-size:26px;padding:11px 0;border-bottom:1px solid rgba(201,166,70,.2)}
+  .stack li span:last-child{font-family:'Cinzel',serif;color:var(--gold);white-space:nowrap;font-size:22px;padding-top:4px}
+  .stack li.bonus span:first-child:before{content:"✦ BONUS · ";color:var(--gold);font-family:'Cinzel',serif;font-size:19px;letter-spacing:.12em}
+
+  .price-strike{font-family:'Cinzel',serif;font-size:40px;color:rgba(245,239,224,.5);text-decoration:line-through}
+  .cta{display:inline-block;background:var(--gold);color:var(--navy);font-family:'Cinzel',serif;font-weight:700;
+    font-size:26px;letter-spacing:.12em;padding:20px 46px;border-radius:999px;margin-top:26px}
+  .headshot{width:330px;height:410px;object-fit:cover;border-radius:20px;border:3px solid var(--gold);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+  .row{display:flex;gap:70px;align-items:center}
+  .quote{font-style:italic;font-size:34px;border-left:4px solid var(--gold);padding-left:28px}
+  .fine{font-size:17px;line-height:1.45;color:rgba(245,239,224,.55)}
+  .cream .fine{color:rgba(10,31,68,.6)}
+
+  #nav{position:fixed;top:14px;right:18px;opacity:.55;display:flex;gap:10px;align-items:center;z-index:9;font-family:'Cinzel',serif;color:var(--gold);font-size:14px}
+  #nav button{background:rgba(10,31,68,.85);color:var(--gold);border:1px solid var(--gold);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:18px}
+  #progress{position:fixed;left:0;bottom:0;height:3px;background:var(--gold);z-index:9;transition:width .3s}
+  #notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:rgba(2,10,25,.96);border-top:2px solid var(--gold);
+    padding:18px 28px 50px;font-size:20px;line-height:1.5;display:none;z-index:8}
+  #notes.on{display:block}
+  #notes b{font-family:'Cinzel',serif;color:var(--gold);letter-spacing:.1em;font-size:15px}
+  .notes{display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- 1 · TITLE -->
+<section class="slide center">
+  <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
+  <div class="brandbar"><img src="../../logos/FCFG%20logo.png" alt="">FULLCIRCLE FINANCIAL GROUP</div>
+  <div class="eyebrow">A complete, straight-to-the-point explanation of…</div>
+  <h1 style="max-width:1350px">How we install a <span class="gold u">protected, tax-efficient financial system</span> in 60 days</h1>
+  <p class="mt" style="font-size:36px;max-width:1200px">— and keep optimizing it as your <span class="gold">Fractional CFO</span> until the structure has paid for itself.</p>
+  <p class="mt muted" style="font-size:24px;letter-spacing:.2em;text-transform:uppercase">Client results · How it works · Terms · Webinar-only offer →</p>
+  <div class="footer"><span>Protection · Structure · Leverage · Scale</span><span>The Financial Architect</span></div>
+  <div class="notes">Open strong. "Most of you on this call don't have a money problem. You have a structure problem. In the next 20 minutes I'm going to show you exactly how we fix it, what it costs, what it's returned for clients, and the offer that's only available to people on this webinar."</div>
+</section>
+
+<!-- 2 · AGENDA -->
+<section class="slide">
+  <div class="orbit o1"></div>
+  <div class="eyebrow">Before we go further</div>
+  <h2>Here's what <span class="gold">I will answer</span></h2>
+  <ol class="agenda">
+    <li>Why should you <b class="gold">trust</b> us?</li>
+    <li>What <b class="gold">results</b> have we gotten for clients?</li>
+    <li>What do we <b class="gold">actually do</b>?</li>
+    <li>What's the <b class="gold">math</b> — where's the money hiding?</li>
+    <li>How <b class="gold">long</b> until I see results?</li>
+    <li>How do I know it will <b class="gold">work</b>? What if it doesn't?</li>
+    <li>If it's this good, why do some people <b class="gold">fail</b>?</li>
+    <li>Is this <b class="gold">customized</b> to me?</li>
+    <li>What's the <b class="gold">investment</b> + webinar-only offer?</li>
+    <li><b class="gold">Next steps</b> &amp; onboarding</li>
+  </ol>
+  <div class="footer"><span>FullCircle Financial Group</span><span>02</span></div>
+  <div class="notes">Set the frame: "I'm going to answer every question you'd ask me on a sales call — so by the end, the only question left is whether you're ready."</div>
+</section>
+
+<!-- 3 · TRUST -->
+<section class="slide">
+  <div class="orbit o1"></div>
+  <div class="eyebrow">Question 01</div>
+  <h2>Why should you <span class="gold">trust us?</span></h2>
+  <div class="row grow">
+    <img class="headshot" src="../../headshots/Headshot%20.png" alt="Breyon Miller">
+    <ul class="check" style="flex:1">
+      <li><b>30+ years</b> in life insurance, asset protection, credit and real estate strategy</li>
+      <li>Licensed life insurance professional — IUL, whole life, term</li>
+      <li><b>In-house CPA &amp; tax strategist</b> + estate-planning attorney partner — one team, not five vendors</li>
+      <li>Business &amp; personal credit fulfillment on a professional dispute platform</li>
+      <li>Strategic partner to mortgage and real-estate firms; featured speaker at partner events</li>
+      <li>We don't sell products. <span class="gold">We design financial systems.</span></li>
+    </ul>
+  </div>
+  <div class="footer"><span>Breyon Miller · The Financial Architect</span><span>03</span></div>
+  <div class="notes">"In 30 years I've seen what happens without the right structure — the lawsuit, the tax bill, the slow season. This is the fix." Add any licenses/credentials (state lines, NMLS, etc.) here before going live.</div>
+</section>
+
+<!-- 4 · RESULTS OVERVIEW -->
+<section class="slide">
+  <div class="orbit o1"></div>
+  <div class="eyebrow">Question 02</div>
+  <h2>What results have you <span class="gold">gotten for others?</span></h2>
+  <div class="cards c3 grow" style="align-content:center">
+    <div class="card"><div class="big">$40K</div><p class="mt">tax exposure → IUL + trust + LLC structure installed in <b class="gold">60 days</b></p></div>
+    <div class="card"><div class="big">$120K</div><p class="mt">in business credit in <b class="gold">90 days</b> — no personal guarantee</p></div>
+    <div class="card"><div class="big">$25K</div><p class="mt">pulled from an IUL during a slow quarter — <b class="gold">no bank, no tax bill</b></p></div>
+  </div>
+  <p class="muted center" style="font-size:26px;text-align:center">Let me walk you through each one →</p>
+  <div class="footer"><span>Client results</span><span>04</span></div>
+</section>
+
+<!-- 5 · CASE: 385K REALTOR -->
+<section class="slide">
+  <div class="orbit o1"></div>
+  <div class="eyebrow">Case study · The Producing Pro</div>
+  <h2>Realtor · $385K / yr · 1099 · <span class="gold">60 days</span></h2>
+  <div class="cards c2 grow">
+    <div class="card">
+      <span class="tag">Before</span>
+      <ul class="check"><li>Sole proprietor, no entity</li><li>~$152K estimated annual tax, no offset strategy</li><li>Home &amp; investments exposed in personal name</li><li>Slow quarter = drain personal savings</li></ul>
+    </div>
+    <div class="card">
+      <span class="tag">After — Blueprint install</span>
+      <ul class="check"><li>HoldCo + OpCo LLC with S-Corp election</li><li>IUL + umbrella protection layer</li><li>$75K business credit built</li><li><b class="gold">~$46K / yr projected tax savings</b></li></ul>
+    </div>
+  </div>
+  <p class="quote mt">"I was making good money. I just wasn't keeping it."</p>
+  <div class="footer"><span>Representative case · results vary</span><span>05</span></div>
+  <div class="notes">Tell the story, not the spreadsheet. Note: this case is built from our sample Blueprint — swap in a live client name/quote once you have permission.</div>
+</section>
+
+<!-- 6 · CASE: BUSINESS CREDIT -->
+<section class="slide">
+  <div class="orbit o1"></div>
+  <div class="eyebrow">Case study · The Business Builder</div>
+  <h2>$0 → <span class="gold">$120,000</span> business credit in 90 days</h2>
+  <div class="cards c3 grow" style="align-content:center">
+    <div class="card"><div class="num">DAYS 1–30</div><h3>Foundation</h3><p>Entity + EIN + business bank + Tier 1 vendor accounts</p><div class="big mt" style="font-size:40px">$15K</div></div>
+    <div class="card"><div class="num">DAYS 31–60</div><h3>Revolving</h3><p>Tier 2 business cards, structured for no personal guarantee</p><div class="big mt" style="font-size:40px">$35K</div></div>
+    <div class="card"><div class="num">DAYS 61–90</div><h3>Capital</h3><p>Tier 3 lines of credit + Paydex optimization</p><div class="big mt" style="font-size:40px">$120K</div></div>
+  </div>
+  <p class="quote">"$120,000 in business credit. No personal guarantee. No bank begging."</p>
+  <div class="footer"><span>Results vary · not a guarantee of approval</span><span>06</span></div>
+</section>
+
+<!-- 7 · CASE: IUL -->
+<section class="slide">
+  <div class="orbit o1"></div>
+  <div class="eyebrow">Case study · Variable-income producer</div>
+  <h2>A slow quarter — <span class="gold">without the stress</span></h2>
+  <div class="cards c2 grow">
+    <div class="card"><span class="tag">Old path</span><p>Slow quarter hits → pulls $25K from already-taxed personal savings. Opportunities missed. No backup plan.</p></div>
+    <div class="card"><span class="tag">New path</span><p>IUL funded through the operating entity → <b class="gold">$25K policy loan</b>, no bank, no taxable event, permanent death benefit still in force.</p></div>
+  </div>
+  <p class="quote mt">"Pulled $25K from his IUL during a slow quarter — no bank, no tax bill, no stress."</p>
+  <div class="footer"><span>Policy loans reduce cash value &amp; death benefit · see disclosures</span><span>07</span></div>
+</section>
+
+<!-- 8 · WHAT WE DO: overview -->
+<section class="slide">
+  <div class="orbit o1"></div><div class="orbit o2"></div>
+  <div class="eyebrow">Question 03</div>
+  <h2>What do you <span class="gold">actually do?</span></h2>
+  <p class="muted" style="margin-bottom:30px">We install the 4-Pillar Financial Architecture — in order, because order matters.</p>
+  <div class="cards c4 grow" style="align-content:start">
+    <div class="card"><div class="num">PILLAR 1</div><h3>Protection</h3><p>Asset shielding, trusts, anonymity, life insurance</p></div>
+    <div class="card"><div class="num">PILLAR 2</div><h3>Structure</h3><p>LLC, Holding Company, entity separation, S-Corp</p></div>
+    <div class="card"><div class="num">PILLAR 3</div><h3>Leverage</h3><p>IUL, business credit, tax strategy</p></div>
+    <div class="card"><div class="num">PILLAR 4</div><h3>Scale</h3><p>Fractional CFO, succession, legacy</p></div>
+  </div>
+  <div class="footer"><span>Protection · Structure · Leverage · Scale</span><span>08</span></div>
+</section>
+
+<!-- 9 · WHAT WE DO: deliverables -->
+<section class="slide">
+  <div class="orbit o1"></div>
+  <div class="eyebrow">Question 03 · Specifically</div>
+  <h2>Done-<span class="gold">with</span>-you. Not DIY.</h2>
+  <ul class="check">
+    <li><b class="gold">1.</b> We audit your income, taxes, entities, credit and exposure — and find the leakage.</li>
+    <li><b class="gold">2.</b> We design your custom Blueprint — every entity, policy and account mapped in one system.</li>
+    <li><b class="gold">3.</b> We install it: LLC/HoldCo formation, EIN, banking, trust coordination, protection placement.</li>
+    <li><b class="gold">4.</b> We build your business credit in tiers — targeting capital with no personal guarantee.</li>
+    <li><b class="gold">5.</b> Our CPA &amp; tax strategist coordinate your S-Corp, deductions and quarterly plan.</li>
+    <li><b class="gold">6.</b> We stay on as your Fractional CFO — reviews, adjustments and scale planning.</li>
+  </ul>
+  <div class="footer"><span>One team · one system</span><span>09</span></div>
+</section>
+
+<!-- 10 · MATH -->
+<section class="slide">
+  <div class="orbit o1"></div>
+  <div class="eyebrow">Question 04</div>
+  <h2>Do some <span class="gold">math</span> with me</h2>
+  <div class="row" style="align-items:flex-start;gap:60px">
+    <div style="flex:1.25">
+      <p class="muted" style="font-size:24px;margin-bottom:8px;letter-spacing:.14em;text-transform:uppercase">Example: $250K 1099 producer, no structure</p>
+      <table class="math">
+        <tr><td>S-Corp election (reasonable salary vs. full SE tax)</td><td>$9K–$14K</td></tr>
+        <tr><td>Accountable plan · home office · vehicle · phone</td><td>$3K–$6K</td></tr>
+        <tr><td>Retirement structure (tax-deferred contributions)</td><td>$5K–$15K</td></tr>
+        <tr><td>Entity-level deductions you're missing today</td><td>$2K–$5K</td></tr>
+        <tr class="total"><td>Estimated annual leakage recovered</td><td>$19K–$40K</td></tr>
+      </table>
+    </div>
+    <div class="card" style="flex:.75">
+      <div class="num">YEAR-ONE VIEW</div>
+      <p>Blueprint install</p><div class="big">$7,500</div>
+      <p class="mt">Low-end recovery <b class="gold">$19K</b></p>
+      <p>= <b class="gold">2.5×</b> in year one</p>
+      <p class="mt">…and it repeats <b class="gold">every year</b> the structure stays in place.</p>
+    </div>
+  </div>
+  <p class="fine mt">*Illustrative ranges only. Actual savings depend on your income, state, deductions and filings, and are confirmed by our CPA during your Audit. Not tax advice.</p>
+  <div class="footer"><span>The leakage math</span><span>10</span></div>
+  <div class="notes">Walk it line by line. Ask: "How much of this are you leaving on the table right now?" Then: "That's before we talk about protecting what you already own or building $50K–$150K in business credit."</div>
+</section>
+
+<!-- 11 · TIMELINE -->
+<section class="slide">
+  <div class="orbit o1"></div>
+  <div class="eyebrow">Question 05</div>
+  <h2>How <span class="gold">long</span> until I see results?</h2>
+  <div class="timeline grow" style="align-content:center">
+    <div class="step"><div class="dot">1</div><h3>DAYS 1–7</h3><p>Onboarding, intake &amp; Profit Protection Audit</p></div>
+    <div class="step"><div class="dot">2</div><h3>DAYS 8–14</h3><p>Custom Blueprint built &amp; walked through with you</p></div>
+    <div class="step"><div class="dot">3</div><h3>DAYS 15–30</h3><p>Entities formed, EIN, banking, S-Corp election filed</p></div>
+    <div class="step"><div class="dot">4</div><h3>DAYS 31–60</h3><p>Protection placed, credit Tier 1–2, CPA plan live</p></div>
+    <div class="step"><div class="dot">5</div><h3>DAY 60+</h3><p>Credit Tier 3, quarterly CFO reviews, scale</p></div>
+  </div>
+  <p class="muted" style="font-size:25px">Nothing gets filed, placed or applied for without your approval. You'll have a direct line to our team and a progress tracker the whole way. <span class="fine">Timelines assume prompt client responses; underwriting and state filing times vary.</span></p>
+  <div class="footer"><span>60-day install</span><span>11</span></div>
+</section>
+
+<!-- 12 · GUARANTEE -->
+<section class="slide center">
+  <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
+  <div class="eyebrow">Question 06</div>
+  <h2>How do I know it will work?<br><span class="gold">What if it doesn't?</span></h2>
+  <div class="card" style="max-width:1150px;text-align:center;padding:44px 60px">
+    <div class="num">THE LEAKAGE GUARANTEE</div>
+    <p style="font-size:38px;line-height:1.35">If your Audit doesn't uncover at least <b class="gold">$15,000</b> in annual leakage, your Audit fee is <b class="gold">refunded in full</b> — and you keep the findings.</p>
+  </div>
+  <p class="muted mt" style="max-width:1150px">We put the risk on us at the front, because we already know what we'll find.</p>
+  <div class="footer"><span>Terms in your service agreement</span><span>12</span></div>
+  <div class="notes">Confirm the exact guarantee wording against the service agreement before going live.</div>
+</section>
+
+<!-- 13 · WHY FAIL -->
+<section class="slide">
+  <div class="orbit o1"></div>
+  <div class="eyebrow">Question 07</div>
+  <h2>If you're "so good," why do <span class="gold">some people fail?</span></h2>
+  <div class="cards c2 grow" style="align-content:center">
+    <div class="card"><h3 class="gold">They stop at the paperwork</h3><p>An LLC on file isn't a system. If the accounts, payroll and policies aren't run through it, it protects nothing.</p></div>
+    <div class="card"><h3 class="gold">They keep mixing money</h3><p>Commingling personal and business funds undoes the protection and kills the credit build.</p></div>
+    <div class="card"><h3 class="gold">They buy products, not systems</h3><p>A policy here, a CPA there — no one connecting it. That's how the leakage happens in the first place.</p></div>
+    <div class="card"><h3 class="gold">They skip the reviews</h3><p>Income changes. Laws change. The structure has to be maintained — that's what the CFO layer is for.</p></div>
+  </div>
+  <div class="footer"><span>Implementation wins</span><span>13</span></div>
+</section>
+
+<!-- 14 · CUSTOMIZE -->
+<section class="slide center">
+  <div class="orbit o1"></div><div class="orbit o3"></div>
+  <div class="eyebrow">Question 08</div>
+  <h2>Do you <span class="gold">customize</span> this for me?</h2>
+  <p style="max-width:1200px;font-size:36px">Yes. 100%. Your Blueprint is built around your income type, state, family, existing assets, credit profile and where you want to be in 10 years.</p>
+  <div class="cards c4 mt" style="width:100%">
+    <div class="card"><h3>Producing Pro</h3><p>Realtors, LOs, producers, consultants</p></div>
+    <div class="card"><h3>Creator</h3><p>Influencers, course sellers, 1099 creators</p></div>
+    <div class="card"><h3>Healthcare Pro</h3><p>Physicians, dentists, therapists — PLLC + trust</p></div>
+    <div class="card"><h3>Business Builder</h3><p>$500K–$3M owners — HoldCo + succession</p></div>
+  </div>
+  <div class="footer"><span>Built for you</span><span>14</span></div>
+</section>
+
+<!-- 15 · REVEAL -->
+<section class="slide center">
+  <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
+  <div class="eyebrow">Question 09</div>
+  <h1>So let me reveal the<br><span class="gold u">webinar-only offer</span>…</h1>
+  <p class="mt muted" style="max-width:1100px">Available only to people on this webinar who book their Architecture Call within 72 hours.</p>
+  <div class="footer"><span>FullCircle Financial Group</span><span>15</span></div>
+</section>
+
+<!-- 16 · OFFER STACK -->
+<section class="slide" style="padding-top:60px">
+  <div class="orbit o1"></div>
+  <div class="eyebrow">Webinar-only · The Blueprint Install</div>
+  <h2 style="font-size:46px;margin-bottom:18px">Here's <span class="gold">everything</span> you get</h2>
+  <ul class="stack" style="list-style:none">
+    <li><span>Profit Protection Audit — full leakage diagnostic + recorded walkthrough</span><span>$1,497</span></li>
+    <li><span>Custom 4-Pillar Blueprint — your complete financial architecture, mapped</span><span>$2,500</span></li>
+    <li><span>Entity install — LLC / Holding Company, EIN, banking, S-Corp coordination</span><span>$3,500</span></li>
+    <li><span>90-Day Business Credit System — tiered build, no-PG target</span><span>$2,500</span></li>
+    <li><span>Tax Strategy Session with our in-house CPA &amp; tax strategist</span><span>$1,500</span></li>
+    <li><span>Asset Protection Review + IUL / trust design consultation</span><span>$1,000</span></li>
+    <li class="bonus"><span>60 days of Fractional CFO access (reviews + direct line)</span><span>$3,000</span></li>
+    <li class="bonus"><span>3 months in The Architect's Circle community</span><span>$591</span></li>
+    <li class="bonus"><span>Personal Credit Optimization review (if needed)</span><span>$750</span></li>
+  </ul>
+  <div class="row" style="justify-content:space-between;margin-top:22px">
+    <p style="font-size:30px">Total value: <span class="price-strike">$16,838</span></p>
+    <p style="font-size:30px">Webinar investment: <span class="big" style="font-size:52px">$7,500</span> <span class="muted" style="font-size:24px">· 50% deposit to start</span></p>
+  </div>
+  <div class="footer"><span>Bonuses expire 72 hours after the webinar</span><span>16</span></div>
+  <div class="notes">Read each line, pause on the bonuses. Confirm the bonus stack and deadline before going live — these are set from the standard price sheet.</div>
+</section>
+
+<!-- 17 · OPTIONS -->
+<section class="slide">
+  <div class="orbit o1"></div>
+  <div class="eyebrow">Choose your entry point</div>
+  <h2>Three ways to <span class="gold">start</span></h2>
+  <div class="cards c3 grow" style="align-content:center">
+    <div class="card"><span class="tag">Diagnose</span><h3>Profit Protection Audit</h3><div class="big" style="font-size:46px">$1,497</div><p class="mt">Find the leakage first. Fee credited toward any install within 30 days.</p></div>
+    <div class="card" style="border-width:3px;border-color:var(--gold);transform:scale(1.05);background:rgba(201,166,70,.08)"><span class="tag" style="background:var(--gold);color:var(--navy)">Most chosen</span><h3>Blueprint Install</h3><div class="big" style="font-size:46px">$7,500</div><p class="mt">2–3 pillars installed + full webinar bonus stack. 50% deposit.</p></div>
+    <div class="card"><span class="tag">Full architecture</span><h3>Done With You</h3><div class="big" style="font-size:46px">$15,000</div><p class="mt">All 4 pillars, family &amp; multi-entity. For $300K+ earners. 50% deposit.</p></div>
+  </div>
+  <p class="muted" style="font-size:24px;text-align:center">Getting started lighter? <b class="gold">Foundation — $2,997</b> (single-pillar entry).</p>
+  <div class="footer"><span>Investment</span><span>17</span></div>
+</section>
+
+<!-- 18 · NEXT STEPS -->
+<section class="slide">
+  <div class="orbit o1"></div>
+  <div class="eyebrow">Question 10</div>
+  <h2>Next steps &amp; <span class="gold">onboarding</span></h2>
+  <div class="cards c4 grow" style="align-content:center">
+    <div class="card"><div class="num">STEP 1</div><h3>Book</h3><p>Grab your 45-minute Architecture Call (link below)</p></div>
+    <div class="card"><div class="num">STEP 2</div><h3>Intake</h3><p>Complete the digital intake so we arrive prepared</p></div>
+    <div class="card"><div class="num">STEP 3</div><h3>Decide</h3><p>We confirm fit, your package and your bonuses</p></div>
+    <div class="card"><div class="num">STEP 4</div><h3>Kickoff</h3><p>Agreement + deposit → your 60-day install begins</p></div>
+  </div>
+  <div class="footer"><span>From webinar to installed system</span><span>18</span></div>
+</section>
+
+<!-- 19 · CTA -->
+<section class="slide center">
+  <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
+  <div class="brandbar"><img src="../../logos/FCFG%20logo.png" alt="">FULLCIRCLE FINANCIAL GROUP</div>
+  <div class="eyebrow">Before the lawsuit. Before the tax bill. Before the slow season.</div>
+  <h1 style="max-width:1300px">Stop earning — <span class="gold">start owning.</span></h1>
+  <p class="mt" style="font-size:34px">Book your Architecture Call — webinar bonuses held for 72 hours.</p>
+  <a class="cta" href="https://calendly.com/fullcircle-credit/45mins" target="_blank" rel="noopener">calendly.com/fullcircle-credit/45mins</a>
+  <p class="mt muted" style="font-size:26px">Breyon Miller · The Financial Architect</p>
+  <div class="footer"><span>Protection · Structure · Leverage · Scale</span><span>19</span></div>
+</section>
+
+<!-- 20 · DISCLOSURES -->
+<section class="slide cream">
+  <div class="orbit o1"></div>
+  <div class="eyebrow">Important disclosures</div>
+  <h2 style="font-size:44px">The fine print</h2>
+  <div class="fine" style="font-size:21px;columns:2;column-gap:60px">
+    <p class="fine" style="font-size:21px;margin-bottom:14px">This presentation is for educational purposes only and is not tax, legal or investment advice. Tax strategies are implemented in coordination with licensed CPA and attorney partners and depend on your individual facts and current law.</p>
+    <p class="fine" style="font-size:21px;margin-bottom:14px">Case studies are representative of client situations; names and details may be changed or composited for privacy. Individual results vary and past results do not guarantee future outcomes.</p>
+    <p class="fine" style="font-size:21px;margin-bottom:14px">Life insurance products are subject to underwriting and approval. Indexed universal life is not a direct investment in the market. Policy loans and withdrawals reduce cash value and death benefit, accrue interest, and may cause the policy to lapse; a lapse with an outstanding loan may create a taxable event. Guarantees are based on the claims-paying ability of the issuing carrier.</p>
+    <p class="fine" style="font-size:21px;margin-bottom:14px">Business credit outcomes depend on lender criteria; no specific credit limit, approval or removal of personal guarantee is promised. Credit services comply with applicable federal and state law; no fees are charged for credit repair before services are performed where prohibited.</p>
+    <p class="fine" style="font-size:21px">Guarantee and bonus terms are governed by your signed service agreement.</p>
+  </div>
+  <div class="footer"><span>FullCircle Financial Group</span><span>20</span></div>
+</section>
+
+</div></div>
+
+<div id="progress"></div>
+<div id="notes"></div>
+<div id="nav"><span id="count"></span><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button><button id="ntoggle" aria-label="Speaker notes" title="Speaker notes (N)">N</button></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+const notes=document.getElementById('notes');
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);document.getElementById('deck').style.transform=`scale(${s})`}
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  document.getElementById('count').textContent=`${i+1} / ${slides.length}`;
+  document.getElementById('progress').style.width=`${(i+1)/slides.length*100}%`;
+  const nt=slides[i].querySelector('.notes');
+  notes.innerHTML=`<b>SPEAKER NOTES · SLIDE ${i+1}</b><br>`+(nt?nt.innerHTML:'<span style="opacity:.5">No notes for this slide.</span>');
+  history.replaceState(null,'',`#${i+1}`);
+}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key.toLowerCase()==='n')notes.classList.toggle('on');
+  else if(e.key.toLowerCase()==='f')document.documentElement.requestFullscreen?.();
+});
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('ntoggle').onclick=()=>notes.classList.toggle('on');
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(i+(d<0?1:-1));tx=null});
+addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1));addEventListener('resize',fit);fit();show(i);
+</script>
+</body>
+</html>
