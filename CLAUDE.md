@@ -283,3 +283,4 @@ Turnkey GoHighLevel snapshot for IMOs/agency principals — product tabs (Term, 
 | Webinar funnel (Accelerator offer, deck, ads, sequences) | `05_Templates-and-Proposals/webinar-funnel/` |
 | Academy → GHL → snapshot OS playbook | `07_Operations/academy-crm-os-playbook.md` |
 | Credit repair backend (pipelines, 22 workflows, SOPs, compliance) | `04_Services/Credit-Repair-OS/` |
+| Ads → appointments setup + CRM stack | `07_Operations/ads-to-appointments-playbook.md` + `04_Services/Credit-Repair-OS/funnel/` |

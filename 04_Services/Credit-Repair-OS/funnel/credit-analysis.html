@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 3-Bureau Credit Analysis | FullCircle Financial Group</title>
+<meta name="description" content="Book a free 30-minute 3-bureau credit analysis with FullCircle Financial Group.">
+<link rel="stylesheet" href="../../../05_Templates-and-Proposals/webinar-funnel/assets/brand.css">
+<style>
+.hero{padding:8px 0 70px}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:start;position:relative;z-index:2}
+.hero h1{font-size:clamp(2rem,4.2vw,3.2rem);margin:12px 0 16px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.panel{background:var(--cream);color:var(--ink);border-top:4px solid var(--gold);padding:30px;min-height:420px}
+.panel h3{color:var(--navy);font-size:1.15rem;margin-bottom:4px}
+.prog{height:4px;background:#e6dcc4;margin:14px 0 22px}.prog i{display:block;height:100%;background:var(--gold);transition:.3s;width:0}
+.q{display:none}.q.on{display:block}
+.q h4{font-family:'Cormorant Garamond';font-size:1.3rem;color:var(--navy);margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);padding:14px 16px;margin-bottom:10px;font-family:inherit;font-size:1.08rem;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--gold);background:#FBF8F0}
+.cal{border:1px dashed var(--gold);background:#fff;min-height:320px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted)}
+.back{background:none;border:0;color:var(--muted);font-family:inherit;margin-top:6px;cursor:pointer;text-decoration:underline}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.steps3 .card b{font-family:'Cinzel';font-size:2rem;color:var(--gold);display:block}
+.steps3 h3{color:var(--navy);font-size:1.05rem;margin:6px 0}
+.truth{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.truth .card h4{font-family:'Cinzel';color:var(--navy);margin-bottom:10px}
+@media(max-width:860px){.hg,.steps3,.truth{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">FREE · 30 MINUTES · ALL THREE BUREAUS · NO OBLIGATION</div>
+<section class="dark hero">
+  <div class="orbits"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="logo-row"><img src="../../../06_Brand/logos/FCFG%20logo.png" alt="FullCircle Financial Group" onerror="this.remove()"><span>FULLCIRCLE FINANCIAL GROUP</span></div>
+    <div class="hg">
+      <div>
+        <div class="eyebrow">Free 3-Bureau Credit Analysis</div>
+        <h1>Know exactly what's on your credit <em>and what can be challenged.</em></h1>
+        <p style="font-size:1.22rem">In 30 minutes we'll walk through your Equifax, Experian and TransUnion reports with you, flag what looks inaccurate, incomplete or unverifiable, and map a clear plan toward your goal: a home, a car, business funding or better rates.</p>
+        <ul class="check" style="margin-top:20px">
+          <li>A line-by-line review of all three reports, together</li>
+          <li>What can be challenged under federal law, and what can't</li>
+          <li>A step-by-step plan and realistic timeline for your goal</li>
+          <li>No pressure. Nothing is sold on the call.</li>
+        </ul>
+      </div>
+      <div class="panel" id="panel">
+        <h3 class="cz">See if you qualify for a free analysis</h3>
+        <div style="font-size:.95rem;color:var(--muted)">4 quick questions · under 30 seconds</div>
+        <div class="prog"><i id="bar"></i></div>
+
+        <div class="q on" data-k="goal"><h4>1. What's your main goal?</h4>
+          <button class="opt">Buy a home</button><button class="opt">Buy or refinance a car</button><button class="opt">Business funding</button><button class="opt">Lower rates / better approvals</button><button class="opt">Peace of mind</button></div>
+        <div class="q" data-k="timeline"><h4>2. When do you want to reach it?</h4>
+          <button class="opt">0–3 months</button><button class="opt">3–6 months</button><button class="opt">6–12 months</button><button class="opt">Just exploring</button></div>
+        <div class="q" data-k="bk"><h4>3. Are you currently in an active bankruptcy?</h4>
+          <button class="opt" data-dq="bk">Yes</button><button class="opt">No</button></div>
+        <div class="q" data-k="income"><h4>4. Do you have steady income (employed or self-employed)?</h4>
+          <button class="opt">Yes</button><button class="opt" data-dq="income">Not right now</button></div>
+
+        <!-- QUALIFIED: contact + calendar -->
+        <div class="q" data-k="contact"><h4>Great, you qualify. Where should we send your confirmation?</h4>
+          <!-- GHL: replace this form with your GHL Survey/Form embed (hidden fields: goal, timeline). On submit, show the calendar. -->
+          <form id="cform">
+            <div class="f"><input name="first_name" placeholder="First name" required></div>
+            <div class="f"><input name="email" type="email" placeholder="Email" required></div>
+            <div class="f"><input name="phone" type="tel" placeholder="Mobile phone" required></div>
+            <button class="btn block" type="submit">Choose My Time →</button>
+            <p class="fine" style="margin-top:10px">By submitting, you agree to receive calls, texts and emails from FullCircle Financial Group about your request, including automated messages. Consent isn't required to purchase. Msg &amp; data rates may apply. Reply STOP to opt out.</p>
+          </form>
+        </div>
+        <div class="q" data-k="cal"><h4>Pick a time for your free analysis</h4>
+          <!-- GHL: paste the Free Credit Analysis calendar embed here (Calendars → Share → Embed). -->
+          <div class="cal">GHL Calendar Embed<br><small>“Free Credit Analysis · 30 min”</small><br><br><a class="btn" href="thank-you.html">Simulate booking →</a></div>
+        </div>
+
+        <!-- DISQUALIFIED -->
+        <div class="q" data-k="dq-bk"><h4>Thank you for your honesty.</h4>
+          <p>During an active bankruptcy, the right first step is your bankruptcy attorney. Once your case is discharged, we'd be glad to help you rebuild. We'll send you our free rebuilding guide.</p>
+          <a class="btn ghost" style="color:var(--navy);margin-top:16px" href="#" onclick="return false">Send Me the Guide</a></div>
+        <div class="q" data-k="dq-income"><h4>Let's start with the foundation.</h4>
+          <p>Our analysis works best when you're ready to act on the plan. Start with <b>The Financial Architect's Playbook</b> ($7). It's the 4-pillar system we use with every client.</p>
+          <a class="btn" style="margin-top:16px" href="#">Get the Playbook</a></div>
+
+        <button class="back" id="back" style="display:none">← Back</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="center"><div class="eyebrow">How It Works</div><h2 style="color:var(--navy);font-size:2rem;margin:8px 0 30px">Three Simple Steps</h2></div>
+    <div class="steps3">
+      <div class="card"><b>01</b><h3 class="cz">Book Your Time</h3><p>Answer 4 questions and pick a 30-minute slot that works for you.</p></div>
+      <div class="card"><b>02</b><h3 class="cz">Pull Your Reports</h3><p>We'll text you a link to pull your 3-bureau report before the call. It takes about 5 minutes.</p></div>
+      <div class="card"><b>03</b><h3 class="cz">Get Your Plan</h3><p>We review every account together and give you a clear, realistic plan toward your goal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="center"><div class="eyebrow">The Honest Truth</div><h2 style="color:var(--navy);font-size:2rem;margin:8px 0 30px">What Credit Repair Can, and Can't, Do</h2></div>
+    <div class="truth">
+      <div class="card"><h4>✓ What can be challenged</h4><ul class="check"><li>Inaccurate balances, dates or payment statuses</li><li>Accounts or inquiries that aren't yours</li><li>Duplicate or re-aged accounts</li><li>Information that can't be verified</li><li>Outdated personal information</li></ul></div>
+      <div class="card"><h4>✗ What we'll never promise</h4><ul class="check"><li>Removing accurate, verifiable information</li><li>A specific score or number of points</li><li>A "new credit identity" (that's illegal)</li><li>Results by a guaranteed date</li><li>Anything we can't put in writing</li></ul></div>
+    </div>
+    <p class="center" style="margin-top:28px"><a class="btn" href="#panel">Book My Free Analysis</a></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="narrow center">
+    <div class="eyebrow">Why FullCircle</div>
+    <h2 style="color:var(--navy);margin:10px 0 14px">Credit is step one. Not the finish line.</h2>
+    <p>We're a financial architecture firm. Fixing your credit is the foundation for what comes next: a home, business credit on your company's own profile, and a protected structure for everything you earn. 30+ years of experience, one system.</p>
+  </div>
+</section>
+
+<footer>
+  <p>© FullCircle Financial Group. You have a right to dispute inaccurate information in your credit report by contacting the credit bureau directly, at no cost. Credit repair services are subject to a written agreement, required disclosures and your right to cancel within 3 business days. No fees are charged before services are performed. Results vary and are not guaranteed.</p>
+  <p>This site is not part of Facebook or Meta Platforms, Inc.</p>
+</footer>
+<script>
+const qs=[...document.querySelectorAll('.q')], ans={}, hist=[];
+const flow=['goal','timeline','bk','income','contact','cal'];
+const bar=document.getElementById('bar'), back=document.getElementById('back');
+function show(k){qs.forEach(q=>q.classList.toggle('on',q.dataset.k===k));
+  const i=flow.indexOf(k); bar.style.width=(i<0?100:Math.min(100,(i/4)*100))+'%';
+  back.style.display=hist.length&&!k.startsWith('dq')&&k!=='cal'?'inline':'none';}
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const q=b.closest('.q'),k=q.dataset.k; ans[k]=b.textContent; hist.push(k);
+  if(b.dataset.dq) return show('dq-'+b.dataset.dq);
+  show(flow[flow.indexOf(k)+1]);
+});
+back.onclick=()=>{const k=hist.pop(); if(k) show(k);};
+document.getElementById('cform').onsubmit=e=>{e.preventDefault();hist.push('contact');show('cal');};
+</script>
+</body>
+</html>
