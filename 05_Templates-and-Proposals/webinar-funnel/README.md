@@ -61,6 +61,7 @@ Organic + DMs + $7 buyers ┘                                              │
 | `creatives/*.png` | 6 ready-to-upload ads (4 square feed, 2 story/reels) |
 | `creatives/ad-creatives.html` | Editable source for the ads (change text, then re-export) |
 | `ghl-import-webinar.csv` | Tags, custom fields, pipeline stages and workflows to build in GHL |
+| `comment-to-dm-playbook.md` + `creatives/07–09` | "Comment STRUCTURE" story ads + auto-DM automation |
 
 **Set the date in one place per file:** the `WEBINAR` constant at the bottom of `registration.html`, `thank-you.html` and `offer.html` (it includes the Eastern offset, `-05:00`). The story ad's date is in `creatives/ad-creatives.html`.
 
