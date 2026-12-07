@@ -32,7 +32,8 @@ Visual version: [`system-map.html`](system-map.html)
 | [`message-templates.md`](message-templates.md) | Every client email/SMS: onboarding, round updates, wins, billing, graduation |
 | [`ghl-import-credit-repair.csv`](ghl-import-credit-repair.csv) | Tags, custom fields, pipeline stages, workflows to key into GHL |
 | [`system-map.html`](system-map.html) | Branded one-page visual of the whole OS (for training and for selling) |
-| [`ghl-builder-brief.md`](ghl-builder-brief.md) | Hand-off for a GHL builder: job post, scope, 15 acceptance tests, milestone payments |
+| [`ghl-builder-brief.md`](ghl-builder-brief.md) | Hand-off for a GHL builder: job post, scope (backend + ads funnel), 20 acceptance tests, 5 milestone payments |
+| [`funnel/meta-launch-sheet.md`](funnel/meta-launch-sheet.md) | Meta campaign launch sheet: names, exact settings, UTMs, ad matrix, kill/scale rules, weekly log |
 
 ---
 

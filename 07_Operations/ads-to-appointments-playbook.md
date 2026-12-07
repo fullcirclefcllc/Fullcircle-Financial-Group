@@ -96,7 +96,8 @@ LANDING PAGE  →  4-question survey  →  qualified? ── no ──► $7 Pla
 
 ## 4. Creatives & Copy
 
-Files: `04_Services/Credit-Repair-OS/funnel/creatives/` (square + story). Rotate 3–4 at a time and refresh every 2–3 weeks.
+Files: `04_Services/Credit-Repair-OS/funnel/creatives/` (square). Rotate 3–4 at a time and refresh every 2–3 weeks.
+**Exact campaign settings, names and UTMs:** `04_Services/Credit-Repair-OS/funnel/meta-launch-sheet.md`.
 
 **Ad A: Mortgage-ready angle**
 > Planning to buy a home in the next 6–12 months? Your credit report decides your rate before a lender ever meets you.

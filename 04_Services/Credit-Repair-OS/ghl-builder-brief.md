@@ -1,7 +1,7 @@
 # GHL Builder Brief: Credit Repair OS v1.0
 **Client:** FullCircle Financial Group · **Owner/approver:** Breyon Miller
 **Platform:** GoHighLevel (Agency Pro), sub-account "FCOS Master" · **Fulfillment software:** DisputeFox
-**Timeline:** 10 business days · **Budget:** fixed price, paid by milestone (below)
+**Timeline:** 12 business days (backend 10 + ads funnel 2) · **Budget:** fixed price, paid by milestone (below)
 
 ---
 
@@ -14,6 +14,7 @@
 > **Must have:**
 > - 3+ GHL builds with complex workflows (wait-until-date, if/else branches, date math, tag triggers, payments/invoices)
 > - Experience with GHL Documents & Contracts, the Client Portal and GHL Payments (Stripe)
+> - GHL Funnels/Surveys and Meta Pixel + Conversions API connected through GHL (events verified in Events Manager)
 > - Bonus: Zapier/webhook experience (DisputeFox), and A2P 10DLC setup
 >
 > **To apply:** share 2 workflow screenshots from past builds and answer in one line: *"How would you calculate a date 3 business days after a contract is signed in GHL?"*
@@ -40,8 +41,12 @@ Source of truth: the files in `04_Services/Credit-Repair-OS/`. Build exactly as 
 | D8 | Internal dashboard: pipeline counts per stage + the Friday scorecard metrics GHL can report on | `README.md` scorecard |
 | D9 | Test contacts run end to end (see acceptance tests) + a Loom walkthrough (≤ 20 min) of every workflow | §3 |
 | D10 | Snapshot "Credit Repair OS v1.0" saved + a change log | `README.md` |
+| D11 | **Ads funnel pages in GHL Funnels:** rebuild `funnel/credit-analysis.html` (4-question survey with both disqualify branches → contact step → calendar embed) and `funnel/thank-you.html`, on FCFG's domain, mobile-first, brand colors/fonts | `funnel/*.html` + `07_Operations/ads-to-appointments-playbook.md` §2 |
+| D12 | **Attribution:** hidden fields capture `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `fbclid` into contact custom fields (first-touch, never overwritten) + `lead_source` set to "Meta Ads" | `funnel/meta-launch-sheet.md` §4 |
+| D13 | **Meta Pixel + Conversions API** connected in GHL. Events: `Lead` (survey submit), `Schedule` (booking), `CompleteRegistration` (marked showed, from workflow), `Purchase` (first paid invoice, value = amount). Each event deduplicated (browser + server share an event ID) | playbook §3 |
+| D14 | **Ads reporting:** dashboard widgets for leads, booked, showed, enrolled by `utm_campaign` and `utm_content` (so Breyon sees cost per booked call per creative) | `funnel/meta-launch-sheet.md` §6 |
 
-**Out of scope:** writing legal text, A2P approval timelines (the builder submits; the carrier approves), DisputeFox account configuration, ad campaigns, website pages.
+**Out of scope:** writing legal text, A2P approval timelines (the builder submits; the carrier approves), DisputeFox account configuration, **buying or managing ad campaigns** (Breyon launches ads from the launch sheet), main website pages.
 
 ---
 
@@ -64,6 +69,11 @@ Source of truth: the files in `04_Services/Credit-Repair-OS/`. Build exactly as 
 | T13 | Inbound SMS containing "refund" | Escalation tag · Breyon alerted · auto-acknowledgment |
 | T14 | Manually create an invoice while in F2 | SLA Watchdog compliance alarm fires the next morning |
 | T15 | Load the snapshot into a blank sub-account | All fields, pipelines, forms, calendars, workflows and documents present |
+| T16 | Survey: answer "Yes" to active bankruptcy, then separately "No" to steady income | BK → attorney referral message, **no calendar shown**. No income → nurture + $7 Playbook (CR-22). Neither path enters S1 |
+| T17 | Open the page with `?utm_source=meta&utm_medium=paid&utm_campaign=CR_Leads_Test&utm_content=AdA&fbclid=test123`, complete survey | All 5 values stored on the contact · a second visit with different UTMs does **not** overwrite them |
+| T18 | Submit survey, then book | `Lead` then `Schedule` show in Events Manager → Test Events as **Browser + Server, deduplicated** (not counted twice) |
+| T19 | Mark the test appointment Showed, then pay a $1 test invoice | `CompleteRegistration` fires · `Purchase` fires with value 1.00 USD · refund the $1 |
+| T20 | Load both pages on a phone (Loom on mobile) | Survey usable with one thumb · page loads in < 3 sec · calendar fits without sideways scrolling |
 
 ---
 
@@ -71,12 +81,13 @@ Source of truth: the files in `04_Services/Credit-Repair-OS/`. Build exactly as 
 
 | Milestone | Includes | Days | % of fee |
 |---|---|---|---|
-| M1 Foundation | D1–D5 · tests T1–T3 | 1–4 | 25% |
-| M2 Sales + Onboarding automations | CR-01 → CR-08 · tests T4–T7 | 5–6 | 25% |
-| M3 Round engine + billing | CR-09 → CR-15 · tests T8–T10, T14 | 7–8 | 25% |
-| M4 Graduation, ops, handoff | CR-16 → CR-22 · D7–D10 · tests T11–T13, T15 | 9–10 | 25% |
+| M1 Foundation | D1–D5 · tests T1–T3 | 1–4 | 20% |
+| M2 Sales + Onboarding automations | CR-01 → CR-08 · tests T4–T7 | 5–6 | 20% |
+| M3 Round engine + billing | CR-09 → CR-15 · tests T8–T10, T14 | 7–8 | 20% |
+| M4 Graduation, ops, handoff | CR-16 → CR-22 · D7–D10 · tests T11–T13, T15 | 9–10 | 20% |
+| M5 Ads funnel + tracking | D11–D14 · tests T16–T20 · snapshot re-saved as v1.1 | 11–12 | 20% |
 
-Typical fixed-price range for this scope: **$750–$2,000**. Paying through platform escrow per milestone is recommended.
+Typical fixed-price range for this scope: **$1,000–$2,750** (backend $750–$2,000 + ads funnel $250–$750). Paying through platform escrow per milestone is recommended. **Don't launch ads until M5 passes**: without T18, Meta optimizes blind.
 
 ---
 
@@ -86,7 +97,7 @@ Typical fixed-price range for this scope: **$750–$2,000**. Paying through plat
 - Use **test contacts only** (fake names, your own phone/email). No real client data until go-live.
 - Builder must sign an NDA and confirmation of data handling before receiving specs.
 - No access to DisputeFox client data. For Zapier, the builder configures it and Breyon authenticates the DisputeFox connection himself.
-- Remove the builder's access the day M4 is approved. Rotate any API keys they touched.
+- Remove the builder's access (GHL user + Meta dataset partner) the day M5 is approved. Rotate any API keys they touched.
 
 ---
 
@@ -98,6 +109,8 @@ Typical fixed-price range for this scope: **$750–$2,000**. Paying through plat
 - [ ] DisputeFox: confirm Zapier/webhook availability with their support
 - [ ] Review each milestone's Loom within 24 hours (keeps the 10-day timeline)
 - [ ] After M4: migrate current credit clients into their real stages, then go live
+- [ ] Before M5: Meta Business Manager + ad account, domain verified, give the builder **Partner access to the dataset (pixel) only**, not the ad account
+- [ ] After M5: launch campaigns from `funnel/meta-launch-sheet.md`
 
 ---
 
