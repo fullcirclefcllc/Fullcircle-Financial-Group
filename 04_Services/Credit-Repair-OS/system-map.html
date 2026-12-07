@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Repair OS — System Map | FullCircle Financial Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1F44;--navy2:#0F2A5A;--navy3:#061530;--gold:#C9A646;--cream:#F5EFE0;--line:rgba(201,166,70,.3);--muted:#5E6573}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);font-family:'Cormorant Garamond',serif;color:#1B2233;font-size:18px}
+h1,h2,h3,h4{font-family:'Cinzel',serif}
+.hd{background:radial-gradient(ellipse at 80% 10%,var(--navy2),var(--navy) 55%,var(--navy3));color:var(--cream);padding:46px 28px 40px;position:relative;overflow:hidden}
+.hd::after{content:'';position:absolute;right:-160px;top:-160px;width:520px;height:520px;border:1px solid var(--gold);border-radius:50%;opacity:.3}
+.wrap{max-width:1280px;margin:0 auto}
+.k{text-transform:uppercase;letter-spacing:.3em;font-size:.72rem;font-weight:700;color:var(--gold)}
+.hd h1{font-size:2.3rem;margin:8px 0}
+.hd p{max-width:760px;opacity:.85}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:.92rem}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;display:inline-block;border:1px solid var(--gold)}
+main{padding:30px 28px 60px}
+.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.phase{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.phase>h3{background:var(--navy);color:var(--gold);font-size:.95rem;letter-spacing:.1em;padding:12px 14px}
+.phase>small{padding:8px 14px;color:var(--muted);border-bottom:1px solid var(--line);font-size:.85rem}
+.st{margin:8px 10px;padding:10px 12px;border-left:3px solid var(--gold);background:#FBF8F0;font-size:.95rem}
+.st b{font-family:'Cinzel';font-size:.78rem;color:var(--navy);display:block;letter-spacing:.04em}
+.st .wf{display:inline-block;font-size:.72rem;font-weight:700;color:var(--navy);background:var(--gold);padding:1px 6px;margin:4px 4px 0 0}
+.st .own{font-size:.8rem;color:var(--muted)}
+.st.guard{border-left-color:#B44;background:#FFF4F2}
+.loop{margin:8px 10px;padding:10px;border:1px dashed var(--gold);text-align:center;font-size:.9rem;color:var(--navy)}
+h2.sec{color:var(--navy);margin:40px 0 14px;font-size:1.4rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);padding:18px}
+.card h4{color:var(--navy);font-size:.95rem;margin-bottom:6px}
+.roles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.role{background:var(--navy);color:var(--cream);padding:16px;border-top:3px solid var(--gold)}
+.role h4{color:var(--gold);font-size:.85rem;margin-bottom:6px}
+.role p{font-size:.92rem;opacity:.88}
+.rnd{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.rnd div{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);padding:14px;text-align:center}
+.rnd div b{display:block;font-family:'Cinzel';color:var(--gold);font-size:1.3rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+@media(max-width:1100px){.phases{grid-template-columns:1fr 1fr}.roles{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}}
+@media(max-width:640px){.phases,.roles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+  <div class="k">FullCircle Financial Group · Credit Division</div>
+  <h1>Credit Repair OS — System Map</h1>
+  <p>Systems before sales. Automation over manual work. Roles, not "help." Every box is a pipeline stage; every gold tag is the automation that runs it.</p>
+  <div class="legend"><span><i style="background:var(--gold)"></i>Workflow</span><span><i style="background:#FBF8F0"></i>Stage</span><span><i style="background:#FFF4F2;border-color:#B44"></i>Compliance guardrail</span></div>
+</div></header>
+
+<main class="wrap">
+  <div class="phases">
+    <div class="phase"><h3>1 · ACQUIRE</h3><small>Ads · IG comments · Rize Mortgage · webinar · $7 buyers</small>
+      <div class="st"><b>S1 New Lead</b>Instant SMS + email, call task at 10 min<br><span class="wf">CR-01</span><div class="own">Auto → Strategist</div></div>
+      <div class="st"><b>S2 Nurturing</b>Day 1 / 3 / 6 touches<br><span class="wf">CR-01</span><span class="wf">CR-22</span></div>
+      <div class="st"><b>S3 Analysis Booked</b>Monitoring report pulled before call<br><span class="wf">CR-02</span></div>
+      <div class="st"><b>S4 No-Show</b>Rebook sequence<br><span class="wf">CR-03</span></div>
+    </div>
+    <div class="phase"><h3>2 · CONVERT</h3><small>30-min Free Credit Analysis (education only)</small>
+      <div class="st guard"><b>No payment on the call</b>Online enrollment only (TSR)</div>
+      <div class="st"><b>S5 Deciding</b>Recap → case study → final<br><span class="wf">CR-04</span></div>
+      <div class="st"><b>S6 Agreement Sent</b>CROA disclosure → agreement → cancel notice<br><span class="wf">CR-05</span></div>
+      <div class="st guard"><b>F1 Cancel Window</b>3 business days · no work · no invoice<br><span class="wf">CR-05</span></div>
+    </div>
+    <div class="phase"><h3>3 · ONBOARD</h3><small>Target ≤ 5 days</small>
+      <div class="st"><b>F2 Onboarding – Docs</b>Portal, ID, proof of address, monitoring, dispute reasons<br><span class="wf">CR-06</span><div class="own">CSM</div></div>
+      <div class="st"><b>Monitoring Guardian</b>Lapsed = stalled file<br><span class="wf">CR-07</span></div>
+      <div class="st"><b>F3 Audit & Strategy</b>DisputeFox import + audit video<br><span class="wf">CR-08</span><div class="own">Dispute Specialist</div></div>
+    </div>
+    <div class="phase"><h3>4 · FULFILL</h3><small>The round engine · ~40 days per round</small>
+      <div class="st"><b>F4 / F7 / F8 Round Sent</b>Letters mailed in DisputeFox → tag <i>cr-round-sent</i><br><span class="wf">CR-09</span></div>
+      <div class="st guard"><b>Billing after services performed</b>Invoice only after round mailed<br><span class="wf">CR-12</span><span class="wf">CR-13</span></div>
+      <div class="st"><b>F5 Awaiting Results</b>Day 35: refresh + upload<br><span class="wf">CR-10</span></div>
+      <div class="st"><b>F6 Results Logged</b>Wins → review ask → next round<br><span class="wf">CR-11</span></div>
+      <div class="loop">↻ Loop until goal or Round 6 · ChexSystems track in parallel · Monthly report <b>CR-15</b> · Hold <b>CR-14</b></div>
+    </div>
+    <div class="phase"><h3>5 · GRADUATE & EXPAND</h3><small>The Full Circle back end</small>
+      <div class="st"><b>F11 Goal Review</b>Graduate / extend / coach<br><span class="wf">CR-16</span></div>
+      <div class="st"><b>F12 Graduated</b>Results report · testimonial · referral<br><span class="wf">CR-16</span></div>
+      <div class="st"><b>F13 Expand</b>Mortgage → Rize · Business Credit · PPA · Circle<br><span class="wf">CR-17</span><span class="wf">CR-18</span></div>
+      <div class="st"><b>F14 Cancelled</b>≤ 1 business day, clean offboard<br><span class="wf">CR-19</span></div>
+    </div>
+  </div>
+
+  <h2 class="sec">The Round Engine</h2>
+  <div class="rnd">
+    <div><b>R1</b>Personal info · inquiries · inaccurate negatives → 3 bureaus</div>
+    <div><b>R2</b>Method of verification + direct furnisher disputes</div>
+    <div><b>R3</b>CFPB complaints + escalations</div>
+    <div><b>R4–6</b>Targeted follow-ups · goodwill requests</div>
+    <div><b>Day 35</b>Results due → logged ≤ 48 hrs → next round ≤ 5 days</div>
+  </div>
+
+  <h2 class="sec">Roles</h2>
+  <div class="roles">
+    <div class="role"><h4>Credit Strategist</h4><p>Analysis calls, enrollment, goal reviews, partners</p></div>
+    <div class="role"><h4>Client Success Mgr</h4><p>Onboarding, docs, comms, monthly reports, retention</p></div>
+    <div class="role"><h4>Dispute Specialist</h4><p>DisputeFox audits, rounds, results, CFPB, ChexSystems</p></div>
+    <div class="role"><h4>Billing & Compliance</h4><p>Invoices in arrears, dunning, cancellations, file audits</p></div>
+    <div class="role"><h4>AutomationEngineer</h4><p>Workflows, SLA watchdog, data hygiene</p></div>
+  </div>
+
+  <h2 class="sec">Always-On Ops</h2>
+  <div class="grid3">
+    <div class="card"><h4>CR-20 · SLA Watchdog</h4>Daily 8 AM: stalled onboarding, audits, overdue results, and the compliance alarm for any invoice in F1–F3.</div>
+    <div class="card"><h4>CR-21 · Escalations</h4>Keywords (refund, lawyer, complaint, BBB) alert Breyon instantly. Personal call within 1 business day.</div>
+    <div class="card"><h4>Friday Scorecard</h4>Speed to lead · show rate · enrollment % · rounds on time · churn · collections · graduates → upsell.</div>
+  </div>
+</main>
+<footer>FullCircle Financial Group · Credit Repair OS v1.0 · Internal operating document. Not legal advice. Results vary.</footer>
+</body>
+</html>

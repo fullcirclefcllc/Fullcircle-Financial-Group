@@ -282,3 +282,4 @@ Turnkey GoHighLevel snapshot for IMOs/agency principals — product tabs (Term, 
 | Training academy (FCFG + FCOS) | `training/index.html` |
 | Webinar funnel (Accelerator offer, deck, ads, sequences) | `05_Templates-and-Proposals/webinar-funnel/` |
 | Academy → GHL → snapshot OS playbook | `07_Operations/academy-crm-os-playbook.md` |
+| Credit repair backend (pipelines, 22 workflows, SOPs, compliance) | `04_Services/Credit-Repair-OS/` |

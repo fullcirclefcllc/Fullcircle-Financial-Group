@@ -1,0 +1,101 @@
+type,name,key_or_value,notes
+pipeline_stage,CR Sales,S1 New Lead,
+pipeline_stage,CR Sales,S2 Contacted / Nurturing,
+pipeline_stage,CR Sales,S3 Analysis Booked,
+pipeline_stage,CR Sales,S4 No-Show,
+pipeline_stage,CR Sales,S5 Analysis Held - Deciding,
+pipeline_stage,CR Sales,S6 Agreement Sent,
+pipeline_stage,CR Sales,S7 Lost / Not a Fit,
+pipeline_stage,CR Fulfillment,F1 Signed - Cancel Window,No work or invoices
+pipeline_stage,CR Fulfillment,F2 Onboarding - Docs,
+pipeline_stage,CR Fulfillment,F3 Audit & Strategy,
+pipeline_stage,CR Fulfillment,F4 Round 1 - Sent,
+pipeline_stage,CR Fulfillment,F5 Awaiting Results,
+pipeline_stage,CR Fulfillment,F6 Results Logged,
+pipeline_stage,CR Fulfillment,F7 Round 2 - Sent,
+pipeline_stage,CR Fulfillment,F8 Round 3+ - Escalation,
+pipeline_stage,CR Fulfillment,F10 On Hold,
+pipeline_stage,CR Fulfillment,F11 Goal Review,
+pipeline_stage,CR Fulfillment,F12 Graduated,
+pipeline_stage,CR Fulfillment,F13 Maintenance / Expand,
+pipeline_stage,CR Fulfillment,F14 Cancelled,
+tag,interest-credit,,Lead intent
+tag,source-partner-referral,,
+tag,partner-referral-mortgage,,Triggers CR-18 (consent required)
+tag,cr-analysis-booked,,
+tag,cr-send-agreement,,Starts CR-05
+tag,cr-enrolled,,Agreement signed
+tag,cr-cancel-requested,,Starts CR-19
+tag,cr-docs-stalled,,
+tag,cr-docs-complete,,Moves to F3
+tag,cr-monitoring-lapsed,,Starts CR-07
+tag,cr-audit-done,,
+tag,cr-round-sent,,Applied by Specialist or DisputeFox Zap -> CR-09
+tag,cr-results-logged,,Applied by Specialist or DisputeFox Zap -> CR-11
+tag,cr-billable-round,,Applied ONLY by CR-09 -> CR-12
+tag,cr-hold-billing,,
+tag,cr-nonresponsive,,
+tag,cr-graduate,,
+tag,cr-escalation,,
+tag,track-chex,,ChexSystems/EWS parallel track
+custom_field,Client Goal,contact.client_goal,Dropdown: Mortgage / Auto / Business Funding / Rental / General
+custom_field,Goal Target Date,contact.goal_target_date,Date
+custom_field,Goal Score,contact.goal_score,Number
+custom_field,Lead Source,contact.lead_source,Dropdown: Meta Ad / IG Comment / Partner / Webinar / Website / Referral / $7 Buyer
+custom_field,Referral Partner,contact.referral_partner,Text (e.g. Rize Mortgage - AJ)
+custom_field,Partner Share Consent,contact.partner_share_consent,Yes/No (onboarding form)
+custom_field,Client State Cleared,contact.client_state_cleared,Yes/No (compliance)
+custom_field,Agreement Signed Date,contact.agreement_signed_date,Date
+custom_field,Cancel Window End,contact.cancel_window_end,Date (+3 business days)
+custom_field,Billing Plan,contact.billing_plan,Dropdown: Monthly-in-arrears / Pay-per-delete / Results-based (TSR)
+custom_field,Doc ID Received,contact.doc_id_received,Checkbox
+custom_field,Doc Proof of Address Received,contact.doc_poa_received,Checkbox
+custom_field,Monitoring Provider,contact.monitoring_provider,Dropdown: IdentityIQ / SmartCredit / MyScoreIQ / Other
+custom_field,Monitoring Active,contact.monitoring_active,Yes/No (never store passwords)
+custom_field,Monitoring Renewal Date,contact.monitoring_renewal_date,Date
+custom_field,Score Start EQ,contact.score_start_eq,Number
+custom_field,Score Start EX,contact.score_start_ex,Number
+custom_field,Score Start TU,contact.score_start_tu,Number
+custom_field,Score Current EQ,contact.score_current_eq,Number
+custom_field,Score Current EX,contact.score_current_ex,Number
+custom_field,Score Current TU,contact.score_current_tu,Number
+custom_field,Score Current Mid,contact.score_current_mid,Number (middle of 3)
+custom_field,Negative Items at Start,contact.items_negative_start,Number
+custom_field,Round Number,contact.round_number,Number (default 0)
+custom_field,Round Sent Date,contact.round_sent_date,Date
+custom_field,Results Due Date,contact.results_due_date,Date (+35 days)
+custom_field,Items Disputed Total,contact.items_disputed_total,Number
+custom_field,Items Deleted This Round,contact.items_deleted_this_round,Number
+custom_field,Items Deleted Total,contact.items_deleted_total,Number
+custom_field,Items Updated Total,contact.items_updated_total,Number
+custom_field,Stage Before Hold,contact.stage_before_hold,Text
+custom_field,Audit Video URL,contact.audit_video_url,URL
+custom_field,Next Action,contact.next_action,Text
+custom_field,Next Action Date,contact.next_action_date,Date
+calendar,Free Credit Analysis,30 min,Round-robin Strategists; requires monitoring link in confirmation
+calendar,Goal Review,15 min,Strategist
+document,Credit Services Agreement + CROA Disclosure + Notice of Cancellation,GHL Documents & Contracts,Disclosure signed first; counsel-approved
+form,Credit Onboarding Form,goal / dispute reasons / past names & addresses / chex / partner consent,
+form,Client Concern,,Triggers CR-21
+workflow,CR-01 | Speed to Lead,,
+workflow,CR-02 | Free Credit Analysis Booked,,
+workflow,CR-03 | No-Show Recovery,,
+workflow,CR-04 | Analysis Held - Not Enrolled,,
+workflow,CR-05 | Agreement -> Signature -> Cancel Window,,
+workflow,CR-06 | Onboarding - Docs & Portal,,
+workflow,CR-07 | Monitoring Guardian,,
+workflow,CR-08 | Audit & Strategy Delivered,,
+workflow,CR-09 | Round Sent,,
+workflow,CR-10 | Results Collection,,
+workflow,CR-11 | Results Logged -> Wins & Next Round,,
+workflow,CR-12 | Billing After Services Performed,,
+workflow,CR-13 | Failed Payment (Dunning),,
+workflow,CR-14 | Non-Responsive / On Hold,,
+workflow,CR-15 | Monthly Progress Report,,
+workflow,CR-16 | Goal Review -> Graduation,,
+workflow,CR-17 | Expand (Full Circle back end),,
+workflow,CR-18 | Partner Referral Updates,,
+workflow,CR-19 | Cancellation & Offboarding,,
+workflow,CR-20 | Internal SLA Watchdog,,
+workflow,CR-21 | Complaint / Escalation,,
+workflow,CR-22 | Long-Term Nurture & Win-Back,,
